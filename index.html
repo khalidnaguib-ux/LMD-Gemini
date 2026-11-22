@@ -1,9 +1,9 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v37</title>
-<link rel="icon" type="image/png" href="icon.png" 
+<title>Gangahoria v38</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -75,7 +75,7 @@ td.c small.vc{display:block;font-size:9px;font-weight:400;line-height:1;margin-t
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div style="font-size:11px;color:var(--mu);margin-top:2px">Gangahoria v37</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div style="font-size:11px;color:var(--mu);margin-top:2px">Gangahoria v38</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint"><span id="st">…</span></div><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
@@ -278,6 +278,7 @@ $("sh").onclick=function(e){
   if(a=="trs"){var te=(RO.fm||[]).filter(function(q){return q.h==b.dataset.h})[0];if(te){if(b.dataset.v)te.tr=b.dataset.v;else delete te.tr;saveRO();trOpen()}return}
   if(a=="mtsave"){fmIn();var nn=($('mtn').value||'').trim();if(!nn){err('Type a template name first');return}var mt=((RO.f||{}).mt||[]).slice(),nt={n:nn,to:FM.v.to||'',greet:FM.v.greet||'',body:FM.v.body||'',end:FM.v.end||''},ix=-1;mt.forEach(function(q,i){if(q.n==nn)ix=i});if(ix>=0)mt[ix]=nt;else mt.push(nt);if(mt.length>30)mt.shift();RO.f=Object.assign({},RO.f,{mt:mt});saveRO();FM.tp=ix>=0?ix:mt.length-1;fmEdit();err('Template saved','#2f9e5b',2000);return}
   if(a=="mtdel"){var tp=FM.tp;if(tp==null)return;var mt2=((RO.f||{}).mt||[]).slice();mt2.splice(tp,1);RO.f=Object.assign({},RO.f,{mt:mt2});saveRO();FM.tp=null;fmIn();fmEdit();return}
+  if(a&&a.slice(0,3)=="arx"){arxAct(a,b);return}
   if(a=="arg"){var q=b.dataset.k.split('_');RCD=new Date(q[0]+'T12:00:00');RCD.setHours(0,0,0,0);RCM=q[1];RCF='p';RC=null;rcSheet();return}
   if(a=="pg"||a=="pgn"){var s0=b.dataset.s,w0=b.dataset.w,ro=ppRole(s0,w0);
     if(a=="pg"&&ppAp(s0,w0)){ppSetAp(s0,w0,false);rcRender();return}
@@ -1525,5 +1526,79 @@ setTimeout(goToday,50);
     var n=document.createElement('span');bar.insertBefore(n,sel);bar.insertBefore(sel,b);bar.insertBefore(b,n);bar.removeChild(n);clr();save()},true);
 })();
 </script>
+<script>
+/*ARCHIVE*/(function(){
+var MN=['January','February','March','April','May','June','July','August','September','October','November','December'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function F(){return RO.f||{}}
+function lab(ym){var p=ym.split('-');return MN[+p[1]-1]+' '+p[0]}
+function rng(ym){var p=ym.split('-'),y=+p[0],m=+p[1];return{s:new Date(y,m-2,26),e:new Date(y,m-1,25)}}
+function rtxt(ym){var r=rng(ym);return r.s.getDate()+' '+MN[r.s.getMonth()].slice(0,3)+' → '+r.e.getDate()+' '+MN[r.e.getMonth()].slice(0,3)+' '+r.e.getFullYear()}
+function dl(ym){var r=rng(ym),a=[],d=new Date(r.s);while(d<=r.e){a.push(new Date(d));d.setDate(d.getDate()+1)}return a}
+function sg(d,s){return(F().ap||{})[key(d)+'_'+s]||{}}
+function ds(d){return WD[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()].slice(0,3)}
+function miss(ym){var o=[];dl(ym).forEach(function(d){['d','n'].forEach(function(s){var g=sg(d,s),n=[];if(!g.m)n.push('manager');if(!g.s)n.push('supervisor');if(n.length)o.push({d:d,s:s,n:n})})});return o}
+var Q=Promise.resolve();function enq(f){Q=Q.then(f,f);return Q}
+function dref(k){return DB.collection('data/users/'+UID).doc('arc-'+k)}
+function put(k,u){if(DB)return dref(k).set({img:u,t:Date.now()});localStorage.setItem('s5_arc_'+k,u);return Promise.resolve()}
+function get(k){if(DB)return dref(k).get().then(function(q){return q.exists?(q.data()||{}).img:null});var v=null;try{v=localStorage.getItem('s5_arc_'+k)}catch(e){}return Promise.resolve(v)}
+function del(k){try{if(DB)return dref(k).delete();localStorage.removeItem('s5_arc_'+k)}catch(e){}return Promise.resolve()}
+function setF(o){RO.f=Object.assign({},RO.f,o);saveRO()}
+function load(us){return Promise.all(us.map(function(u){return new Promise(function(r){if(!u)return r();var i=PPI[u];if(i&&i.complete&&i.naturalWidth)return r();i=new Image();i.onload=i.onerror=function(){r()};i.src=u;PPI[u]=i})}))}
+function build(d){var oD=RCD,oR=RC,k=key(d);
+  function back(){RCD=oD;RC=oR}
+  return cellsOf(d).then(function(c){RCD=new Date(d);RCD.setHours(0,0,0,0);RC=rcCalc(c,RCD);
+    var us=[];['d','n'].forEach(function(s){['m','s'].forEach(function(w){us.push(ppSig(ppRole(s,w)))})});return load(us)}).then(function(){
+    var site=F().site==null?'لاندمارك':F().site,a=ppForm(RC.d,'d',site,'صباحية'),b=ppForm(RC.n,'n',site,'ليلية'),W=2200,H=1556,cv=document.createElement('canvas');
+    cv.width=W;cv.height=H;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);var th=H-70;
+    function p2(p,cx){var tw=p.cv.width*th/p.cv.height;x.drawImage(p.cv,cx-tw/2,52,tw,th)}
+    p2(b,W*0.27);p2(a,W*0.73);x.fillStyle='#444';x.font='bold 28px Tahoma, Arial';x.textAlign='center';x.textBaseline='middle';
+    x.fillText('Gangahoria · '+lab(pidOf(d))+' · '+ds(d)+' · Night (left) · Day (right)',W/2,28);
+    var u=cv.toDataURL('image/jpeg',0.72);back();return u},function(e){back();throw e})}
+function savePage(d){var k=key(d);return build(d).then(function(u){return put(k,u)}).then(function(){var p=Object.assign({},F().arp);p[k]=1;setF({arp:p})})}
+function dropPage(d){var k=key(d),p=Object.assign({},F().arp);delete p[k];setF({arp:p});return del(k)}
+function locked(ym){return!!(F().arm||{})[ym]}
+function backfill(ym){var sn=F().snap||{},ar=F().arp||{},need=dl(ym).filter(function(d){var k=key(d);return sn[k+'_d']&&sn[k+'_n']&&!ar[k]});
+  return need.reduce(function(p,d){return p.then(function(){return enq(function(){return savePage(d)})})},Promise.resolve())}
+function alertM(ym,m){var g={},o=[];m.forEach(function(q){var k=key(q.d);if(!g[k]){g[k]={d:q.d,t:[]};o.push(g[k])}g[k].t.push((q.s=='d'?'Day':'Night')+': '+q.n.join(' + ')+' not signed')});
+  var h='<b style="color:#d64545">⛔ Archive blocked — '+lab(ym)+'</b><div class="lb" style="font-size:13px;margin:6px 0">The night shift of the 25th is signed, but these shifts are not signed by both the manager and the supervisor. The archive for '+rtxt(ym)+' cannot be created until every one is signed ('+m.length+' shift'+(m.length>1?'s':'')+').</div>';
+  o.forEach(function(q){h+='<div class="rr" data-a="arg" data-k="'+key(q.d)+'_'+(q.t[0].indexOf('Day')==0?'d':'n')+'" style="cursor:pointer;flex-direction:column;align-items:flex-start;gap:2px"><b>'+ds(q.d)+' '+q.d.getFullYear()+'</b><span class="lb" style="font-size:12px">'+q.t.join('  ·  ')+'</span></div>'});
+  sheet(h+'<div class="bar"><button data-a="arxc" data-ym="'+ym+'">Check again</button><button data-a="x">Close</button></div>')}
+function finalize(ym){if(locked(ym))return Promise.resolve();
+  return backfill(ym).then(function(){var ar=F().arp||{},no=dl(ym).filter(function(d){return!ar[key(d)]});if(no.length)throw new Error('pages');
+    var m=Object.assign({},F().arm);m[ym]={t:Date.now()};setF({arm:m});
+    sheet('<b>🔐 '+lab(ym)+' archive is complete and locked</b><div class="lb" style="font-size:13px;margin:6px 0">Every day and night shift of '+rtxt(ym)+' is signed by the manager and the supervisor. The month PDF is ready in the Archive icon, in the folder “'+lab(ym)+'”.</div><div class="bar"><button data-a="arxf" data-ym="'+ym+'">Open folder</button><button data-a="x">Close</button></div>')})}
+function check(d,manual,ym0){var ym=ym0||pidOf(d),r=rng(ym);if(locked(ym)){if(manual)folder(ym);return Promise.resolve()}
+  var l=sg(r.e,'n');if(!(l.m&&l.s)&&!manual)return Promise.resolve();
+  var m=miss(ym);
+  if(m.length){if(manual||(d&&key(d)==key(r.e)))alertM(ym,m);else err('⏳ '+lab(ym)+': '+m.length+' shift'+(m.length>1?'s':'')+' still not signed by both','#d2691e',5000);return Promise.resolve()}
+  return finalize(ym).catch(function(){err('Could not save every day in the archive - open the Archive icon and check again','#d64545',5000)})}
+function after(d){var k=key(d),sn=F().snap||{},both=sn[k+'_d']&&sn[k+'_n'],has=(F().arp||{})[k];
+  if(both&&!has)enq(function(){return savePage(d)}).then(function(){return check(d)},function(){err('Could not save this day in the archive','#d64545',4000)});
+  else if(!both&&has)dropPage(d);else check(d)}
+var _ap=window.ppSetAp;window.ppSetAp=function(s,w,on){var d=new Date(RCD);
+  if(!on&&locked(pidOf(d))){err('🔐 This month is locked in the archive — its signatures can’t be removed','#d64545',4500);return}
+  _ap(s,w,on);setTimeout(function(){after(d)},60)};
+function home(){var ym={},f=F();Object.keys(f.arp||{}).forEach(function(k){ym[pidOf(new Date(k+'T12:00:00'))]=1});Object.keys(f.arm||{}).forEach(function(k){ym[k]=1});ym[pid()]=1;
+  var a=Object.keys(ym).sort().reverse(),h='<b>📁 Archive</b><div class="lb" style="font-size:12px;margin:6px 0">One folder per month (26th → 25th). Each fully signed day is kept here; when the whole month is signed it is locked 🔐 as one PDF.</div>';
+  a.forEach(function(k){var n=dl(k).filter(function(d){return(F().arp||{})[key(d)]}).length;h+='<div class="rr" data-a="arxf" data-ym="'+k+'" style="cursor:pointer"><span>📁 '+lab(k)+'</span><span class="lb">'+(locked(k)?'🔐 ':'')+n+'/'+dl(k).length+' days</span></div>'});
+  sheet(h+'<div class="bar"><button data-a="arxd">Roll-call days list</button><button data-a="x">Close</button></div>')}
+function folder(ym){var ar=F().arp||{},h='<b>📁 '+lab(ym)+(locked(ym)?' 🔐':'')+'</b><div class="lb" style="font-size:12px;margin:4px 0 8px">'+rtxt(ym)+'</div>';
+  dl(ym).forEach(function(d){var k=key(d),ok=ar[k],g=[];['d','n'].forEach(function(s){var q=sg(d,s);if(!(q.m&&q.s))g.push((s=='d'?'Day':'Night')+' ⛔')});
+    h+='<div class="rr" data-a="arg" data-k="'+k+'_d" style="cursor:pointer"><span>'+ds(d)+'</span><span class="lb">'+(ok?'✓ saved':(g.length?g.join(' · '):'ready'))+'</span></div>'});
+  h+='<div class="bar">'+(locked(ym)?'<button data-a="arxp" data-ym="'+ym+'">📄 Save PDF (locked)</button>':'<button data-a="arxc" data-ym="'+ym+'">Check &amp; lock month</button>')+'<button data-a="arxh">Back</button><button data-a="x">Close</button></div>';sheet(h)}
+function pdf(ym){if(!window.jspdf||!DL){err('PDF is not available yet');return}err('Building the PDF…','#2f6fed',3000);
+  var ds2=dl(ym),doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),first=true;
+  ds2.reduce(function(p,d){return p.then(function(){return get(key(d))}).then(function(u){if(!u)return;if(!first)doc.addPage();first=false;doc.addImage(u,'JPEG',0,0,297,210)})},Promise.resolve()).then(function(){
+    var b=doc.output('blob');DL.save({filename:'Gangahoria_Archive_'+lab(ym).replace(' ','_')+'.pdf',data:b}).catch(function(e){if(!e||e.code!='declined')err('Could not save the PDF')})},function(){err('Could not build the PDF')})}
+window.arxAct=function(a,b){var ym=b.dataset.ym;
+  if(a=='arxf')folder(ym);else if(a=='arxh')home();else if(a=='arxd')window.arDays();
+  else if(a=='arxc'){backfill(ym).then(function(){check(null,true,ym)},function(){check(null,true,ym)})}
+  else if(a=='arxp')pdf(ym)};
+window.arDays=window.arOpen;window.arOpen=home;
+})();
+</script>
+
 </body>
 </html>
+
+</body></html>
