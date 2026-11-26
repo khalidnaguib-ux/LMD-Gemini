@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Viewport & mobile optimization for iOS-like app feel -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>LMD web2 v01</title>
+
+  <!-- Modern sans-serif typography (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS for responsive layout & utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Export libraries (jsPDF & JSZip) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <!-- Firebase compat SDKs for optional live Firestore + Google Auth -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          boxShadow: {
+            'ios-card': '0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04)',
+            'ios-float': '0 12px 32px -4px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.06)',
+            'ios-pill': '0 2px 6px rgba(15, 23, 42, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom iOS-inspired refinements & safe-area support */
+    :root {
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+      background-color: #f2f2f7;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    /* Smooth glassmorphic bars */
+    .ios-glass-header {
+      background: rgba(249, 249, 251, 0.86);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+    }
+
+    .ios-glass-dock {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      padding-bottom: calc(0.5rem + var(--safe-bottom));
+    }
+
+    /* Hide scrollbars on horizontal day strip while keeping touch scroll smooth */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Tactile pill press feedback */
+    .shift-pill {
+      transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1), background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .shift-pill:active {
+      transform: scale(0.93);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f2f2f7] text-slate-900 antialiased selection:bg-blue-500 selection:text-white">
+
+  <!-- Top iOS Navigation Bar -->
+  <header class="ios-glass-header sticky top-0 z-30 border-b border-slate-200/80">
+    <div class="max-w-3xl mx-auto px-4 pt-3 pb-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand & Cycle Badge -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <!-- Calendar/Shift SVG Icon -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="text-[17px] font-bold tracking-tight text-slate-900 truncate">LMD web2 v01</h1>
+              <span id="syncBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100/90 text-emerald-700">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Local
+              </span>
+            </div>
+            <p id="cycleLabel" class="text-xs font-medium text-slate-500 truncate">Cycle 26th – 25th</p>
+          </div>
+        </div>
+
+        <!-- Google Login / Account Pill -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="googleAuthBtn"
+            type="button"
+            onclick="handleGoogleLogin()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-slate-800 text-xs font-semibold border border-slate-200/90 shadow-xs hover:bg-slate-50 active:scale-95 transition"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.22z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.58H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.42l3.99-3.14z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.58l3.99 3.14c.95-2.85 3.6-4.97 6.72-4.97z"/>
+            </svg>
+            <span id="authBtnText">Google Login</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cycle Selector & Search Row -->
+      <div class="mt-2.5 flex items-center gap-2">
+        <div class="flex items-center bg-slate-200/75 rounded-full p-0.5 shrink-0">
+          <button
+            type="button"
+            onclick="stepCycle(-1)"
+            aria-label="Previous cycle"
+            class="w-7 h-7 rounded-full flex items-center justify-center text-slate-700 hover:bg-white/80 active:scale-90 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <select
+            id="cycleSelect"
+            onchange="onCycleChange(this.value)"
+            aria-label="Select 26th to 25th payroll cycle"
+            class="bg-transparent text-xs font-semibold text-slate-800 px-2 py-1 focus:outline-none cursor-pointer"
+          ></select>
+          <button
+            type="button"
+            onclick="stepCycle(1)"
+            aria-label="Next cycle"
+            class="w-7 h-7 rounded-full flex items-center justify-center text-slate-700 hover:bg-white/80 active:scale-90 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Search Employee Input -->
+        <div class="relative flex-1 min-w-0">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            oninput="renderEmployees()"
+            placeholder="Search employee or role..."
+            class="w-full pl-8 pr-3 py-1.5 rounded-full bg-white text-xs sm:text-sm text-slate-800 placeholder-slate-400 border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+          />
+        </div>
+
+        <!-- Add Employee Button -->
+        <button
+          type="button"
+          onclick="openAddEmployeeModal()"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-blue-600 text-white text-xs font-semibold shadow-xs hover:bg-blue-700 active:scale-95 transition shrink-0"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>Add</span>
+        </button>
+      </div>
+
+      <!-- Horizontal Day Strip (26th to 25th) -->
+      <div id="dayStrip" class="mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+    </div>
+  </header>
+
+  <!-- Main Content: Employee Cards -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 pt-4 pb-28">
+    <!-- Active Day Summary Banner -->
+    <div id="dayBanner" class="mb-3.5 flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-white/80 border border-slate-200/70 shadow-2xs">
+      <div>
+        <div id="activeDayTitle" class="text-xs font-bold uppercase tracking-wider text-blue-600">Day 1</div>
+        <div id="activeDaySubtitle" class="text-sm font-semibold text-slate-800">Select shift pills for each employee</div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button
+          type="button"
+          onclick="toggleBlockDay()"
+          id="blockDayBtn"
+          class="px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/80 hover:bg-rose-100 active:scale-95 transition"
+        >
+          Toggle R (OUT)
+        </button>
+      </div>
+    </div>
+
+    <!-- Employee Cards Container -->
+    <div id="employeeList" class="space-y-3.5"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-14 px-6 rounded-3xl bg-white shadow-ios-card border border-slate-100">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      </div>
+      <h2 class="text-base font-semibold text-slate-800">No matching employees</h2>
+      <p class="text-xs text-slate-500 mt-1">Try clearing your search filter or add a new team member.</p>
+    </div>
+  </main>
+
+  <!-- Sleek iOS Bottom Toolbar -->
+  <nav aria-label="Bottom actions" class="ios-glass-dock fixed bottom-0 inset-x-0 z-30 border-t border-slate-200/90">
+    <div class="max-w-3xl mx-auto px-2 pt-1.5 grid grid-cols-5 gap-1">
+      <!-- Payroll -->
+      <button
+        type="button"
+        onclick="openSheet('payroll')"
+        class="flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-slate-700 hover:bg-slate-200/60 active:scale-95 transition"
+      >
+        <div class="w-8 h-8 rounded-xl bg-emerald-500/12 text-emerald-600 flex items-center justify-center mb-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <span class="text-[11px] font-semibold tracking-tight">Payroll</span>
+      </button>
+
+      <!-- Excel -->
+      <button
+        type="button"
+        onclick="exportExcelZip()"
+        class="flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-slate-700 hover:bg-slate-200/60 active:scale-95 transition"
+      >
+        <div class="w-8 h-8 rounded-xl bg-green-500/12 text-green-700 flex items-center justify-center mb-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <span class="text-[11px] font-semibold tracking-tight">Excel</span>
+      </button>
+
+      <!-- PDF -->
+      <button
+        type="button"
+        onclick="exportPdfReport()"
+        class="flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-slate-700 hover:bg-slate-200/60 active:scale-95 transition"
+      >
+        <div class="w-8 h-8 rounded-xl bg-rose-500/12 text-rose-600 flex items-center justify-center mb-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <span class="text-[11px] font-semibold tracking-tight">PDF</span>
+      </button>
+
+      <!-- Roll Call -->
+      <button
+        type="button"
+        onclick="openSheet('rollcall')"
+        class="flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-slate-700 hover:bg-slate-200/60 active:scale-95 transition"
+      >
+        <div class="w-8 h-8 rounded-xl bg-blue-500/12 text-blue-600 flex items-center justify-center mb-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+        </div>
+        <span class="text-[11px] font-semibold tracking-tight">Roll Call</span>
+      </button>
+
+      <!-- Sync / Cloud -->
+      <button
+        type="button"
+        onclick="openSheet('cloud')"
+        class="flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-slate-700 hover:bg-slate-200/60 active:scale-95 transition"
+      >
+        <div class="w-8 h-8 rounded-xl bg-indigo-500/12 text-indigo-600 flex items-center justify-center mb-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+          </svg>
+        </div>
+        <span class="text-[11px] font-semibold tracking-tight">Cloud</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- iOS Action Sheet / Modal Drawer -->
+  <div id="sheetBackdrop" class="hidden fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="handleBackdropClick(event)">
+    <div id="sheetPanel" class="w-full max-w-2xl bg-white rounded-t-3xl sm:rounded-3xl shadow-ios-float max-h-[88vh] flex flex-col overflow-hidden">
+      <!-- Sheet Handle & Header -->
+      <div class="px-5 pt-3 pb-3.5 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <div class="w-9 h-1 rounded-full bg-slate-300 mx-auto mb-2 sm:hidden"></div>
+          <h2 id="sheetTitle" class="text-base font-bold text-slate-900">Modal</h2>
+          <p id="sheetSubtitle" class="text-xs text-slate-500"></p>
+        </div>
+        <button
+          type="button"
+          onclick="closeSheet()"
+          aria-label="Close modal"
+          class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200 active:scale-95 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Dynamic Sheet Body -->
+      <div id="sheetBody" class="p-5 overflow-y-auto space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Non-blocking iOS Toast Banner -->
+  <div id="toastBanner" class="pointer-events-none fixed top-20 inset-x-4 z-50 flex justify-center transition-all duration-300 opacity-0 -translate-y-2">
+    <div id="toastText" class="px-4 py-2.5 rounded-full bg-slate-900/90 text-white text-xs font-semibold shadow-ios-float backdrop-blur-md"></div>
+  </div>
+
+  <script>
+    /**
+     * LMD web2 v01 - Application State & Logic
+     * Preserves 26th-to-25th monthly cycle, shift codes (D, N, DS, V, Z, C, A, S, SM, R),
+     * Firebase Firestore persistence + Google Login scaffolding, Roll Call parser, Payroll, and Exports.
+     */
+
+    // Shift code definitions and visual pill styles
+    const SHIFT_CODES = ['D', 'N', 'DS', 'V', 'Z', 'C', 'A', 'S', 'SM'];
+    const SHIFT_META = {
+      D:  { label: 'Day',       payFactor: 1.0,  activeClass: 'bg-blue-600 text-white shadow-ios-pill ring-1 ring-blue-700/20' },
+      N:  { label: 'Night',     payFactor: 1.15, activeClass: 'bg-indigo-700 text-white shadow-ios-pill ring-1 ring-indigo-800/20' },
+      DS: { label: 'Day Split', payFactor: 1.25, activeClass: 'bg-sky-600 text-white shadow-ios-pill ring-1 ring-sky-700/20' },
+      V:  { label: 'Vacation',  payFactor: 1.0,  activeClass: 'bg-emerald-600 text-white shadow-ios-pill ring-1 ring-emerald-700/20' },
+      Z:  { label: 'Comp/Rest', payFactor: 0.5,  activeClass: 'bg-teal-600 text-white shadow-ios-pill ring-1 ring-teal-700/20' },
+      C:  { label: 'Call-Out',  payFactor: 0.0,  activeClass: 'bg-amber-500 text-white shadow-ios-pill ring-1 ring-amber-600/20' },
+      A:  { label: 'Absent',    payFactor: 0.0,  activeClass: 'bg-rose-600 text-white shadow-ios-pill ring-1 ring-rose-700/20' },
+      S:  { label: 'Sick',      payFactor: 0.75, activeClass: 'bg-purple-600 text-white shadow-ios-pill ring-1 ring-purple-700/20' },
+      SM: { label: 'Med Leave', payFactor: 0.75, activeClass: 'bg-fuchsia-700 text-white shadow-ios-pill ring-1 ring-fuchsia-800/20' },
+      R:  { label: 'Blocked/OUT', payFactor: 0.0, activeClass: 'bg-slate-800 text-white shadow-ios-pill' }
+    };
+
+    const STORAGE_KEY = 'lmd_web2_v01_state_v1';
+    const FIREBASE_CFG_KEY = 'lmd_web2_v01_fb_cfg_v1';
+
+    // Default initial roster & cycle state
+    function getDefaultState() {
+      const now = new Date();
+      const baseMonthKey = getDefaultCycleKey(now);
+      return {
+        activeCycle: baseMonthKey,
+        selectedDayIndex: 0,
+        employees: [
+          { id: 'emp-1', name: 'Adam Mansour', role: 'Lead Operator', rate: 140 },
+          { id: 'emp-2', name: 'Nadia Hassan', role: 'Shift Coordinator', rate: 155 },
+          { id: 'emp-3', name: 'Tariq El-Sayed', role: 'Field Technician', rate: 130 },
+          { id: 'emp-4', name: 'Salma Ibrahim', role: 'Dispatch Specialist', rate: 135 }
+        ],
+        // shifts[cycleKey][empId][dayIndex] = 'D' | 'N' | ... | 'R'
+        shifts: {},
+        // blockedDays[cycleKey][dayIndex] = true (sets 'R' for OUT/blocked day)
+        blockedDays: {}
+      };
+    }
+
+    // Compute cycle key ("YYYY-MM", representing 26th of YYYY-(MM-1) to 25th of YYYY-MM)
+    function getDefaultCycleKey(dateObj) {
+      let year = dateObj.getFullYear();
+      let month = dateObj.getMonth() + 1; // 1..12
+      if (dateObj.getDate() >= 26) {
+        month += 1;
+        if (month > 12) {
+          month = 1;
+          year += 1;
+        }
+      }
+      return `${year}-${String(month).padStart(2, '0')}`;
+    }
+
+    // Build list of 26th-to-25th days for a given cycleKey ("YYYY-MM")
+    function getCycleDays(cycleKey) {
+      const parts = cycleKey.split('-').map(Number);
+      const endYear = parts[0];
+      const endMonth = parts[1]; // 1..12, ends on 25th of this month
+
+      // Start date is 26th of previous month
+      const startDate = new Date(endYear, endMonth - 2, 26);
+      const endDate = new Date(endYear, endMonth - 1, 25);
+
+      const days = [];
+      const cursor = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
+      let idx = 0;
+      while (cursor <= endDate) {
+        const weekday = cursor.toLocaleDateString('en-US', { weekday: 'short' });
+        const monthShort = cursor.toLocaleDateString('en-US', { month: 'short' });
+        const dayNum = cursor.getDate();
+        const iso = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+        days.push({
+          index: idx,
+          dayNum,
+          weekday,
+          monthShort,
+          iso,
+          label: `${weekday} ${dayNum} ${monthShort}`
+        });
+        cursor.setDate(cursor.getDate() + 1);
+        idx += 1;
+      }
+      return days;
+    }
+
+    function formatCycleTitle(cycleKey) {
+      const days = getCycleDays(cycleKey);
+      if (!days.length) return cycleKey;
+      const first = days[0];
+      const last = days[days.length - 1];
+      return `${first.dayNum} ${first.monthShort} – ${last.dayNum} ${last.monthShort} ${last.iso.slice(0, 4)}`;
+    }
+
+    let appState = loadLocalState();
+    let firebaseAppInstance = null;
+    let firestoreDb = null;
+    let currentUser = null;
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const fallback = getDefaultState();
+        return {
+          activeCycle: parsed.activeCycle || fallback.activeCycle,
+          selectedDayIndex: typeof parsed.selectedDayIndex === 'number' ? parsed.selectedDayIndex : 0,
+          employees: Array.isArray(parsed.employees) && parsed.employees.length ? parsed.employees : fallback.employees,
+          shifts: parsed.shifts && typeof parsed.shifts === 'object' ? parsed.shifts : {},
+          blockedDays: parsed.blockedDays && typeof parsed.blockedDays === 'object' ? parsed.blockedDays : {}
+        };
+      } catch (err) {
+        console.error('Failed to load local state:', err);
+        return getDefaultState();
+      }
+    }
+
+    // Preserves identical local + Firestore save semantics
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        syncToFirestore();
+      } catch (err) {
+        console.error('Failed to save state:', err);
+        showToast('Error saving data locally');
+      }
+    }
+
+    // Firebase initialization & Firestore persistence helper
+    function initFirebaseIfConfigured(customConfig) {
+      try {
+        const cfgStr = customConfig ? JSON.stringify(customConfig) : localStorage.getItem(FIREBASE_CFG_KEY);
+        if (!cfgStr) return false;
+        const cfg = typeof customConfig === 'object' ? customConfig : JSON.parse(cfgStr);
+        if (!cfg || !cfg.apiKey || !cfg.projectId) return false;
+
+        if (!firebase.apps.length) {
+          firebaseAppInstance = firebase.initializeApp(cfg);
+        } else {
+          firebaseAppInstance = firebase.app();
+        }
+        firestoreDb = firebase.firestore();
+
+        firebase.auth().onAuthStateChanged((user) => {
+          currentUser = user;
+          updateAuthUI();
+          if (user) {
+            loadFromFirestore();
+          }
+        });
+
+        updateSyncBadge('Cloud Ready', 'bg-blue-100 text-blue-700', 'bg-blue-500');
+        return true;
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        showToast('Firebase config error');
+        return false;
+      }
+    }
+
+    function handleGoogleLogin() {
+      try {
+        if (!firebaseAppInstance) {
+          const initialized = initFirebaseIfConfigured();
+          if (!initialized) {
+            showToast('Configure Firebase in Cloud first');
+            openSheet('cloud');
+            return;
+          }
+        }
+        const provider = new firebase.auth.GoogleAuthProvider();
+        firebase.auth().signInWithPopup(provider)
+          .then((result) => {
+            currentUser = result.user;
+            updateAuthUI();
+            showToast(`Signed in as ${result.user.displayName || result.user.email}`);
+            loadFromFirestore();
+          })
+          .catch((err) => {
+            console.error('Google sign-in failed:', err);
+            showToast(err.message || 'Google sign-in cancelled');
+          });
+      } catch (err) {
+        console.error('Auth error:', err);
+        showToast('Google Login unavailable');
+      }
+    }
+
+    function updateAuthUI() {
+      const btnText = document.getElementById('authBtnText');
+      if (!btnText) return;
+      if (currentUser) {
+        const shortName = (currentUser.displayName || currentUser.email || 'Signed In').split(' ')[0];
+        btnText.textContent = shortName;
+        updateSyncBadge('Synced', 'bg-emerald-100 text-emerald-700', 'bg-emerald-500');
+      } else {
+        btnText.textContent = 'Google Login';
+      }
+    }
+
+    function updateSyncBadge(label, pillClasses, dotClass) {
+      const badge = document.getElementById('syncBadge');
+      if (!badge) return;
+      badge.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${pillClasses}`;
+      badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>${escapeHtml(label)}`;
+    }
+
+    function syncToFirestore() {
+      if (!firestoreDb || !currentUser) return;
+      try {
+        const docRef = firestoreDb.collection('lmd_web2_v01').doc(currentUser.uid);
+        docRef.set({
+          updatedAt: new Date().toISOString(),
+          state: appState
+        }, { merge: true }).catch((err) => {
+          console.error('Firestore write failed:', err);
+        });
+      } catch (err) {
+        console.error('Firestore sync exception:', err);
+      }
+    }
+
+    function loadFromFirestore() {
+      if (!firestoreDb || !currentUser) return;
+      try {
+        const docRef = firestoreDb.collection('lmd_web2_v01').doc(currentUser.uid);
+        docRef.get().then((doc) => {
+          if (doc.exists && doc.data() && doc.data().state) {
+            const remote = doc.data().state;
+            appState = {
+              ...appState,
+              ...remote,
+              shifts: remote.shifts || {},
+              blockedDays: remote.blockedDays || {}
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            renderAll();
+            showToast('Loaded data from Firestore');
+          }
+        }).catch((err) => {
+          console.error('Firestore read failed:', err);
+        });
+      } catch (err) {
+        console.error('Firestore load exception:', err);
+      }
+    }
+
+    // Shift getters & setters
+    function getShift(empId, dayIndex) {
+      const cycle = appState.activeCycle;
+      if (appState.blockedDays[cycle] && appState.blockedDays[cycle][dayIndex]) {
+        return 'R';
+      }
+      return (appState.shifts[cycle] && appState.shifts[cycle][empId] && appState.shifts[cycle][empId][dayIndex]) || '';
+    }
+
+    function setShift(empId, dayIndex, code) {
+      const cycle = appState.activeCycle;
+      if (appState.blockedDays[cycle] && appState.blockedDays[cycle][dayIndex] && code !== 'R') {
+        showToast('Day is blocked as R (OUT). Unblock day first.');
+        return;
+      }
+      if (!appState.shifts[cycle]) appState.shifts[cycle] = {};
+      if (!appState.shifts[cycle][empId]) appState.shifts[cycle][empId] = {};
+
+      const current = appState.shifts[cycle][empId][dayIndex] || '';
+      if (current === code) {
+        delete appState.shifts[cycle][empId][dayIndex];
+      } else {
+        appState.shifts[cycle][empId][dayIndex] = code;
+      }
+      saveState();
+      renderEmployees();
+      renderDayStrip();
+    }
+
+    function toggleBlockDay() {
+      const cycle = appState.activeCycle;
+      const dayIdx = appState.selectedDayIndex;
+      if (!appState.blockedDays[cycle]) appState.blockedDays[cycle] = {};
+      const currentlyBlocked = !!appState.blockedDays[cycle][dayIdx];
+
+      if (currentlyBlocked) {
+        delete appState.blockedDays[cycle][dayIdx];
+        showToast('Day unblocked');
+      } else {
+        appState.blockedDays[cycle][dayIdx] = true;
+        if (!appState.shifts[cycle]) appState.shifts[cycle] = {};
+        appState.employees.forEach((emp) => {
+          if (!appState.shifts[cycle][emp.id]) appState.shifts[cycle][emp.id] = {};
+          appState.shifts[cycle][emp.id][dayIdx] = 'R';
+        });
+        showToast('Day marked as R (OUT)');
+      }
+      saveState();
+      renderAll();
+    }
+
+    // Cycle navigation
+    function populateCycleOptions() {
+      const select = document.getElementById('cycleSelect');
+      if (!select) return;
+      const [curY, curM] = appState.activeCycle.split('-').map(Number);
+      const options = [];
+      for (let offset = -6; offset <= 3; offset++) {
+        const d = new Date(curY, curM - 1 + offset, 1);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        options.push(key);
+      }
+      if (!options.includes(appState.activeCycle)) {
+        options.unshift(appState.activeCycle);
+      }
+      select.innerHTML = options.map((key) =>
+        `<option value="${key}" ${key === appState.activeCycle ? 'selected' : ''}>${formatCycleTitle(key)}</option>`
+      ).join('');
+      document.getElementById('cycleLabel').textContent = `26th–25th Cycle · ${appState.activeCycle}`;
+    }
+
+    function stepCycle(delta) {
+      const [y, m] = appState.activeCycle.split('-').map(Number);
+      const next = new Date(y, m - 1 + delta, 1);
+      appState.activeCycle = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}`;
+      appState.selectedDayIndex = 0;
+      saveState();
+      renderAll();
+    }
+
+    function onCycleChange(newKey) {
+      if (!newKey) return;
+      appState.activeCycle = newKey;
+      appState.selectedDayIndex = 0;
+      saveState();
+      renderAll();
+    }
+
+    function selectDay(index) {
+      appState.selectedDayIndex = index;
+      renderDayStrip();
+      renderDayBanner();
+      renderEmployees();
+    }
+
+    // Rendering UI
+    function renderAll() {
+      populateCycleOptions();
+      renderDayStrip();
+      renderDayBanner();
+      renderEmployees();
+    }
+
+    function renderDayStrip() {
+      const strip = document.getElementById('dayStrip');
+      const days = getCycleDays(appState.activeCycle);
+      const cycle = appState.activeCycle;
+      const blockedMap = appState.blockedDays[cycle] || {};
+
+      strip.innerHTML = days.map((d) => {
+        const isSelected = d.index === appState.selectedDayIndex;
+        const isBlocked = !!blockedMap[d.index];
+        const assignedCount = appState.employees.filter((emp) => !!getShift(emp.id, d.index)).length;
+
+        let pillStyle = 'bg-white/80 text-slate-700 border border-slate-200/70 hover:bg-white';
+        if (isSelected) {
+          pillStyle = 'bg-slate-900 text-white shadow-ios-pill border border-slate-900';
+        } else if (isBlocked) {
+          pillStyle = 'bg-rose-100/90 text-rose-800 border border-rose-200';
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="selectDay(${d.index})"
+            class="shrink-0 flex flex-col items-center justify-center w-14 py-1.5 px-1 rounded-2xl transition active:scale-95 ${pillStyle}"
+          >
+            <span class="text-[10px] font-semibold uppercase tracking-wide opacity-75">${d.weekday}</span>
+            <span class="text-sm font-bold leading-tight">${d.dayNum}</span>
+            <span class="mt-0.5 text-[9px] font-semibold px-1.5 rounded-full ${
+              isSelected
+                ? 'bg-white/20 text-white'
+                : isBlocked
+                  ? 'bg-rose-200/80 text-rose-900'
+                  : 'bg-slate-100 text-slate-500'
+            }">${isBlocked ? 'R' : `${assignedCount}/${appState.employees.length}`}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDayBanner() {
+      const days = getCycleDays(appState.activeCycle);
+      const day = days[appState.selectedDayIndex] || days[0];
+      const isBlocked = !!(appState.blockedDays[appState.activeCycle] && appState.blockedDays[appState.activeCycle][day.index]);
+
+      document.getElementById('activeDayTitle').textContent =
+        `Day ${day.index + 1} of ${days.length}${isBlocked ? ' · BLOCKED (R / OUT)' : ''}`;
+      document.getElementById('activeDaySubtitle').textContent = `${day.label} (${day.iso})`;
+
+      const blockBtn = document.getElementById('blockDayBtn');
+      if (isBlocked) {
+        blockBtn.textContent = 'Unblock R';
+        blockBtn.className = 'px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-white hover:bg-slate-900 active:scale-95 transition';
+      } else {
+        blockBtn.textContent = 'Block R (OUT)';
+        blockBtn.className = 'px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/80 hover:bg-rose-100 active:scale-95 transition';
+      }
+    }
+
+    function getEmployeeCycleSummary(empId) {
+      const days = getCycleDays(appState.activeCycle);
+      let workedUnits = 0;
+      let shiftCount = 0;
+      const counts = {};
+
+      days.forEach((d) => {
+        const code = getShift(empId, d.index);
+        if (code) {
+          shiftCount += 1;
+          counts[code] = (counts[code] || 0) + 1;
+          if (SHIFT_META[code]) {
+            workedUnits += SHIFT_META[code].payFactor;
+          }
+        }
+      });
+
+      return { shiftCount, workedUnits, counts };
+    }
+
+    function renderEmployees() {
+      const list = document.getElementById('employeeList');
+      const empty = document.getElementById('emptyState');
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const dayIdx = appState.selectedDayIndex;
+
+      const filtered = appState.employees.filter((emp) =>
+        emp.name.toLowerCase().includes(q) || (emp.role || '').toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      list.innerHTML = filtered.map((emp) => {
+        const currentShift = getShift(emp.id, dayIdx);
+        const summary = getEmployeeCycleSummary(emp.id);
+        const estPay = (summary.workedUnits * (Number(emp.rate) || 0)).toFixed(0);
+        const isBlocked = currentShift === 'R';
+
+        const pillButtonsHtml = SHIFT_CODES.map((code) => {
+          const isActive = currentShift === code;
+          const meta = SHIFT_META[code];
+          const pillCls = isActive
+            ? meta.activeClass
+            : 'bg-slate-100/90 text-slate-700 hover:bg-slate-200/80 border border-slate-200/60';
+
+          return `
+            <button
+              type="button"
+              onclick="setShift('${emp.id}', ${dayIdx}, '${code}')"
+              title="${meta.label}"
+              ${isBlocked ? 'disabled' : ''}
+              class="shift-pill px-3.5 py-2 rounded-full text-xs font-bold tracking-wide select-none ${pillCls} ${isBlocked ? 'opacity-40 cursor-not-allowed' : ''}"
+            >
+              ${code}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article class="bg-white rounded-3xl p-4 shadow-ios-card border border-slate-100/90">
+            <!-- Card Top Header: Employee Name, Role, Cycle Pay & Delete -->
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center shrink-0 border border-slate-200/70">
+                  ${escapeHtml(getInitials(emp.name))}
+                </div>
+                <div class="min-w-0">
+                  <h2 class="text-[16px] font-bold text-slate-900 leading-snug truncate">${escapeHtml(emp.name)}</h2>
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 mt-0.5">
+                    <span>${escapeHtml(emp.role || 'Staff')}</span>
+                    <span>·</span>
+                    <span class="font-medium text-slate-600">${summary.shiftCount}d logged</span>
+                    <span>·</span>
+                    <span class="font-semibold text-emerald-700">$${estPay}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${currentShift ? `
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold ${
+                    isBlocked ? 'bg-rose-100 text-rose-700' : 'bg-blue-50 text-blue-700'
+                  }">${currentShift === 'R' ? 'R (OUT)' : currentShift}</span>
+                ` : `
+                  <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-400">Open</span>
+                `}
+                <button
+                  type="button"
+                  onclick="deleteEmployee('${emp.id}')"
+                  aria-label="Remove ${escapeHtml(emp.name)}"
+                  class="w-8 h-8 rounded-full text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition active:scale-90"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Pill-shaped Shift Buttons Inside Card -->
+            <div class="mt-3.5 flex flex-wrap items-center gap-2">
+              ${pillButtonsHtml}
+              ${currentShift && !isBlocked ? `
+                <button
+                  type="button"
+                  onclick="setShift('${emp.id}', ${dayIdx}, '${currentShift}')"
+                  class="shift-pill px-3 py-2 rounded-full text-xs font-semibold text-slate-500 bg-slate-50 hover:bg-slate-100 border border-dashed border-slate-300"
+                >
+                  Clear
+                </button>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Add & remove employees
+    function openAddEmployeeModal() {
+      openSheet('addEmployee');
+    }
+
+    function addEmployeeFromForm(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById('newEmpName');
+      const roleEl = document.getElementById('newEmpRole');
+      const rateEl = document.getElementById('newEmpRate');
+
+      const name = (nameEl.value || '').trim();
+      const role = (roleEl.value || 'Team Member').trim();
+      const rate = Math.max(0, Number(rateEl.value) || 120);
+
+      if (!name) {
+        showToast('Please enter an employee name');
+        return;
+      }
+
+      appState.employees.push({
+        id: `emp-${Date.now()}`,
+        name,
+        role,
+        rate
+      });
+      saveState();
+      closeSheet();
+      renderAll();
+      showToast(`Added ${name}`);
+    }
+
+    function deleteEmployee(empId) {
+      const target = appState.employees.find((e) => e.id === empId);
+      appState.employees = appState.employees.filter((e) => e.id !== empId);
+      saveState();
+      renderAll();
+      showToast(`Removed ${target ? target.name : 'employee'}`);
+    }
+
+    // Roll Call parser & quick-apply
+    function rpParse(txt) {
+      if (!txt || typeof txt !== 'string') return [];
+      const lines = txt.split(/\r?\n/);
+      const results = [];
+
+      lines.forEach((rawLine) => {
+        const line = rawLine.trim();
+        if (!line || /^[\s\(\)\[\]]*$/.test(line)) return;
+
+        // Match pattern like "Adam Mansour: D" or "Nadia Hassan - N" or "Tariq El-Sayed DS"
+        const match = line.match(/^([^:\-–—]+?)(?:\s*[:\-–—]\s*|\s+)([A-Z]{1,2})$/i);
+        if (!match) return;
+
+        const namePart = match[1].trim().toLowerCase();
+        const codePart = match[2].toUpperCase();
+        const validCode = codePart === 'R' || SHIFT_CODES.includes(codePart) ? codePart : '';
+        if (!validCode) return;
+
+        const matchedEmp = appState.employees.find((e) => e.name.toLowerCase().includes(namePart));
+        if (matchedEmp) {
+          results.push({ emp: matchedEmp, code: validCode });
+        }
+      });
+
+      return results;
+    }
+
+    function applyRollCallText() {
+      const textarea = document.getElementById('rollCallInput');
+      if (!textarea) return;
+      const parsed = rpParse(textarea.value);
+      if (!parsed.length) {
+        showToast('No matching "Name: CODE" lines found');
+        return;
+      }
+      const dayIdx = appState.selectedDayIndex;
+      parsed.forEach(({ emp, code }) => {
+        setShift(emp.id, dayIdx, code);
+      });
+      closeSheet();
+      showToast(`Applied ${parsed.length} roll-call shift(s)`);
+    }
+
+    // Sheets / Modals (Payroll, Roll Call, Cloud, Add Employee)
+    function openSheet(mode) {
+      const backdrop = document.getElementById('sheetBackdrop');
+      const title = document.getElementById('sheetTitle');
+      const subtitle = document.getElementById('sheetSubtitle');
+      const body = document.getElementById('sheetBody');
+
+      if (mode === 'payroll') {
+        title.textContent = 'Cycle Payroll Summary';
+        subtitle.textContent = formatCycleTitle(appState.activeCycle);
+
+        let grandTotal = 0;
+        const rowsHtml = appState.employees.map((emp) => {
+          const sum = getEmployeeCycleSummary(emp.id);
+          const pay = sum.workedUnits * (Number(emp.rate) || 0);
+          grandTotal += pay;
+          return `
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100">
+              <div>
+                <div class="font-semibold text-slate-900">${escapeHtml(emp.name)}</div>
+                <div class="text-xs text-slate-500">${sum.workedUnits.toFixed(2)} units @ $${emp.rate || 0}/unit</div>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-emerald-700">$${pay.toFixed(2)}</div>
+                <div class="text-[11px] text-slate-400">${sum.shiftCount} days</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        body.innerHTML = `
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-between">
+            <div>
+              <div class="text-xs font-medium text-blue-100">Estimated Total Payroll</div>
+              <div class="text-2xl font-bold tracking-tight mt-0.5">$${grandTotal.toFixed(2)}</div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">${appState.employees.length} Staff</span>
+          </div>
+          <div class="space-y-2">${rowsHtml}</div>
+        `;
+      } else if (mode === 'rollcall') {
+        const day = getCycleDays(appState.activeCycle)[appState.selectedDayIndex];
+        title.textContent = 'Quick Roll Call';
+        subtitle.textContent = `Applying to ${day ? day.label : 'selected day'}`;
+
+        body.innerHTML = `
+          <p class="text-xs text-slate-500">Enter one employee per line as <span class="font-semibold text-slate-700">Name: SHIFT</span> (e.g., <span class="font-mono">Adam Mansour: D</span>, <span class="font-mono">Nadia Hassan - N</span>). Supports D, N, DS, V, Z, C, A, S, SM, R.</p>
+          <textarea
+            id="rollCallInput"
+            rows="6"
+            placeholder="Adam Mansour: D&#10;Nadia Hassan: N&#10;Tariq El-Sayed: DS"
+            class="w-full rounded-2xl border border-slate-200 p-3 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+          ></textarea>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeSheet()" class="px-4 py-2.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Cancel</button>
+            <button type="button" onclick="applyRollCallText()" class="px-5 py-2.5 rounded-full text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 shadow-xs">Apply Shifts</button>
+          </div>
+        `;
+      } else if (mode === 'cloud') {
+        title.textContent = 'Firebase & Google Login';
+        subtitle.textContent = 'Cloud Firestore sync & account connection';
+
+        const savedCfg = localStorage.getItem(FIREBASE_CFG_KEY) || '';
+        body.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-semibold text-slate-500">Account Status</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">${currentUser ? escapeHtml(currentUser.email || currentUser.displayName) : 'Not signed in (Local mode)'}</div>
+            </div>
+            <button type="button" onclick="handleGoogleLogin()" class="px-3.5 py-2 rounded-full text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700">
+              ${currentUser ? 'Switch Account' : 'Sign in with Google'}
+            </button>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Firebase Web Config JSON</label>
+            <textarea
+              id="fbConfigTextarea"
+              rows="5"
+              placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'
+              class="w-full rounded-2xl border border-slate-200 p-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+            >${escapeHtml(savedCfg)}</textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="saveFirebaseConfig()" class="px-4 py-2.5 rounded-full text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800">Save & Connect</button>
+          </div>
+        `;
+      } else if (mode === 'addEmployee') {
+        title.textContent = 'Add Employee';
+        subtitle.textContent = 'Add a team member to the current roster';
+
+        body.innerHTML = `
+          <form onsubmit="addEmployeeFromForm(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+              <input id="newEmpName" type="text" required placeholder="e.g., Karim Adel" class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Role / Title</label>
+                <input id="newEmpRole" type="text" placeholder="Operator" class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Unit Rate ($)</label>
+                <input id="newEmpRate" type="number" min="0" step="1" value="130" class="w-full rounded-2xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30" />
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeSheet()" class="px-4 py-2.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Cancel</button>
+              <button type="submit" class="px-5 py-2.5 rounded-full text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700">Save Employee</button>
+            </div>
+          </form>
+        `;
+      }
+
+      backdrop.classList.remove('hidden');
+    }
+
+    function saveFirebaseConfig() {
+      const raw = (document.getElementById('fbConfigTextarea').value || '').trim();
+      if (!raw) {
+        showToast('Paste a Firebase config JSON first');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        localStorage.setItem(FIREBASE_CFG_KEY, JSON.stringify(parsed));
+        if (initFirebaseIfConfigured(parsed)) {
+          showToast('Firebase connected');
+        }
+      } catch (err) {
+        showToast('Invalid JSON format');
+      }
+    }
+
+    function closeSheet() {
+      document.getElementById('sheetBackdrop').classList.add('hidden');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target && e.target.id === 'sheetBackdrop') {
+        closeSheet();
+      }
+    }
+
+    // Excel (.xlsx via JSZip) export
+    async function exportExcelZip() {
+      try {
+        if (!window.JSZip) {
+          showToast('JSZip library not loaded');
+          return;
+        }
+        const days = getCycleDays(appState.activeCycle);
+        const headerCells = ['Employee', 'Role', 'Rate', ...days.map((d) => `${d.dayNum} ${d.monthShort}`), 'Units', 'Est Pay'];
+        const csvLines = [headerCells.map(csvEscape).join(',')];
+
+        appState.employees.forEach((emp) => {
+          const sum = getEmployeeCycleSummary(emp.id);
+          const pay = (sum.workedUnits * (Number(emp.rate) || 0)).toFixed(2);
+          const dayVals = days.map((d) => getShift(emp.id, d.index) || '');
+          csvLines.push([emp.name, emp.role || '', emp.rate || 0, ...dayVals, sum.workedUnits.toFixed(2), pay].map(csvEscape).join(','));
+        });
+
+        const zip = new JSZip();
+        zip.file(`LMD_web2_v01_${appState.activeCycle}.csv`, csvLines.join('\n'));
+        zip.file('README.txt', `LMD web2 v01 export for cycle ${appState.activeCycle} (26th to 25th).`);
+
+        const blob = await zip.generateAsync({ type: 'blob' });
+        triggerDownload(blob, `LMD_web2_v01_${appState.activeCycle}_excel_bundle.zip`);
+        showToast('Exported Excel bundle (.zip)');
+      } catch (err) {
+        console.error('Excel export failed:', err);
+        showToast('Excel export error');
+      }
+    }
+
+    // PDF export via jsPDF
+    function exportPdfReport() {
+      try {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('jsPDF library not loaded');
+          return;
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
+
+        doc.setFontSize(16);
+        doc.text(`LMD web2 v01 — ${formatCycleTitle(appState.activeCycle)}`, 40, 50);
+        doc.setFontSize(10);
+        doc.text(`Generated: ${new Date().toLocaleString()}`, 40, 68);
+
+        let y = 98;
+        appState.employees.forEach((emp, idx) => {
+          if (y > 760) {
+            doc.addPage();
+            y = 50;
+          }
+          const sum = getEmployeeCycleSummary(emp.id);
+          const pay = (sum.workedUnits * (Number(emp.rate) || 0)).toFixed(2);
+          doc.setFontSize(11);
+          doc.text(`${idx + 1}. ${emp.name} (${emp.role || 'Staff'}) — ${sum.shiftCount} shifts | ${sum.workedUnits.toFixed(2)} units | $${pay}`, 40, y);
+          y += 20;
+        });
+
+        doc.save(`LMD_web2_v01_${appState.activeCycle}.pdf`);
+        showToast('Exported PDF report');
+      } catch (err) {
+        console.error('PDF export failed:', err);
+        showToast('PDF export error');
+      }
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function csvEscape(val) {
+      const str = String(val ?? '');
+      if (/[",\n\r]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getInitials(name) {
+      const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return '?';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastText');
+      if (!banner || !text) return;
+      text.textContent = message;
+      banner.classList.remove('opacity-0', '-translate-y-2');
+      banner.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', '-translate-y-2');
+      }, 2400);
+    }
+
+    // Initialize app on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      initFirebaseIfConfigured();
+    });
+  </script>
+</body>
+</html>
