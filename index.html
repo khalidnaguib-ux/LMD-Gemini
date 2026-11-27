@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v01</title>
+<title>LMD Gemini v02</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -126,14 +126,14 @@ tr.gh td{font-weight:700;letter-spacing:.01em}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v01</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v02</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint"><span id="st">…</span></div><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div>
-<div id="lg"><div><b>LMD Gemini v01</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v02</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"]];
@@ -2001,7 +2001,8 @@ setTimeout(goToday,50);
 /* ===== Cloud Firestore ===== */
 var LMDG_CFG='lmdg_fbcfg',LMDG_BAN=['lmd-web2','lmd-roster'];
 function lmdgParse(t){var o={};String(t||'').replace(/["']?(apiKey|authDomain|projectId|storageBucket|messagingSenderId|appId|measurementId)["']?\s*:\s*["']([^"']+)["']/g,function(_,k,v){o[k]=v});return o.apiKey&&o.projectId&&o.appId?o:null}
-var firebaseConfig=(function(){try{return lmdgParse(localStorage.getItem(LMDG_CFG))}catch(e){return null}})();
+var LMDG_DEF={apiKey:"AIzaSyAA20n260QzH2hEeZVgTxBKkQfSmMNsDy0",authDomain:"lmd-gemini.firebaseapp.com",projectId:"lmd-gemini",storageBucket:"lmd-gemini.firebasestorage.app",messagingSenderId:"536607343114",appId:"1:536607343114:web:ecbdabe7b95e2b6f24d5f3",measurementId:"G-6KRQ1D7E67"};
+var firebaseConfig=(function(){try{return lmdgParse(localStorage.getItem(LMDG_CFG))||LMDG_DEF}catch(e){return LMDG_DEF}})();
 if(firebaseConfig&&LMDG_BAN.indexOf(firebaseConfig.projectId)>=0)firebaseConfig=null;
 function lmdgSetup(){
   var box=$("lg").firstElementChild,lgb=$("lgb");
@@ -2014,7 +2015,7 @@ function lmdgSetup(){
     try{localStorage.setItem(LMDG_CFG,JSON.stringify(c))}catch(e){lgMsg("Could not save on this phone");return}
     location.reload()};
 }
-function lmdgResetLink(){var b=document.createElement("button");b.className="lk";b.textContent="Change Firebase project";b.onclick=function(){if(confirm("Forget the saved Firebase project on this phone?")){try{localStorage.removeItem(LMDG_CFG)}catch(e){}location.reload()}};$("lg").firstElementChild.appendChild(b)}
+function lmdgResetLink(){try{if(!localStorage.getItem(LMDG_CFG))return}catch(e){return}var b=document.createElement("button");b.className="lk";b.textContent="Change Firebase project";b.onclick=function(){if(confirm("Forget the saved Firebase project on this phone?")){try{localStorage.removeItem(LMDG_CFG)}catch(e){}location.reload()}};$("lg").firstElementChild.appendChild(b)}
 DL={save:function(o){return new Promise(function(ok){var a=document.createElement("a"),u=URL.createObjectURL(o.data);a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000);ok()})}};
 function lgMsg(t){$("lgm").textContent=t||""}
 function migrate(){
