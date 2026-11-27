@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v03</title>
+<title>LMD Gemini v04</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -122,18 +122,97 @@ tr.gh td{font-weight:700;letter-spacing:.01em}
 #lg button:disabled{opacity:.6}
 #lg textarea{width:100%;min-height:120px;margin-top:4px;padding:10px;border-radius:14px;border:1px solid var(--bd);background:var(--fr);color:var(--tx);font:12px ui-monospace,Menlo,monospace}
 #lg .lk{background:none!important;color:var(--mu)!important;font-size:12px;font-weight:500;padding:8px!important;margin-top:6px}
+/* ===== LMD Gemini v04: tab bar, Today, roster cards, tile pages ===== */
+#tbar{display:none!important}
+.w,#rv,#dash,.pgx{padding-bottom:0}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+#er{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+#tab{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--gl);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-top:1px solid var(--bd)}
+#tab button{background:none;border:none;box-shadow:none;border-radius:16px;padding:4px 0 2px;color:var(--mu);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+#tab button i{width:34px;height:30px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-style:normal;transition:background-color .15s}
+#tab button svg{width:20px;height:20px}
+#tab button.on{color:var(--tx)}
+#tab button.on i{background:color-mix(in srgb,var(--tc) 18%,transparent);color:var(--tc)}
+#tab button[data-t=today]{--tc:#2563eb}#tab button[data-t=roster]{--tc:#4f46e5}#tab button[data-t=reports]{--tc:#e11d48}#tab button[data-q=py]{--tc:#059669}#tab button[data-t=more]{--tc:#64748b}
+/* Today cards (from LMD web v59) */
+.dcard{background:var(--card);border-radius:20px;box-shadow:var(--sh1);margin:12px 10px 0;padding:14px 14px 12px}
+.dcard h3{margin:0 0 10px;font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
+.dg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.dc{border:2px solid var(--cc);background:color-mix(in srgb,var(--cc) 18%,var(--card));border-radius:14px;text-align:center;padding:8px 0 6px}
+.dc b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.dc span{display:block;font-size:11px;font-weight:700;margin-top:2px}
+.dh{margin:14px 0 8px;font-size:13px;font-weight:700;color:var(--mu)}
+.dpw{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.dp{background:var(--fr);color:var(--tx);border-radius:999px;padding:7px 13px;font-size:14px;white-space:nowrap;cursor:pointer}
+.dok{color:#16a34a;font-weight:700;margin-top:10px}.dcard .dok:first-child{margin-top:0}
+.di{display:flex;justify-content:space-between;align-items:center;padding:8px 0 2px;font-weight:600}
+.di[data-q]{cursor:pointer}.di i{font-style:normal;color:var(--ac);font-size:13px}
+.dbig{font-size:34px;font-weight:700;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.dbig small{font-size:14px;font-weight:600;color:var(--mu);letter-spacing:0}
+.dsm{font-size:12px;margin-top:8px}
+.pg{height:8px;border-radius:4px;background:var(--fr);overflow:hidden;margin-top:10px}.pg i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#4f46e5);border-radius:4px}
+.dtap{cursor:pointer}
+.dgr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.dgr b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.dgr span{font-size:11px;color:var(--mu)}
+.dqg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dqg button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px;font-size:11px;line-height:1.15;background:var(--fr);border:none;box-shadow:none;color:var(--tx);min-width:0;border-radius:16px}
+.dqg button b{font-size:21px;font-weight:400}
+.dcust{text-align:center;margin:14px 10px 0}
+/* Roster: day view */
+.rvbar{display:flex;align-items:center;gap:8px;margin:10px 10px 0}
+.seg{display:flex;background:var(--fr);border-radius:999px;padding:3px;flex:1}
+.seg button{flex:1;border:none;background:none;padding:7px 0;font-size:13px;color:var(--mu)}
+.seg button.on{background:var(--card);color:var(--tx);box-shadow:0 2px 6px rgba(15,23,42,.12)}
+.rvbar>button{border:none;background:var(--fr);padding:9px 14px;font-size:13px}
+.rvbar>button:disabled{opacity:.4}
+#dstrip{display:flex;gap:6px;overflow-x:auto;padding:10px 10px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}#dstrip::-webkit-scrollbar{display:none}
+#dstrip button{flex:0 0 48px;border:none;background:var(--card);box-shadow:var(--sh1);border-radius:16px;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:16px;font-weight:700;position:relative}
+#dstrip button small{font-size:10px;font-weight:600;color:var(--mu)}
+#dstrip button.ms{margin-inline-start:8px}
+#dstrip button.td::after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:#ff7a1a}
+#dstrip button.on{background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff}
+#dstrip button.on small{color:rgba(255,255,255,.85)}
+.rvsum{margin:10px 10px 0;background:var(--card);border-radius:18px;box-shadow:var(--sh1);padding:11px 14px}
+.rvsum b.t{display:block;font-size:12px;color:#2563eb;text-transform:uppercase;letter-spacing:.5px}
+.rvsum .cn{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.rvsum .cn span{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--cc,#8a8a82) 20%,transparent);border:1.5px solid var(--cc,var(--bd))}
+#rvq{display:block;width:calc(100% - 20px);margin:10px 10px 0;padding:10px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:16px}
+.rvg{margin:16px 14px 6px;font-size:13px;font-weight:800;color:var(--mu)}
+.ec{background:var(--card);border-radius:20px;box-shadow:var(--sh1);margin:8px 10px 0;padding:11px 12px 10px}
+.ec.jb{opacity:.5}
+.ech{display:flex;align-items:center;justify-content:space-between;gap:10px;direction:rtl}
+.ecn{min-width:0;cursor:pointer}
+.ecn b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ecn small{display:block;font-size:12px;color:var(--mu);margin-top:1px}
+.ecn.sd b{color:#2563eb}.ecn.sn b{color:#16a34a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ecn.sd b{color:#6aaeff}:root:not([data-theme="light"]) .ecn.sn b{color:#55d68a}}
+.bdg{flex:0 0 auto;min-width:46px;height:40px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:16px;background:var(--cc);color:var(--ct);line-height:1}
+.bdg small{font-size:9px;font-weight:600;margin-top:2px}
+.bdg.e{background:var(--fr);color:var(--mu);font-weight:600;font-size:12px}
+.bdg.R{--cc:#000;--ct:#fff}
+.pls{display:flex;gap:6px;overflow-x:auto;margin-top:9px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pls::-webkit-scrollbar{display:none}
+.pls button{flex:0 0 auto;min-width:42px;padding:7px 9px;border-radius:12px;font-size:13px;font-weight:700;border:1.5px solid var(--cc);background:color-mix(in srgb,var(--cc) 14%,transparent);color:var(--tx)}
+.pls button.on{background:var(--cc);color:var(--ct);box-shadow:0 2px 8px rgba(15,23,42,.2)}
+.pls button.X{--cc:#8a8a82;--ct:#fff}
+.pls i{flex:0 0 1px;background:var(--bd);margin:4px 2px;font-style:normal}
+.rvmore{text-align:center;color:var(--mu);font-size:12px;margin:14px}
+/* Tile pages */
+.pgx h2{margin:16px 14px 4px;font-size:22px;letter-spacing:-.02em}
+.pgx p.lb{margin:0 14px 6px;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px}
+.tiles button{border:none;background:var(--card);box-shadow:var(--sh1);border-radius:20px;padding:16px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;line-height:1.2;min-width:0}
+.tiles button i{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;font-style:normal;background:color-mix(in srgb,var(--tc,#2563eb) 14%,transparent)}
 </style>
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v03</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v04</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint"><span id="st">…</span></div><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
-<div class="w"><table id="tb"></table></div>
+<div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
-<div id="er"></div><div id="sh"></div>
-<div id="lg"><div><b>LMD Gemini v03</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
+<div id="lg"><div><b>LMD Gemini v04</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"]];
@@ -1521,7 +1600,7 @@ function rcShare(){
   if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});
   else err('Sharing is not available here - use Send to WhatsApp or Save image','#d2691e',4500)}
 function rcOpen(){
-  var n=bizNow();RCD=new Date(n.getFullYear(),n.getMonth(),n.getDate());RCM='b';RCF='p';RC=null;
+  var n=bizNow();RCD=new Date(n.getFullYear(),n.getMonth(),n.getDate());RCM=(window.RCPRE||{}).m||'b';RCF=(window.RCPRE||{}).f||'p';window.RCPRE={};RC=null;
   rcSheet()}
 function rcSheet(){
   sheet('<b>Daily roll-call</b><div class="bar"><button data-a="rd-">‹</button><div style="flex:3;position:relative;display:flex"><button id="rcd" style="flex:1;pointer-events:none"></button><input type="date" id="rcdp" aria-label="Pick a date" onchange="rcPick(this.value)" style="position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:.02;border-radius:12px;font-size:16px;-webkit-appearance:none;appearance:none"></div><button data-a="rd+">›</button></div><div class="bar"><button id="rmd" data-a="rmd">Day</button><button id="rmn" data-a="rmn">Night</button><button id="rmb" data-a="rmb">Both</button></div><div class="bar"><button id="rfp" data-a="rfp">Original paper</button><button id="rft" data-a="rft">تمام اليومي لاندمارك</button></div><div id="ppx"></div><div id="ppg"></div><input id="pps" placeholder="Site name (موقع)" dir="auto" oninput="ppSite()" value="'+esc((RO.f||{}).site==null?'لاندمارك':RO.f.site)+'"><div id="rcnote" style="color:#d64545;font-size:13px;margin-top:6px"></div><img id="rcimg" alt="" style="width:100%;margin-top:8px;border:1px solid var(--bd);border-radius:8px;background:#fff"><input id="rcn" type="tel" placeholder="WhatsApp number, e.g. 01012345678" value="'+esc(rcNum())+'" oninput="rcSet()"><div class="bar"><a id="rcwa" href="#" target="_blank" rel="noopener" onclick="return rcGo()">Send to WhatsApp</a><button data-a="rh">Share image</button></div><div class="bar"><button data-a="rv">Save image</button><button data-a="x">Close</button></div>');
@@ -2169,6 +2248,189 @@ var _ap=window.ppSetAp;window.ppSetAp=function(s,w,on){var d=new Date(RCD);
     if(w=='m'&&L.locked(d.getFullYear()+'-'+pad(d.getMonth()+1))){err('🔐 This month is locked in the Landmark archive — its signatures can’t be removed','#d64545',4500);return}}
   _ap(s,w,on);setTimeout(function(){P.after(d);L.after(d)},60)};
 window.arDays=window.arOpen;window.arOpen=P.home;window.alOpen=L.home;
+})();
+</script>
+<script>
+/* LMD Gemini v04: Today dashboard (from LMD web v59) + roster day cards + tab bar. Uses the existing data and rules only. */
+(function(){
+var TAB='today',RVM='day',SEL=null;
+/* ---------- Today dashboard (LMD web v59) ---------- */
+var DQ=['shift','today','attn','period','pay','quick','recent'],
+DN={shift:'Shift start',today:'Today',attn:'Needs attention',period:'Pay period',pay:'Payroll snapshot',quick:'Quick actions',recent:'Last changes'};
+function dq(){var d=(RO.f||{}).dash||{},o=(d.o||[]).filter(function(x){return DQ.indexOf(x)>=0});DQ.forEach(function(x){if(o.indexOf(x)<0){if(x=='shift')o.unshift(x);else o.push(x)}});return{o:o,h:(d.h||[]).filter(function(x){return DQ.indexOf(x)>=0})}}
+function dsave(d){RO.f=Object.assign({},RO.f,{dash:d});saveRO()}
+function sn(n){return esc(ppNm(n,2))}
+function pill(e){return '<span class="dp" data-go="'+esc(e.id)+'">'+sn(e.n)+'</span>'}
+function emps(){var o=[];lay().forEach(function(g,gi){g[1].forEach(function(p){o.push({id:p[3],n:p[0],g:gi,s:p[2]})})});return o}
+function card(id,t,b){return '<div class="dcard" data-c="'+id+'"><h3>'+t+'</h3>'+b+'</div>'}
+function fmt(n){return (Math.round(n*100)/100).toLocaleString('en-US')}
+function cToday(){
+  var D=days(),TK=key(bizNow()),ks=D.map(key);
+  if(ks.indexOf(TK)<0)return card('today','Today','<div class="lb">Today is outside the period you are viewing. Use ‹ › above to go back to the current period.</div>');
+  var E=emps(),cnt={},un=[],real={D:0,N:0};
+  E.forEach(function(e){if(jBef(e.id,TK))return;var c=get(e.id,TK);if(!c){un.push(e);return}cnt[c]=(cnt[c]||0)+1;var nt=e.g==3||(e.g<2&&e.s=='N');if(c=='D')real.D++;else if(c=='N')real.N++;else if(c=='DS'){if(nt)real.N++;else real.D++}});
+  cnt.D=real.D;cnt.N=real.N;
+  var ch=K.filter(function(k){return cnt[k[0]]||k[0]=='D'||k[0]=='N'}).map(function(k){return '<div class="dc '+k[0]+'"><b>'+(cnt[k[0]]||0)+'</b><span>'+kd(k[0])+'</span></div>'}).join('');
+  var h='<div class="dg">'+ch+'</div><div class="lb dsm">D and N = real attendance (a double shift counts in his own shift) · DS = how many did a double shift</div>';
+  h+=un.length?'<div class="dh">Not marked yet · '+un.length+'</div><div class="dpw">'+un.map(pill).join('')+'</div>':'<div class="dok">✓ Everyone is marked today</div>';
+  var d=bizNow();return card('today','Today · '+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),h)}
+function cAttn(){
+  var D=days(),E=emps(),it=[],v=[];
+  E.forEach(function(e){var bad=false;D.forEach(function(d){var k=key(d);if(get(e.id,k)=="V"&&jVok(e.id,k))bad=true});if(bad)v.push(e)});
+  if(v.length)it.push('<div class="di"><span>V before 6 days of work · '+v.length+'</span></div><div class="dpw">'+v.map(pill).join('')+'</div>');
+  var o=[];E.forEach(function(e){try{if(pyAbs(e.id).out)o.push(e)}catch(x){}});
+  if(o.length)it.push('<div class="di"><span style="color:#ff453a">OUT · '+o.length+'</span></div><div class="dpw">'+o.map(pill).join('')+'</div>');
+  var t=(RO.f||{}).lastBk,bd=t?Math.floor((Date.now()-new Date(t).getTime())/864e5):999;
+  if(bd>=7)it.push('<div class="di" data-q="bk"><span>'+(t?'Last backup '+bd+' days ago':'No backup saved yet')+'</span><i>Back up ›</i></div>');
+  var fo=(RO.fm||[]).filter(function(e){return e.tr!='returned'&&pinfo(e.i)}).length;
+  if(fo)it.push('<div class="di" data-q="tr"><span>Forms not returned yet · '+fo+'</span><i>Open ›</i></div>');
+  return card('attn','Needs attention',it.length?it.join(''):'<div class="dok">✓ All clear</div>')}
+function cPeriod(){
+  var D=days(),TK=key(bizNow()),ks=D.map(key),i=ks.indexOf(TK),n=D.length,h;
+  var a=D[0].toLocaleDateString('en-GB',{day:'numeric',month:'short'}),b=D[n-1].toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  if(i>=0)h='<div class="dbig">'+(n-1-i)+' <small>days left</small></div><div class="pg"><i style="width:'+Math.round((i+1)/n*100)+'%"></i></div><div class="lb dsm">Day '+(i+1)+' of '+n+' · '+a+' → '+b+'</div>';
+  else if(TK>ks[n-1])h='<div class="dbig" style="font-size:20px">Period ended</div><div class="pg"><i style="width:100%"></i></div><div class="lb dsm">'+a+' → '+b+' · payroll is complete</div>';
+  else h='<div class="dbig" style="font-size:20px">Not started</div><div class="lb dsm">'+a+' → '+b+'</div>';
+  return card('period','Pay period',h)}
+function cPay(){
+  var R;try{R=pyRows()}catch(x){return card('pay','Payroll snapshot','<div class="lb">Open Payroll to see the figures.</div>')}
+  var T=0,O=0,Dd=0,P=0;R.forEach(function(r){T+=r.tot;O+=r.ot;Dd+=r.dd+r.pdd;P+=r.ended?r.cp:r.cp0});
+  var h='<div class="dtap" data-q="py"><div class="dbig">'+fmt(T)+'</div><div class="dgr"><div><b>'+fmt(O)+'</b><span>Overtime</span></div><div><b>'+fmt(Dd)+'</b><span>Deductions</span></div><div><b>'+fmt(P)+'</b><span>'+(R.length&&!R[0].ended?'Comp. at end':'Compensation')+'</span></div></div></div>';
+  return card('pay','Payroll snapshot'+(R.length&&!R[0].ended?' · so far':''),h)}
+function cQuick(){
+  var q=[['pd','📄','Month PDF'],['p2','⏱','Overtime PDF'],['bk','⬇','Backup'],['fx','🗂','Create form'],['xl','📗','Excel'],['tr','📋','Track forms'],['rc','📒','Roll-call'],['fu','📊','Follow-up']];
+  return card('quick','Quick actions','<div class="dqg">'+q.map(function(x){return '<button data-q="'+x[0]+'"><b>'+x[1]+'</b>'+x[2]+'</button>'}).join('')+'</div>')}
+function ssNow(){var n=new Date(),h=n.getHours(),sh=(h>=9&&h<21)?'D':'N',dk=key(bizNow());return{sh:sh,sk:sh=='D'?'d':'n',dk:dk,k:dk+'_'+sh}}
+function ssSet(k,v){var f=Object.assign({},RO.f),ss=Object.assign({},f.ss);ss[k]=Object.assign({},ss[k],v);var ks=Object.keys(ss).sort();while(ks.length>20)delete ss[ks.shift()];f.ss=ss;RO.f=f;saveRO()}
+function cShift(){
+  var N=ssNow(),f=RO.f||{},ss=(f.ss||{})[N.k]||{},tm=((f.tm||{})[N.dk+'_'+N.sk]||{}).p||{},ap=(f.ap||{})[N.dk+'_'+N.sk]||{};
+  var st=[[1,'📥','Shift report from WhatsApp',!!(f.rpt||{})[N.k]],[2,'📒','Check the original paper',!!ss.c],[3,'🕘','التمام اليومي',Object.keys(tm).length>0],[4,'✅','Approve',!!(ap.m&&ap.s)],[5,'📤','Send to upper management',!!ss.s]];
+  var dn=st.filter(function(x){return x[3]}).length,d=bizNow();
+  var h='<div class="lb dsm" style="margin:-4px 0 6px">'+(N.sh=='D'?'☀️ Day shift':'🌙 Night shift')+' · '+d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' · '+dn+' of 5</div><div class="pg" style="margin-bottom:6px"><i style="width:'+dn*20+'%"></i></div>';
+  st.forEach(function(x){h+='<div class="rr ss" data-ss="'+x[0]+'" style="cursor:pointer"><span>'+x[1]+' '+x[2]+'</span><b style="color:'+(x[3]?'#16a34a':'var(--mu)')+';font-size:20px">'+(x[3]?'✓':'○')+'</b></div>'});
+  if(dn==5)h+='<div class="dok">✓ This shift is done</div>';
+  return card('shift','Shift start',h)}
+function ssOpen(m,f){window.RCPRE={m:m,f:f};var b=$('rc');if(b)b.click()}
+var SSB={img:null,pdf:null};
+function ssPrep(){
+  var N=ssNow();SSB={img:null,pdf:null};var n=bizNow(),D=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  cellsOf(D).then(function(c){
+    RC=rcCalc(c,D);RCD=D;RCM=N.sk;RCF='p';
+    var cv=ppDraw();cv.toBlob(function(b){if(b){SSB.img=new File([b],'roll-call-'+N.k+'.png',{type:'image/png'});var x=$('ssi');if(x){x.disabled=false;x.textContent='🖼 Share as image'}}});
+    if(window.jspdf){var site=(RO.f||{}).site==null?'لاندمارك':RO.f.site,doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),pg=ppForm(RC[N.sk],N.sk,site,N.sh=='D'?'صباحية':'ليلية'),w=210,h=w*pg.h/1000;if(h>297){h=297;w=h*1000/pg.h}
+      doc.addImage(pg.cv.toDataURL('image/jpeg',0.92),'JPEG',(210-w)/2,0,w,h);SSB.pdf=new File([doc.output('blob')],'roll-call-'+N.k+'.pdf',{type:'application/pdf'});var y=$('ssp');if(y){y.disabled=false;y.textContent='📄 Share as PDF'}}
+  })}
+window.ssShare=function(w){var N=ssNow(),f=SSB[w];if(!f){err('Still preparing…','#8a8a82',1500);return}
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(function(){ssSet(N.k,{s:1});err('Sent ✓','#2f9e5b',2000);dashRender()},function(){})}
+  else err('Sharing is not available here - use Roll-call > Save image','#d2691e',4500)};
+window.ssMark=function(){var N=ssNow(),ss=((RO.f||{}).ss||{})[N.k]||{};ssSet(N.k,{s:ss.s?0:1});$('sh').style.display='none';dashRender()};
+function ssSend(){
+  var N=ssNow();
+  sheet('<b>Send to upper management</b><div class="lb" style="margin:6px 0">'+(N.sh=='D'?'Day':'Night')+' shift · '+N.dk+' · original paper</div><div class="bar"><button id="ssi" disabled onclick="ssShare(\'img\')">Preparing…</button></div><div class="bar"><button id="ssp" disabled onclick="ssShare(\'pdf\')">Preparing…</button></div><div class="bar"><button onclick="ssMark()">Mark as sent / not sent</button><button data-a="x">Close</button></div><div class="lb" style="font-size:12px">Pick WhatsApp in the share sheet, then choose the chat.</div>');
+  ssPrep()}
+function cRecent(){
+  var h='',L=hist.slice(-4).reverse();
+  if(!L.length)return card('recent','Last changes','<div class="lb">No changes yet in this session.</div>');
+  L.forEach(function(pv){var ks=Object.keys(pv);if(!ks.length)return;var k=ks[0],id=k.slice(0,-11),dt=k.slice(-10),i=pinfo(id),nv=cells[k]||'—',ov=pv[k]||'—';
+    h+='<div class="rr"><span>'+(i?sn(i[0][0]):esc(id))+' <span class="lb">· '+fd(dt).slice(0,5)+'</span></span><span><b>'+kd(ov)+' → '+kd(nv)+'</b>'+(ks.length>1?' <span class="lb">+'+(ks.length-1)+'</span>':'')+'</span></div>'});
+  return card('recent','Last changes',h+'<div class="bar" style="padding:10px 0 0"><button data-q="un">↶ Undo last</button></div>')}
+var F={shift:cShift,today:cToday,attn:cAttn,period:cPeriod,pay:cPay,quick:cQuick,recent:cRecent};
+window.dashRender=function(){
+  var el=$('dash');if(!el||TAB!='today')return;
+  if(!ready){el.innerHTML='<div class="dcard"><div class="lb">Loading…</div></div>';return}
+  var d=dq(),h='';
+  d.o.forEach(function(id){if(d.h.indexOf(id)>=0)return;try{h+=F[id]()}catch(x){h+=card(id,DN[id],'<div class="lb">Could not load this card.</div>')}});
+  el.innerHTML=h+'<div class="dcust"><button data-q="cust">⚙ Customize cards</button></div>'};
+function custOpen(){
+  var d=dq(),h='<b>Customize the Today screen</b><div class="lb" style="font-size:12px;margin-top:4px">Show, hide or reorder the cards.</div>';
+  d.o.forEach(function(id,i){var on=d.h.indexOf(id)<0;h+='<div class="rr"><span>'+DN[id]+'</span><span style="display:flex;gap:6px"><button data-dq="up" data-i="'+id+'"'+(i?'':' disabled')+'>▲</button><button data-dq="dn" data-i="'+id+'"'+(i<d.o.length-1?'':' disabled')+'>▼</button><button data-dq="tg" data-i="'+id+'" style="min-width:76px">'+(on?'Shown':'Hidden')+'</button></span></div>'});
+  sheet(h+'<div class="bar"><button data-a="x">Done</button></div>')}
+$('sh').addEventListener('click',function(e){var b=e.target.closest('[data-dq]');if(!b)return;var d=dq(),id=b.dataset.i,i=d.o.indexOf(id),a=b.dataset.dq;
+  if(a=='up'&&i>0){d.o.splice(i,1);d.o.splice(i-1,0,id)}
+  else if(a=='dn'&&i<d.o.length-1){d.o.splice(i,1);d.o.splice(i+1,0,id)}
+  else if(a=='tg'){var j=d.h.indexOf(id);if(j>=0)d.h.splice(j,1);else d.h.push(id)}
+  dsave(d);custOpen();dashRender()});
+function runQ(q){if(q=='cust'){custOpen();return}if(q=='restore'){if(ready)impA();return}var b=$(q);if(b)b.click()}
+$('dash').addEventListener('click',function(e){var ss=e.target.closest('[data-ss]');if(ss){var N=ssNow(),i=+ss.dataset.ss;if(i==1)$('rp').click();else if(i==2){ssSet(N.k,{c:1});ssOpen(N.sk,'p')}else if(i==3)ssOpen(N.sk,'t');else if(i==4)ssOpen(N.sk,'p');else ssSend();return}
+  var t=e.target.closest('[data-go],[data-q]');if(!t)return;
+  if(t.dataset.go){goCard(t.dataset.go);return}
+  runQ(t.dataset.q)});
+
+/* ---------- Roster: day cards ---------- */
+var PL=['D','N','DS','V','Z','C','A','|','S','SM','VDS','|',''];
+function dayKeys(){return days().map(key)}
+function selOk(){var ks=dayKeys(),TK=key(bizNow());if(!SEL||ks.indexOf(SEL)<0)SEL=ks.indexOf(TK)>=0?TK:ks[0];return ks}
+function rowOf(id){var n=document.querySelector('#tb td.n[data-id="'+id+'"]');return n?n.parentNode:null}
+function rvRender(){
+  var el=$('rv');if(!el||TAB!='roster'||RVM!='day')return;
+  if(!ready){el.innerHTML='<div class="dcard"><div class="lb">Loading…</div></div>';return}
+  var ks=selOk(),D=days(),TK=key(bizNow()),q=(($('rvq')||{}).value||'').trim();
+  var strip=D.map(function(d){var k=key(d);return '<button data-d="'+k+'" class="'+(k==SEL?'on ':'')+(k==TK?'td ':'')+(d.getDate()==1?'ms':'')+'"><small>'+d.toLocaleDateString('en-GB',{weekday:'short'})+'</small>'+d.getDate()+'</button>'}).join('');
+  var sd=new Date(SEL+'T12:00:00'),cnt={},un=0,h='';
+  var rows=document.querySelectorAll('#tb tr');
+  [].forEach.call(rows,function(tr){
+    if(tr.classList.contains('gh')){h+='<div class="rvg" data-gh>'+esc(tr.textContent)+'</div>';return}
+    var n=tr.querySelector('td.n');if(!n)return;
+    var id=n.dataset.id,c=tr.querySelector('td[data-k="'+SEL+'"]');if(!c)return;
+    var code=get(id,SEL),jb=c.classList.contains('jb'),nm=n.childNodes[0]?n.childNodes[0].textContent:'',tt=(n.querySelector('small')||{}).textContent||'';
+    if(!jb){if(code)cnt[code]=(cnt[code]||0)+1;else un++}
+    var full=((pinfo(id)||[['']])[0][0])||'';if(q&&nm.indexOf(q)<0&&full.indexOf(q)<0)return;
+    var cls=(n.classList.contains('sd')?'sd':n.classList.contains('sn')?'sn':'');
+    var bd=jb?'<span class="bdg e">—</span>':code?'<span class="bdg '+code+'">'+((c.classList.contains(code)&&c.innerHTML.trim())||kd(code))+'</span>':'<span class="bdg e">·</span>';
+    var pl=jb?'<div class="lb" style="font-size:12px;margin-top:8px">Before his first working day</div>':'<div class="pls" dir="ltr">'+PL.map(function(p){if(p=='|')return '<i></i>';if(p==='')return '<button class="X" data-p="" data-id="'+id+'">✕</button>';return '<button class="'+p+(code==p?' on':'')+'" data-p="'+p+'" data-id="'+id+'">'+kd(p)+'</button>'}).join('')+'</div>';
+    h+='<div class="ec'+(jb?' jb':'')+'" data-ec="'+id+'"><div class="ech"><div class="ecn '+cls+'" data-cv="'+id+'"><b>'+esc(nm)+'</b>'+(tt?'<small>'+esc(tt)+'</small>':'')+'</div>'+bd+'</div>'+pl+'</div>'});
+  var cn=K.filter(function(k){return cnt[k[0]]}).map(function(k){return '<span class="'+k[0]+'">'+kd(k[0])+' '+cnt[k[0]]+'</span>'}).join('')+(cnt.R?'<span>OUT '+cnt.R+'</span>':'')+(un?'<span>Not marked '+un+'</span>':'<span style="--cc:#16a34a">✓ All marked</span>');
+  var y=el.querySelector('#dstrip'),sl=y?y.scrollLeft:null,qf=document.activeElement&&document.activeElement.id=='rvq';
+  el.innerHTML='<div class="rvbar"><div class="seg"><button class="on" data-m="day">Day</button><button data-m="grid">Month grid</button></div><button data-u="1"'+($('un').disabled?' disabled':'')+'>↶ Undo</button></div>'+
+    '<div id="dstrip">'+strip+'</div>'+
+    '<div class="rvsum"><b class="t">'+sd.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+(SEL==TK?' · Today':'')+'</b><div class="cn">'+cn+'</div></div>'+
+    '<input id="rvq" type="search" placeholder="Search name…" dir="auto" value="'+esc(q)+'">'+h+'<div class="rvmore">Tap a code to mark · tap it again to clear · tap a name for the contact card</div>';
+  var ny=el.querySelector('#dstrip');
+  if(sl!=null)ny.scrollLeft=sl;else{var o=ny.querySelector('.on');if(o)ny.scrollLeft=o.offsetLeft-ny.clientWidth/2+24}
+  if(qf){var r=$('rvq');r.focus();r.setSelectionRange(r.value.length,r.value.length)}
+}
+function mark(id,code){
+  var tr=rowOf(id),c=tr&&tr.querySelector('td[data-k="'+SEL+'"]');if(!c)return;
+  var pb=brush;brush=code;try{c.click()}finally{brush=pb;pal()}
+  rvRender();setTimeout(rvRender,250)
+}
+$('rv').addEventListener('click',function(e){
+  var t;
+  if((t=e.target.closest('[data-d]'))){SEL=t.dataset.d;rvRender();return}
+  if((t=e.target.closest('[data-m]'))){setRV(t.dataset.m);return}
+  if((t=e.target.closest('[data-u]'))){$('un').click();return}
+  if((t=e.target.closest('[data-p]'))){mark(t.dataset.id,t.dataset.p);return}
+  if((t=e.target.closest('[data-cv]'))){if(typeof cardV=='function')cardV(t.dataset.cv);return}
+});
+$('rv').addEventListener('input',function(e){if(e.target.id=='rvq')rvRender()});
+function setRV(m){RVM=m;show()}
+function goCard(id){SEL=null;RVM='day';tabGo('roster');setTimeout(function(){var c=document.querySelector('[data-ec="'+id+'"]');if(c){c.scrollIntoView({block:'center'});c.style.boxShadow='0 0 0 3px #2563eb';setTimeout(function(){c.style.boxShadow=''},1600)}},60)}
+/* grid view gets the same Day / Month grid switch */
+var gb=document.createElement('div');gb.id='rvg2';gb.className='rvbar';gb.innerHTML='<div class="seg"><button data-m="day">Day</button><button class="on" data-m="grid">Month grid</button></div>';
+document.querySelector('.w').parentNode.insertBefore(gb,document.querySelector('.w'));
+gb.addEventListener('click',function(e){var t=e.target.closest('[data-m]');if(t)setRV(t.dataset.m)});
+
+/* ---------- Reports / More pages ---------- */
+var PR=[['pd','📄','Month PDF','#e11d48'],['p2','⏱','Overtime PDF','#f59e0b'],['mm','📊','LMD Monthly','#2563eb'],['xl','📗','Excel','#16a34a'],['fu','📈','Follow-up','#7c3aed'],['tr','📋','Track forms','#0891b2'],['al','🗓','Landmark archive','#4f46e5'],['ar','🔒','Archive','#64748b']];
+var PM=[['rp','📥','Shift report','#2563eb'],['rc','📒','Roll-call','#f59e0b'],['fx','🗂','Create form','#7c3aed'],['nm','👥','Names','#0891b2'],['cb','🪪','Contacts','#16a34a'],['bk','⬇️','Backup','#2563eb'],['restore','♻️','Restore','#e11d48'],['hs','📲','Home Screen','#64748b']];
+function tiles(a){return '<div class="tiles">'+a.map(function(x){return '<button data-q="'+x[0]+'" style="--tc:'+x[3]+'"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('')+'</div>'}
+$('pgr').innerHTML='<h2>Reports</h2><p class="lb">PDFs, Excel and archives for the period shown above.</p>'+tiles(PR);
+$('pgm').innerHTML='<h2>More</h2><p class="lb">Shift tools, names, contacts and your backups.</p>'+tiles(PM);
+[$('pgr'),$('pgm')].forEach(function(p){p.addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(b)runQ(b.dataset.q)})});
+
+/* ---------- Tabs ---------- */
+function vis(el,on){if(el)el.style.display=on?'':'none'}
+function show(){
+  var r=TAB=='roster',g=r&&RVM=='grid';
+  vis($('dash'),TAB=='today');vis($('rv'),r&&!g);vis(document.querySelector('.w'),g);vis($('rvg2'),g);vis($('pal'),g);
+  vis($('pgr'),TAB=='reports');vis($('pgm'),TAB=='more');
+  [].forEach.call(document.querySelectorAll('#tab [data-t]'),function(b){b.classList.toggle('on',b.dataset.t==TAB)});
+  if(TAB=='today')dashRender();if(r&&!g)rvRender();
+}
+window.tabGo=function(t){TAB=t;show();window.scrollTo(0,0)};
+$('tab').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.t){tabGo(b.dataset.t);return}if(b.dataset.q)runQ(b.dataset.q)});
+var _r=render;render=function(){_r.apply(this,arguments);if(TAB=='today')dashRender();else if(TAB=='roster'&&RVM=='day')rvRender()};
+tabGo('today');
 })();
 </script>
 
