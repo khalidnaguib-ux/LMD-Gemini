@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v08</title>
+<title>LMD Gemini v09</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -208,18 +208,24 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .shx{text-align:center;font-size:12px;font-weight:600;color:var(--ac,#2563eb);padding:8px 0 2px;cursor:pointer}
 [data-nl]{cursor:pointer}[data-nl]:active{transform:scale(.96)}
 .dc.X{--cc:#8a8a82;--ct:#fff}
+
+.vbr{display:flex;gap:8px}.vbr button{flex:1;border:none;padding:12px;font-size:15px;background:var(--fr)}
+.vbr .vgo{flex:2;background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff}
+.vbt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.vbt button{border:1px solid var(--bd);background:none;padding:6px 11px;font-size:12px;color:var(--mu)}
+.vbt button.on{background:color-mix(in srgb,#2563eb 14%,transparent);border-color:#2563eb;color:var(--tx)}
+#vbl{line-height:1.5}
 </style>
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v08</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v09</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint"><span id="st">…</span></div><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v08</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v09</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"]];
@@ -2263,9 +2269,9 @@ window.arDays=window.arOpen;window.arOpen=P.home;window.alOpen=L.home;
 (function(){
 var TAB='today',RVM='day',SEL=null;
 /* ---------- Today dashboard (LMD web v59) ---------- */
-var DQ=['shift','today','attn','period','pay','quick','recent'],
-DN={shift:'Shift start',today:'Today',attn:'Needs attention',period:'Pay period',pay:'Payroll snapshot',quick:'Quick actions',recent:'Last changes'};
-function dq(){var d=(RO.f||{}).dash||{},o=(d.o||[]).filter(function(x){return DQ.indexOf(x)>=0});DQ.forEach(function(x){if(o.indexOf(x)<0){if(x=='shift')o.unshift(x);else o.push(x)}});return{o:o,h:(d.h||[]).filter(function(x){return DQ.indexOf(x)>=0})}}
+var DQ=['shift','voice','today','attn','period','pay','quick','recent'],
+DN={voice:'Assistant (voice)',shift:'Shift start',today:'Today',attn:'Needs attention',period:'Pay period',pay:'Payroll snapshot',quick:'Quick actions',recent:'Last changes'};
+function dq(){var d=(RO.f||{}).dash||{},o=(d.o||[]).filter(function(x){return DQ.indexOf(x)>=0});DQ.forEach(function(x){if(o.indexOf(x)<0){if(x=='shift'||x=='voice')o.unshift(x);else o.push(x)}});return{o:o,h:(d.h||[]).filter(function(x){return DQ.indexOf(x)>=0})}}
 function dsave(d){RO.f=Object.assign({},RO.f,{dash:d});saveRO()}
 function sn(n){return esc(ppNm(n,2))}
 function pill(e){return '<span class="dp" data-go="'+esc(e.id)+'">'+sn(e.n)+'</span>'}
@@ -2324,7 +2330,7 @@ function nlOpen(c,dk){var L=attn(dk),a=nlOf(L,c),G0=lay(),d=new Date(dk+'T12:00:
   var h='<b>'+t+'</b><div class="lb" style="font-size:12px;margin:4px 0 6px">'+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+(c=='D'||c=='N'?' · guards on the ground, a DS (day + night) counts in both':c=='un'?'':' · guards only')+'</div>';
   var ax=(c=='D'||c=='DS')?L.ad:'',ay=(c=='N'||c=='DS')?L.an:'';[[ax,'day'],[ay,'night']].forEach(function(q){var p=q[0]&&pinfo(q[0]);if(p)h+='<div class="lb" style="font-size:12px;margin:-2px 0 6px;color:#d2691e">Not counted: '+esc(ppNm(p[0][0],3))+' is acting supervisor (قائم بالعمل) in the '+q[1]+' shift</div>'});
   var C=cellsFor(dk);h+=a.length?a.map(function(e){var cc=gv(C,e.id,dk);return '<div class="rr" data-go="'+esc(e.id)+'" style="cursor:pointer"><span>'+esc(ppNm(e.n,3))+(cc&&cc!=c?' <span class="lb">('+kd(cc)+')</span>':'')+'</span><span class="lb" style="font-size:12px">'+esc(G0[e.g][0])+' ›</span></div>'}).join(''):'<div class="rr">Nobody</div>';
-  sheet(h+'<div class="bar"><button data-a="x">Close</button></div>')}
+  sheet(h+'<div class="bar">'+(a.length&&VOK?'<button data-sayn="1">🔊 Read the names</button>':'')+'<button data-a="x">Close</button></div>')}
 $('sh').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(!g)return;$('sh').style.display='none';goCard(g.dataset.go)});
 function ssSet(k,v){var f=Object.assign({},RO.f),ss=Object.assign({},f.ss);ss[k]=Object.assign({},ss[k],v);var ks=Object.keys(ss).sort();while(ks.length>20)delete ss[ks.shift()];f.ss=ss;RO.f=f;saveRO()}
 var SSO={};
@@ -2365,8 +2371,8 @@ function cRecent(){
   L.forEach(function(pv){var ks=Object.keys(pv);if(!ks.length)return;var k=ks[0],id=k.slice(0,-11),dt=k.slice(-10),i=pinfo(id),nv=cells[k]||'—',ov=pv[k]||'—';
     h+='<div class="rr"><span>'+(i?sn(i[0][0]):esc(id))+' <span class="lb">· '+fd(dt).slice(0,5)+'</span></span><span><b>'+kd(ov)+' → '+kd(nv)+'</b>'+(ks.length>1?' <span class="lb">+'+(ks.length-1)+'</span>':'')+'</span></div>'});
   return card('recent','Last changes',h+'<div class="bar" style="padding:10px 0 0"><button data-q="un">↶ Undo last</button></div>')}
-var F={shift:cShift,today:cToday,attn:cAttn,period:cPeriod,pay:cPay,quick:cQuick,recent:cRecent};
-window.dashRender=function(){
+var F={voice:cVoice,shift:cShift,today:cToday,attn:cAttn,period:cPeriod,pay:cPay,quick:cQuick,recent:cRecent};
+window.dashRender=function(){if(ready)vbReady();
   var el=$('dash');if(!el||TAB!='today')return;
   if(!ready){el.innerHTML='<div class="dcard"><div class="lb">Loading…</div></div>';return}
   var d=dq(),h='';
@@ -2389,6 +2395,55 @@ $('dash').addEventListener('click',function(e){
   var t=e.target.closest('[data-go],[data-q]');if(!t)return;
   if(t.dataset.go){goCard(t.dataset.go);return}
   runQ(t.dataset.q)});
+
+
+/* ---------- Voice assistant (free: the phone's own voice) ---------- */
+function VB(){return Object.assign({on:1,lang:'ar',auto:1,warn:1},(RO.f||{}).vb||{})}
+function vbSet(o){RO.f=Object.assign({},RO.f,{vb:Object.assign(VB(),o)});saveRO()}
+var VLAST='',VPEND=false,VDONE=false,VOK=!!window.speechSynthesis;
+function say(t,lang){if(!VOK||!t)return;var v=VB();if(!v.on)return;lang=lang||v.lang;VLAST=t;
+  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t),pre=lang=='en'?'en':'ar',vs=speechSynthesis.getVoices().filter(function(x){return (x.lang||'').toLowerCase().indexOf(pre)==0});
+    u.lang=lang=='en'?'en-US':'ar-SA';if(vs.length)u.voice=vs.filter(function(x){return x.localService})[0]||vs[0];u.rate=lang=='ar'?0.95:1;speechSynthesis.speak(u)}catch(e){}
+  var x=$('vbl');if(x)x.textContent=t}
+function vbStop(){try{speechSynthesis.cancel()}catch(e){}}
+if(VOK)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){}}catch(e){}
+var STA=['قراءة تقرير الواتساب','مراجعة الورقة الأصلية','تقارير LMD اليومية','الاعتماد','الإرسال للإدارة','المتابعة'],STE=['the WhatsApp report','checking the paper','the LMD daily reports','approval','sending to management','the follow-up'];
+function stepsOf(sh){var N=shOf(sh),f=RO.f||{},ss=(f.ss||{})[N.k]||{},tm=((f.tm||{})[N.dk+'_'+N.sk]||{}).p||{},ap=(f.ap||{})[N.dk+'_'+N.sk]||{};
+  return [!!(f.rpt||{})[N.k],!!ss.c,Object.keys(tm).length>0,!!(ap.m&&ap.s),!!ss.s,!!ss.u]}
+function brief(lang){
+  var ar=(lang||VB().lang)!='en',h=new Date().getHours(),sh=ssNow().sh,st=stepsOf(sh),dn=st.filter(Boolean).length,nx=st.indexOf(false),L=attn(key(bizNow())),o=[];
+  if(L.wait)return ar?'لحظة، جاري تحميل بيانات اليوم.':'One moment, loading today.';
+  var D=L.D.length,N=L.N.length,DS=(L.c_DS||[]).length,un=L.un.length,A=(L.c_A||[]).length,V=(L.c_V||[]).length;
+  var out=0;try{emps().forEach(function(e){if(pyAbs(e.id).out)out++})}catch(x){}
+  var t=(RO.f||{}).lastBk,bd=t?Math.floor((Date.now()-new Date(t).getTime())/864e5):999;
+  if(ar){o.push(h>=5&&h<12?'صباح الخير.':'مساء الخير.');
+    o.push((sh=='D'?'الوردية النهارية':'الوردية الليلية')+' الآن. تم '+dn+' من 6 خطوات.'+(nx>=0?' الخطوة التالية: '+STA[nx]+'.':' الوردية مكتملة.'));
+    o.push('الأفراد في النهاري '+D+'، وفي الليلي '+N+'، والتطبيق '+DS+'.');
+    if(V)o.push('في إجازة '+V+'.');if(A)o.push('غياب '+A+'.');
+    o.push(un?un+' غير مسجلين حتى الآن.':'الكل مسجل.');
+    if(out)o.push('تنبيه: '+out+' خارج الخدمة بسبب الغياب.');
+    if(bd>=7)o.push(t?'لم يتم عمل نسخة احتياطية منذ '+bd+' يوم.':'لم يتم عمل نسخة احتياطية بعد.')}
+  else{o.push(h>=5&&h<12?'Good morning.':'Good evening.');
+    o.push((sh=='D'?'Day':'Night')+' shift now. '+dn+' of 6 steps done.'+(nx>=0?' Next step: '+STE[nx]+'.':' The shift is complete.'));
+    o.push('Guards on the ground: day '+D+', night '+N+', double shifts '+DS+'.');
+    if(V)o.push(V+' on leave.');if(A)o.push(A+' absent.');
+    o.push(un?un+' not marked yet.':'Everyone is marked.');
+    if(out)o.push('Warning: '+out+' out because of absence.');
+    if(bd>=7)o.push(t?'No backup for '+bd+' days.':'No backup saved yet.')}
+  return o.join(' ')}
+function cVoice(){var v=VB(),tg=function(k,on,a,b){return '<button data-vb="'+k+'" class="'+(on?'on':'')+'">'+(on?a:b)+'</button>'};
+  if(!VOK)return card('voice','🔊 Assistant','<div class="lb">This browser has no voice. Open the app in Safari on iPhone.</div>');
+  return card('voice','🔊 Assistant','<div class="vbr"><button data-vb="go" class="vgo">▶ '+(v.lang=='en'?'Brief me':'لخّص لي')+'</button><button data-vb="stop">■ Stop</button></div>'+
+    '<div class="vbt">'+tg('on',v.on,'🔊 Voice on','🔇 Voice off')+tg('lang',v.lang=='ar','العربية','English')+tg('auto',v.auto,'✓ Speak on open','Speak on open: off')+tg('warn',v.warn,'✓ Speak warnings','Warnings: off')+'</div>'+
+    '<div id="vbl" class="lb dsm" dir="auto">'+esc(VLAST||'Tap “Brief me” to hear the shift summary. With “Speak on open”, it talks at your first tap after opening the app.')+'</div>')}
+function vbReady(){if(VDONE)return;VDONE=true;if(VB().auto&&VB().on)VPEND=true}
+['touchend','click'].forEach(function(ev){document.addEventListener(ev,function(e){if(!VPEND)return;if(e.target.closest&&e.target.closest('[data-vb]'))return;VPEND=false;setTimeout(function(){say(brief())},50)},true)});
+$('dash').addEventListener('click',function(e){var b=e.target.closest('[data-vb]');if(!b)return;e.stopPropagation();var k=b.dataset.vb,v=VB();VPEND=false;
+  if(k=='go'){say(brief());return}if(k=='stop'){vbStop();return}
+  if(k=='on'){vbSet({on:v.on?0:1});if(v.on)vbStop()}else if(k=='lang')vbSet({lang:v.lang=='ar'?'en':'ar'});else if(k=='auto')vbSet({auto:v.auto?0:1});else if(k=='warn')vbSet({warn:v.warn?0:1});
+  dashRender()},true);
+var _err=err;err=function(m){var r=_err.apply(this,arguments);try{if(/⛔|Not allowed|can’t|Max /.test(m)&&VB().warn)say(String(m).replace(/⛔/g,''),'en')}catch(x){}return r};
+$('sh').addEventListener('click',function(e){var b=e.target.closest('[data-sayn]');if(!b)return;var t=[].map.call($('sh').querySelectorAll('[data-go] span:first-child'),function(x){return x.textContent.replace(/\(.*\)/,'')}),hd=($('sh').querySelector('b')||{}).textContent||'';say((VB().lang=='en'?hd.replace(/·/,':')+'. ':'العدد '+t.length+'. ')+t.join('، '),'ar')});
 
 /* ---------- Copy ID scans / archive images from LMD web2 (read only) ---------- */
 var W2={apiKey:"AIzaSyBfleiPGaA_9QjtUf7piRANhoseqC-yCqU",authDomain:"lmd-web2.firebaseapp.com",projectId:"lmd-web2",storageBucket:"lmd-web2.firebasestorage.app",messagingSenderId:"879200044556",appId:"1:879200044556:web:6d569eb0932461c8ddd029"};
