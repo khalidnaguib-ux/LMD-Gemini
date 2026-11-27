@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v02</title>
+<title>LMD Gemini v03</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -126,14 +126,14 @@ tr.gh td{font-weight:700;letter-spacing:.01em}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v02</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v03</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint"><span id="st">…</span></div><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div>
-<div id="lg"><div><b>LMD Gemini v02</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v03</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"]];
@@ -723,7 +723,7 @@ function impAA(){
     if(r.fm&&r.fm.length){var hs={};(RO.fm||[]).forEach(function(q){hs[q.h]=1});RO.fm=(RO.fm||[]).concat(r.fm.filter(function(q){return !hs[q.h]}))}}
   var p=Promise.resolve();
   ks.forEach(function(m){var cl=ms[m]||{};p=p.then(function(){return DB.collection("data/users/"+UID).doc("p-"+m).set({c:cl})})});
-  p.then(function(){saveRO();return load()}).then(function(){render();sheet('<b>Restored '+ks.length+' month(s)</b><div class="bar"><button data-a="x">Close</button></div>')}).catch(function(){err("Restore failed - try again")});
+  p.then(function(){saveRO();return load()}).then(function(){render();sheet('<b>Restored '+ks.length+' month(s)</b><div class="bar"><button data-a="x">Close</button></div>')}).catch(function(e){err("Restore failed: "+(e&&(e.code||e.message)||"error"),"#d64545",9000)});
 }
 function ageOf(dob){var p=dob.split("-"),n=new Date(),a=n.getFullYear()-+p[0];if(n.getMonth()+1<+p[1]||(n.getMonth()+1==+p[1]&&n.getDate()<+p[2]))a--;return a}
 function callFB(m){
