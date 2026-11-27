@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v06</title>
+<title>LMD Gemini v07</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -212,14 +212,14 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v06</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v07</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint"><span id="st">…</span></div><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v06</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v07</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"]];
@@ -2277,7 +2277,7 @@ function cToday(){
   if(ks.indexOf(TK)<0)return card('today','Today','<div class="lb">Today is outside the period you are viewing. Use ‹ › above to go back to the current period.</div>');
   var L=attn(TK),un=L.un;
   var ch=K.filter(function(k){return nlOf(L,k[0]).length||k[0]=='D'||k[0]=='N'||k[0]=='DS'}).map(function(k){return chip(L,k[0],TK)}).join('');
-  var h='<div class="dg">'+ch+'</div><div class="lb dsm">Tap a box to see the names · D and N = real attendance (a double shift counts in his own shift) · DS = how many did a double shift</div>';
+  var h='<div class="dg">'+ch+'</div><div class="lb dsm">Tap a box to see the names · guards (فرد) only · D and N = guards on the ground in that shift, a DS (day + night on the same date) counts in both · DS = how many did a double shift</div>';
   h+=un.length?'<div class="dh">Not marked yet · '+un.length+'</div><div class="dpw">'+un.map(pill).join('')+'</div>':'<div class="dok">✓ Everyone is marked today</div>';
   var d=bizNow();return card('today','Today · '+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),h)}
 function cAttn(){
@@ -2312,12 +2312,12 @@ var TC={};
 function cellsFor(dk){if(dayKeys().indexOf(dk)>=0)return cells;var d=new Date(dk+'T12:00:00'),p=pidOf(d);if(TC.p==p)return TC.c;
   if(TC.w!=p){TC.w=p;cellsOf(d).then(function(c){TC={p:p,c:c};dashRender()},function(){TC.w=null})}return null}
 function gv(C,id,k){return (C&&C[id+'_'+k])||''}
-function attn(dk){var L={D:[],N:[],un:[]},C=cellsFor(dk);if(!C){L.wait=1;return L}emps().forEach(function(e){if(jBef(e.id,dk))return;var c=gv(C,e.id,dk);if(!c){L.un.push(e);return}(L['c_'+c]=L['c_'+c]||[]).push(e);var nt=e.g==3||(e.g<2&&e.s=='N');if(c=='D'||(c=='DS'&&!nt))L.D.push(e);else if(c=='N'||(c=='DS'&&nt))L.N.push(e)});return L}
+function attn(dk){var L={D:[],N:[],un:[]},C=cellsFor(dk);if(!C){L.wait=1;return L}emps().forEach(function(e){if(jBef(e.id,dk))return;var c=gv(C,e.id,dk);if(!c){L.un.push(e);return}if(e.g<2)return;/* guards (فرد) only */(L['c_'+c]=L['c_'+c]||[]).push(e);if(c=='D'||c=='DS')L.D.push(e);if(c=='N'||c=='DS')L.N.push(e)});return L}
 function nlOf(L,c){return c=='D'||c=='N'||c=='un'?L[c]:(L['c_'+c]||[])}
 function chip(L,c,dk){var n=L.wait?'…':nlOf(L,c).length;return '<div class="dc '+(c=='un'?'X':c)+'" data-nl="'+c+'" data-dk="'+dk+'"><b>'+n+'</b><span>'+(c=='un'?'Not marked':kd(c))+'</span></div>'}
 function nlOpen(c,dk){var L=attn(dk),a=nlOf(L,c),G0=lay(),d=new Date(dk+'T12:00:00');
-  var t=(c=='un'?'Not marked':c=='D'?'Day shift attendance (D)':c=='N'?'Night shift attendance (N)':kd(c))+' · '+a.length;
-  var h='<b>'+t+'</b><div class="lb" style="font-size:12px;margin:4px 0 6px">'+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+(c=='D'||c=='N'?' · includes a double shift (DS) in his own shift':'')+'</div>';
+  var t=(c=='un'?'Not marked':c=='D'?'Guards in the day shift (D)':c=='N'?'Guards in the night shift (N)':kd(c))+' · '+a.length;
+  var h='<b>'+t+'</b><div class="lb" style="font-size:12px;margin:4px 0 6px">'+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+(c=='D'||c=='N'?' · guards on the ground, a DS (day + night) counts in both':c=='un'?'':' · guards only')+'</div>';
   var C=cellsFor(dk);h+=a.length?a.map(function(e){var cc=gv(C,e.id,dk);return '<div class="rr" data-go="'+esc(e.id)+'" style="cursor:pointer"><span>'+esc(ppNm(e.n,3))+(cc&&cc!=c?' <span class="lb">('+kd(cc)+')</span>':'')+'</span><span class="lb" style="font-size:12px">'+esc(G0[e.g][0])+' ›</span></div>'}).join(''):'<div class="rr">Nobody</div>';
   sheet(h+'<div class="bar"><button data-a="x">Close</button></div>')}
 $('sh').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(!g)return;$('sh').style.display='none';goCard(g.dataset.go)});
@@ -2410,24 +2410,23 @@ function rvRender(){
   if(!ready){el.innerHTML='<div class="dcard"><div class="lb">Loading…</div></div>';return}
   var ks=selOk(),D=days(),TK=key(bizNow()),q=(($('rvq')||{}).value||'').trim();
   var strip=D.map(function(d){var k=key(d);return '<button data-d="'+k+'" class="'+(k==SEL?'on ':'')+(k==TK?'td ':'')+(d.getDate()==1?'ms':'')+'"><small>'+d.toLocaleDateString('en-GB',{weekday:'short'})+'</small>'+d.getDate()+'</button>'}).join('');
-  var sd=new Date(SEL+'T12:00:00'),cnt={},un=0,h='';
+  var sd=new Date(SEL+'T12:00:00'),AL=attn(SEL),h='';
   var rows=document.querySelectorAll('#tb tr');
   [].forEach.call(rows,function(tr){
     if(tr.classList.contains('gh')){h+='<div class="rvg" data-gh>'+esc(tr.textContent)+'</div>';return}
     var n=tr.querySelector('td.n');if(!n)return;
     var id=n.dataset.id,c=tr.querySelector('td[data-k="'+SEL+'"]');if(!c)return;
     var code=get(id,SEL),jb=c.classList.contains('jb'),nm=n.childNodes[0]?n.childNodes[0].textContent:'',tt=(n.querySelector('small')||{}).textContent||'';
-    if(!jb){if(code)cnt[code]=(cnt[code]||0)+1;else un++}
     var full=((pinfo(id)||[['']])[0][0])||'';if(q&&nm.indexOf(q)<0&&full.indexOf(q)<0)return;
     var cls=(n.classList.contains('sd')?'sd':n.classList.contains('sn')?'sn':'');
     var bd=jb?'<span class="bdg e">—</span>':code?'<span class="bdg '+code+'">'+((c.classList.contains(code)&&c.innerHTML.trim())||kd(code))+'</span>':'<span class="bdg e">·</span>';
     var pl=jb?'<div class="lb" style="font-size:12px;margin-top:8px">Before his first working day</div>':'<div class="pls" dir="ltr">'+PL.map(function(p){if(p=='|')return '<i></i>';if(p==='')return '<button class="X" data-p="" data-id="'+id+'">✕</button>';return '<button class="'+p+(code==p?' on':'')+'" data-p="'+p+'" data-id="'+id+'">'+kd(p)+'</button>'}).join('')+'</div>';
     h+='<div class="ec'+(jb?' jb':'')+'" data-ec="'+id+'"><div class="ech"><div class="ecn '+cls+'" data-cv="'+id+'"><b>'+esc(nm)+'</b>'+(tt?'<small>'+esc(tt)+'</small>':'')+'</div>'+bd+'</div>'+pl+'</div>'});
-  var cn=K.filter(function(k){return cnt[k[0]]}).map(function(k){return '<span class="'+k[0]+'">'+kd(k[0])+' '+cnt[k[0]]+'</span>'}).join('')+(cnt.R?'<span>OUT '+cnt.R+'</span>':'')+(un?'<span>Not marked '+un+'</span>':'<span style="--cc:#16a34a">✓ All marked</span>');
+  var un=AL.un.length,cn=K.filter(function(k){return k[0]=='D'||k[0]=='N'||nlOf(AL,k[0]).length}).map(function(k){return '<span class="'+k[0]+'" data-nl="'+k[0]+'" data-dk="'+SEL+'">'+kd(k[0])+' '+nlOf(AL,k[0]).length+'</span>'}).join('')+((AL.c_R||[]).length?'<span>OUT '+AL.c_R.length+'</span>':'')+(un?'<span data-nl="un" data-dk="'+SEL+'">Not marked '+un+'</span>':'<span style="--cc:#16a34a">✓ All marked</span>');
   var y=el.querySelector('#dstrip'),sl=y?y.scrollLeft:null,qf=document.activeElement&&document.activeElement.id=='rvq';
   el.innerHTML='<div class="rvbar"><div class="seg"><button class="on" data-m="day">Day</button><button data-m="grid">Month grid</button></div><button data-u="1"'+($('un').disabled?' disabled':'')+'>↶ Undo</button></div>'+
     '<div id="dstrip">'+strip+'</div>'+
-    '<div class="rvsum"><b class="t">'+sd.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+(SEL==TK?' · Today':'')+'</b><div class="cn">'+cn+'</div></div>'+
+    '<div class="rvsum"><b class="t">'+sd.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+(SEL==TK?' · Today':'')+'</b><div class="cn">'+cn+'</div><div class="lb" style="font-size:11px;margin-top:6px">Guards (فرد) on the ground · a DS counts in D and N · tap for names</div></div>'+
     '<input id="rvq" type="search" placeholder="Search name…" dir="auto" value="'+esc(q)+'">'+h+'<div class="rvmore">Tap a code to mark · tap it again to clear · tap a name for the contact card</div>';
   var ny=el.querySelector('#dstrip');
   if(sl!=null)ny.scrollLeft=sl;else{var o=ny.querySelector('.on');if(o)ny.scrollLeft=o.offsetLeft-ny.clientWidth/2+24}
@@ -2440,6 +2439,7 @@ function mark(id,code){
 }
 $('rv').addEventListener('click',function(e){
   var t;
+  if((t=e.target.closest('[data-nl]'))){nlOpen(t.dataset.nl,t.dataset.dk);return}
   if((t=e.target.closest('[data-d]'))){SEL=t.dataset.d;rvRender();return}
   if((t=e.target.closest('[data-m]'))){setRV(t.dataset.m);return}
   if((t=e.target.closest('[data-u]'))){$('un').click();return}
