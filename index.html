@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v10</title>
+<title>LMD Gemini v11</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -208,29 +208,18 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .shx{text-align:center;font-size:12px;font-weight:600;color:var(--ac,#2563eb);padding:8px 0 2px;cursor:pointer}
 [data-nl]{cursor:pointer}[data-nl]:active{transform:scale(.96)}
 .dc.X{--cc:#8a8a82;--ct:#fff}
-
-.vbr{display:flex;gap:8px}.vbr button{flex:1;border:none;padding:12px;font-size:15px;background:var(--fr)}
-.vbr .vgo{flex:2;background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff}
-.vbt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.vbt button{border:1px solid var(--bd);background:none;padding:6px 11px;font-size:12px;color:var(--mu)}
-.vbt button.on{background:color-mix(in srgb,#2563eb 14%,transparent);border-color:#2563eb;color:var(--tx)}
-#vbl{line-height:1.5}
-
-.adv{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
-.av{display:flex;align-items:center;gap:10px;background:var(--fr);border-radius:14px;padding:9px 10px;font-size:13.5px;line-height:1.35}
-.av i{font-style:normal;font-size:18px;flex:0 0 auto}.av span{flex:1}
-.av button{flex:0 0 auto;border:none;background:var(--card);padding:7px 11px;font-size:12px;color:#2563eb;box-shadow:var(--sh1)}
 </style>
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v10</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v11</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint"><span id="st">…</span></div><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v10</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v11</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"]];
@@ -2274,9 +2263,9 @@ window.arDays=window.arOpen;window.arOpen=P.home;window.alOpen=L.home;
 (function(){
 var TAB='today',RVM='day',SEL=null;
 /* ---------- Today dashboard (LMD web v59) ---------- */
-var DQ=['shift','voice','today','attn','period','pay','quick','recent'],
-DN={voice:'Assistant (voice)',shift:'Shift start',today:'Today',attn:'Needs attention',period:'Pay period',pay:'Payroll snapshot',quick:'Quick actions',recent:'Last changes'};
-function dq(){var d=(RO.f||{}).dash||{},o=(d.o||[]).filter(function(x){return DQ.indexOf(x)>=0});DQ.forEach(function(x){if(o.indexOf(x)<0){if(x=='shift'||x=='voice')o.unshift(x);else o.push(x)}});return{o:o,h:(d.h||[]).filter(function(x){return DQ.indexOf(x)>=0})}}
+var DQ=['shift','today','attn','period','pay','quick','recent'],
+DN={shift:'Shift start',today:'Today',attn:'Needs attention',period:'Pay period',pay:'Payroll snapshot',quick:'Quick actions',recent:'Last changes'};
+function dq(){var d=(RO.f||{}).dash||{},o=(d.o||[]).filter(function(x){return DQ.indexOf(x)>=0});DQ.forEach(function(x){if(o.indexOf(x)<0){if(x=='shift')o.unshift(x);else o.push(x)}});return{o:o,h:(d.h||[]).filter(function(x){return DQ.indexOf(x)>=0})}}
 function dsave(d){RO.f=Object.assign({},RO.f,{dash:d});saveRO()}
 function sn(n){return esc(ppNm(n,2))}
 function pill(e){return '<span class="dp" data-go="'+esc(e.id)+'">'+sn(e.n)+'</span>'}
@@ -2335,7 +2324,7 @@ function nlOpen(c,dk){var L=attn(dk),a=nlOf(L,c),G0=lay(),d=new Date(dk+'T12:00:
   var h='<b>'+t+'</b><div class="lb" style="font-size:12px;margin:4px 0 6px">'+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+(c=='D'||c=='N'?' · guards on the ground, a DS (day + night) counts in both':c=='un'?'':' · guards only')+'</div>';
   var ax=(c=='D'||c=='DS')?L.ad:'',ay=(c=='N'||c=='DS')?L.an:'';[[ax,'day'],[ay,'night']].forEach(function(q){var p=q[0]&&pinfo(q[0]);if(p)h+='<div class="lb" style="font-size:12px;margin:-2px 0 6px;color:#d2691e">Not counted: '+esc(ppNm(p[0][0],3))+' is acting supervisor (قائم بالعمل) in the '+q[1]+' shift</div>'});
   var C=cellsFor(dk);h+=a.length?a.map(function(e){var cc=gv(C,e.id,dk);return '<div class="rr" data-go="'+esc(e.id)+'" style="cursor:pointer"><span>'+esc(ppNm(e.n,3))+(cc&&cc!=c?' <span class="lb">('+kd(cc)+')</span>':'')+'</span><span class="lb" style="font-size:12px">'+esc(G0[e.g][0])+' ›</span></div>'}).join(''):'<div class="rr">Nobody</div>';
-  sheet(h+'<div class="bar">'+(a.length&&VOK?'<button data-sayn="1">🔊 Read the names</button>':'')+'<button data-a="x">Close</button></div>')}
+  sheet(h+'<div class="bar"><button data-a="x">Close</button></div>')}
 $('sh').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(!g)return;$('sh').style.display='none';goCard(g.dataset.go)});
 function ssSet(k,v){var f=Object.assign({},RO.f),ss=Object.assign({},f.ss);ss[k]=Object.assign({},ss[k],v);var ks=Object.keys(ss).sort();while(ks.length>20)delete ss[ks.shift()];f.ss=ss;RO.f=f;saveRO()}
 var SSO={};
@@ -2376,8 +2365,8 @@ function cRecent(){
   L.forEach(function(pv){var ks=Object.keys(pv);if(!ks.length)return;var k=ks[0],id=k.slice(0,-11),dt=k.slice(-10),i=pinfo(id),nv=cells[k]||'—',ov=pv[k]||'—';
     h+='<div class="rr"><span>'+(i?sn(i[0][0]):esc(id))+' <span class="lb">· '+fd(dt).slice(0,5)+'</span></span><span><b>'+kd(ov)+' → '+kd(nv)+'</b>'+(ks.length>1?' <span class="lb">+'+(ks.length-1)+'</span>':'')+'</span></div>'});
   return card('recent','Last changes',h+'<div class="bar" style="padding:10px 0 0"><button data-q="un">↶ Undo last</button></div>')}
-var F={voice:cVoice,shift:cShift,today:cToday,attn:cAttn,period:cPeriod,pay:cPay,quick:cQuick,recent:cRecent};
-window.dashRender=function(){if(ready)vbReady();
+var F={shift:cShift,today:cToday,attn:cAttn,period:cPeriod,pay:cPay,quick:cQuick,recent:cRecent};
+window.dashRender=function(){
   var el=$('dash');if(!el||TAB!='today')return;
   if(!ready){el.innerHTML='<div class="dcard"><div class="lb">Loading…</div></div>';return}
   var d=dq(),h='';
@@ -2401,77 +2390,6 @@ $('dash').addEventListener('click',function(e){
   if(t.dataset.go){goCard(t.dataset.go);return}
   runQ(t.dataset.q)});
 
-
-/* ---------- Assistant: practical advice + the phone's own voice (English) ---------- */
-function VB(){return Object.assign({on:1,auto:1,warn:1},(RO.f||{}).vb||{})}
-function vbSet(o){RO.f=Object.assign({},RO.f,{vb:Object.assign(VB(),o)});saveRO()}
-var VLAST='',VPEND=false,VDONE=false,VOK=!!window.speechSynthesis;
-function say(t){if(!VOK||!t)return;if(!VB().on)return;VLAST=t;
-  try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t),vs=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang||'')});
-    u.lang='en-US';if(vs.length)u.voice=vs.filter(function(x){return /en-(US|GB)/i.test(x.lang)&&x.localService})[0]||vs[0];u.rate=1;speechSynthesis.speak(u)}catch(e){}}
-function vbStop(){try{speechSynthesis.cancel()}catch(e){}}
-if(VOK)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){}}catch(e){}
-/* Arabic names -> English */
-var TW={'محمد':'Mohamed','احمد':'Ahmed','أحمد':'Ahmed','محمود':'Mahmoud','مصطفى':'Mostafa','السيد':'El Sayed','سيد':'Sayed','حسن':'Hassan','حسين':'Hussein','علي':'Ali','عمر':'Omar','كرم':'Karam','مرسي':'Morsy','كمال':'Kamal','عادل':'Adel','يحي':'Yehia','يحيى':'Yehia','إبراهيم':'Ibrahim','ابراهيم':'Ibrahim','رشاد':'Rashad','نجاح':'Nagah','عطوة':'Atwa','مجدي':'Magdy','سامي':'Samy','عماد':'Emad','أنور':'Anwar','انور':'Anwar','مرزوق':'Marzouk','عزت':'Ezzat','سليمان':'Soliman','خالد':'Khaled','نجيب':'Naguib','علاء':'Alaa','سعيد':'Saeed','عصام':'Essam','عقيد':'Colonel','أبو':'Abu','ابو':'Abu','ابونوار':'Abu Nawar','بخيت':'Bekhit','بدر':'Badr','ثابت':'Sabet','حجازى':'Hegazy','حجازي':'Hegazy','حشاد':'Hashad','دياب':'Diab','ربه':'Rabbo','سلام':'Salam','صبح':'Sobh','عباس':'Abbas','عبدالرحيم':'Abdel Rahim','عبدالله':'Abdallah','عفيفي':'Afifi','عمار':'Ammar','عوف':'Ouf','فؤاد':'Fouad','فهمي':'Fahmy','قليني':'Qellini','ماهر':'Maher','نبيل':'Nabil','المتولي':'El Metwally','الزغبى':'El Zoghby','الزغبي':'El Zoghby','الباقي':'El Baky','الحكيم':'El Hakim','الحليم':'El Halim','الحميد':'El Hamid','الخالق':'El Khalek','الخبير':'El Khabir','الراضى':'El Rady','الراضي':'El Rady','الرحمن':'El Rahman','العيلم':'El Aleem','العليم':'El Aleem','الفضيل':'El Fadil','المجد':'El Magd','عبد':'Abdel','ياسر':'Yasser','طارق':'Tarek','وليد':'Walid','هاني':'Hany','شريف':'Sherif','أشرف':'Ashraf','اشرف':'Ashraf','جمال':'Gamal','صلاح':'Salah','رمضان':'Ramadan','شعبان':'Shaaban','سمير':'Samir','فتحي':'Fathy','حمدي':'Hamdy','رضا':'Reda','عاطف':'Atef','ناصر':'Nasser','منصور':'Mansour','يوسف':'Youssef','عبده':'Abdo','حسام':'Hossam','هشام':'Hesham','وائل':'Wael','أيمن':'Ayman','ايمن':'Ayman','إسلام':'Islam','اسلام':'Islam','عيد':'Eid','زكي':'Zaki','فاروق':'Farouk','جابر':'Gaber','شوقي':'Shawky','رجب':'Ragab','سعد':'Saad','نصر':'Nasr','حامد':'Hamed','راضي':'Rady','عرفة':'Arafa','عطية':'Attia','متولي':'Metwally','غريب':'Gharib','عزب':'Azab'};
-var TL={'ا':'a','أ':'a','إ':'e','آ':'aa','ب':'b','ت':'t','ث':'s','ج':'g','ح':'h','خ':'kh','د':'d','ذ':'z','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'k','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','ة':'a','و':'o','ي':'y','ى':'a','ئ':'e','ؤ':'o','ء':''};
-function enW(w){if(TW[w])return TW[w];if(/^ال/.test(w)&&TW[w.slice(2)])return 'El '+TW[w.slice(2)];var o='';for(var i=0;i<w.length;i++){var c=w[i];o+=TL[c]!=null?TL[c]:(/[a-z0-9]/i.test(c)?c:'')}return o?o[0].toUpperCase()+o.slice(1):w}
-function enN(n,k){var w=String(n||'').replace(/ \(.*\)$/,'').split(/\s+/).filter(Boolean),o=[];for(var i=0;i<w.length&&o.length<(k||2);i++){if(w[i]=='عبد'&&w[i+1]){o.push('Abdel '+enW(w[i+1]).replace(/^El /,''));i++}else o.push(enW(w[i]))}return o.join(' ')}
-window.enN=enN;function enL(a){return a.length<=1?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
-var STE=['read the WhatsApp report','check the original paper','fill the LMD daily reports','approve','send to upper management','do the follow-up'];
-function stepsOf(sh){var N=shOf(sh),f=RO.f||{},ss=(f.ss||{})[N.k]||{},tm=((f.tm||{})[N.dk+'_'+N.sk]||{}).p||{},ap=(f.ap||{})[N.dk+'_'+N.sk]||{};
-  return [!!(f.rpt||{})[N.k],!!ss.c,Object.keys(tm).length>0,!!(ap.m&&ap.s),!!ss.s,!!ss.u]}
-/* the advice: each item = [priority, icon, text, spoken, action, button] */
-function advice(){
-  var o=[],TK=key(bizNow()),D=days(),ks=D.map(key),ti=ks.indexOf(TK),sh=ssNow().sh,st=stepsOf(sh),nx=st.indexOf(false),L=attn(TK),E=emps();
-  if(L.wait)return[[9,'⏳','Loading today…','',null,null]];
-  if(ti<0)return[[9,'📅','You are looking at another month. Tap › or ‹ to go back to the current period.','You are looking at another month.',null,null]];
-  if(nx>=0)o.push([1,sh=='D'?'☀️':'🌙','Next for the '+(sh=='D'?'day':'night')+' shift: '+STE[nx]+' ('+st.filter(Boolean).length+' of 6 done).','Next for the '+(sh=='D'?'day':'night')+' shift: '+STE[nx]+'.','step:'+sh+':'+(nx+1),'Do it']);
-  else o.push([8,'✅','The '+(sh=='D'?'day':'night')+' shift is complete: all 6 steps done.','The '+(sh=='D'?'day':'night')+' shift is complete.',null,null]);
-  if(L.un.length)o.push([2,'✍️',L.un.length+' not marked today: '+enL(L.un.slice(0,4).map(function(e){return enN(e.n)}))+(L.un.length>4?' and '+(L.un.length-4)+' more':'')+'.',L.un.length+' people are not marked today.','roster','Mark now']);
-  /* staffing compared with the usual for this period */
-  var hd=[],hn=[];ks.slice(0,ti).forEach(function(k){var q=attn(k);if(q.D.length+q.N.length>0){hd.push(q.D.length);hn.push(q.N.length)}});
-  var av=function(a){return a.length?Math.round(a.reduce(function(x,y){return x+y},0)/a.length):0},uD=av(hd),uN=av(hn);
-  if(hd.length>=3){if(L.D.length&&uD-L.D.length>=2)o.push([2,'⚠️','Day shift is short: '+L.D.length+' guards, usually '+uD+'.','Day shift is short: '+L.D.length+' guards, usually '+uD+'.',null,null]);
-    if(L.N.length&&uN-L.N.length>=2)o.push([2,'⚠️','Night shift is short: '+L.N.length+' guards, usually '+uN+'.','Night shift is short: '+L.N.length+' guards, usually '+uN+'.',null,null])}
-  /* absence streaks close to OUT */
-  E.forEach(function(e){var n=0,j=ti;while(j>=0&&get(e.id,ks[j])=='A'){n++;j--}if(!n&&ti>0){j=ti-1;while(j>=0&&get(e.id,ks[j])=='A'){n++;j--}}
-    if(n>=3)o.push([1,'🚨',enN(e.n)+' has '+n+' absences in a row. More than 5 means OUT.',enN(e.n)+' has '+n+' absences in a row.','go:'+e.id,'Open'])});
-  var outs=[];E.forEach(function(e){try{if(pyAbs(e.id).out)outs.push(enN(e.n))}catch(x){}});
-  if(outs.length)o.push([3,'⛔','OUT this period: '+enL(outs)+'.','Out this period: '+enL(outs)+'.',null,null]);
-  /* leave planning before the period ends */
-  var left=D.length-1-ti;
-  if(left<=10&&left>=0){var lv=[],tl=0;E.forEach(function(e){if(e.g<2)return;try{var t=tot(e.id),r=lvLeft(e.id,t);if(r>=2){lv.push(enN(e.n)+' '+r);tl+=r}}catch(x){}});
-    if(lv.length)o.push([3,'🏖',left+' days left in the period. Unused leave is paid at 1.5 times: '+tl+' days in total ('+lv.slice(0,4).join(', ')+(lv.length>4?', …':'')+'). Plan V days now.',left+' days left. '+lv.length+' guards still have leave days, '+tl+' in total. Unused leave is paid at one and a half times.','roster','Plan'])}
-  /* double shifts so far */
-  var ds=0;E.forEach(function(e){try{var t=tot(e.id);ds+=Math.max(0,(t.DS||0)-(t.VDS||0))}catch(x){}});
-  if(ds)o.push([5,'💰',ds+' paid double shifts so far this period (overtime).',ds+' paid double shifts so far this period.','py','Payroll']);
-  /* tomorrow */
-  if(ti+1<ks.length){var tq=attn(ks[ti+1]),tv=(tq.c_V||[]).length;if(tv)o.push([4,'📆','Tomorrow '+tv+' guard'+(tv>1?'s are':' is')+' on leave: '+enL((tq.c_V||[]).slice(0,4).map(function(e){return enN(e.n)}))+'.','Tomorrow '+tv+' on leave.',null,null])}
-  var fo=(RO.fm||[]).filter(function(e){return e.tr!='returned'&&pinfo(e.i)}).length;
-  if(fo)o.push([4,'📋',fo+' signed form'+(fo>1?'s':'')+' not returned yet.',fo+' forms not returned yet.','tr','Open']);
-  var t=(RO.f||{}).lastBk,bd=t?Math.floor((Date.now()-new Date(t).getTime())/864e5):999;
-  if(bd>=7)o.push([4,'💾',t?'No backup for '+bd+' days.':'No backup saved yet.',t?'No backup for '+bd+' days.':'No backup saved yet.','bk','Back up']);
-  o.sort(function(a,b){return a[0]-b[0]});return o}
-function brief(){var h=new Date().getHours(),L=attn(key(bizNow())),a=advice(),hi=(h>=5&&h<12?'Good morning.':h<17?'Good afternoon.':'Good evening.');
-  var g=L.wait?'':' Guards on the ground: day '+L.D.length+', night '+L.N.length+', double shifts '+(L.c_DS||[]).length+'.';
-  return hi+g+' '+a.filter(function(x){return x[3]}).slice(0,6).map(function(x){return x[3]}).join(' ')}
-function cVoice(){var v=VB(),a=advice(),tg=function(k,on,x,y){return '<button data-vb="'+k+'" class="'+(on?'on':'')+'">'+(on?x:y)+'</button>'};
-  var h='<div class="adv">'+a.map(function(x){return '<div class="av"><i>'+x[1]+'</i><span>'+esc(x[2])+'</span>'+(x[4]?'<button data-va="'+esc(x[4])+'">'+x[5]+'</button>':'')+'</div>'}).join('')+'</div>';
-  if(VOK)h+='<div class="vbr"><button data-vb="go" class="vgo">▶ Brief me</button><button data-vb="stop">■ Stop</button></div><div class="vbt">'+tg('on',v.on,'🔊 Voice on','🔇 Voice off')+tg('auto',v.auto,'✓ Talk when I open the app','Talk on open: off')+tg('warn',v.warn,'✓ Say warnings','Warnings: off')+'</div>';
-  return card('voice','🤖 Assistant',h)}
-function vbReady(){if(VDONE)return;VDONE=true;if(VB().auto&&VB().on)VPEND=true}
-['touchend','click'].forEach(function(ev){document.addEventListener(ev,function(e){if(!VPEND)return;if(e.target.closest&&e.target.closest('[data-vb]'))return;VPEND=false;setTimeout(function(){say(brief())},50)},true)});
-$('dash').addEventListener('click',function(e){var b=e.target.closest('[data-vb],[data-va]');if(!b)return;e.stopPropagation();VPEND=false;
-  if(b.dataset.va){var q=b.dataset.va,p=q.split(':');
-    if(p[0]=='step'){var N=shOf(p[1]),i=+p[2];if(i==1)$('rp').click();else if(i==2){ssSet(N.k,{c:1});ssOpen(N.sk,'p')}else if(i==3)ssOpen(N.sk,'t');else if(i==4)ssOpen(N.sk,'p');else if(i==6){ssSet(N.k,{u:1});$('fu').click();dashRender()}else ssSend(N.sh);return}
-    if(p[0]=='go'){goCard(p[1]);return}if(q=='roster'){SEL=null;RVM='day';tabGo('roster');return}runQ(q);return}
-  var k=b.dataset.vb,v=VB();
-  if(k=='go'){say(brief());return}if(k=='stop'){vbStop();return}
-  if(k=='on'){vbSet({on:v.on?0:1});if(v.on)vbStop()}else if(k=='auto')vbSet({auto:v.auto?0:1});else if(k=='warn')vbSet({warn:v.warn?0:1});
-  dashRender()},true);
-var _err=err;err=function(m){var r=_err.apply(this,arguments);try{if(/⛔|Not allowed|can’t|Max /.test(m)&&VB().warn)say(String(m).replace(/⛔/g,'').replace(/\(([0-9-]+)\)/,''))}catch(x){}return r};
-$('sh').addEventListener('click',function(e){var b=e.target.closest('[data-sayn]');if(!b)return;var ids=[].map.call($('sh').querySelectorAll('[data-go]'),function(x){return x.dataset.go}),hd=(($('sh').querySelector('b')||{}).textContent||'').replace(/\(.*?\)/g,'').replace('·',':');
-  say(hd+'. '+enL(ids.map(function(id){var p=pinfo(id);return p?enN(p[0][0]):''}).filter(Boolean))+'.')});
 /* ---------- Copy ID scans / archive images from LMD web2 (read only) ---------- */
 var W2={apiKey:"AIzaSyBfleiPGaA_9QjtUf7piRANhoseqC-yCqU",authDomain:"lmd-web2.firebaseapp.com",projectId:"lmd-web2",storageBucket:"lmd-web2.firebasestorage.app",messagingSenderId:"879200044556",appId:"1:879200044556:web:6d569eb0932461c8ddd029"};
 function w2Open(){sheet('<b>Copy ID scans from LMD web2</b><div class="lb" style="font-size:13px;margin:6px 0">Backups do not carry the ID scans, so they did not come over with Restore. This copies them (and the archive pages) straight from LMD web2.<br><br>• LMD web2 is only <b>read</b>, nothing there is changed.<br>• Only scans missing here are copied; anything you added in LMD Gemini is kept.<br>• Google will ask you to sign in once more (for LMD web2). Best done in Safari.</div><div class="bar"><button data-a="x">Cancel</button><button id="w2go" onclick="w2Run()">Copy now</button></div><div id="w2st" class="lb" style="font-size:13px"></div>')}
