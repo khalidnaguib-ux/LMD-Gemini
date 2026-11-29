@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v20</title>
+<title>LMD Gemini v21</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -150,6 +150,11 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .dbig{font-size:34px;font-weight:700;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
 .dbig small{font-size:14px;font-weight:600;color:var(--mu);letter-spacing:0}
 .dsm{font-size:12px;margin-top:8px}
+.di.aw{padding:10px 12px;margin-top:8px;border-radius:12px;background:var(--fr);border-inline-start:3px solid #ff9f0a;font-weight:500;align-items:flex-start;gap:8px}
+.di.aw.im{border-inline-start-color:#ff453a}
+.abtn{display:flex;gap:8px;padding:12px 0 0}
+.abtn button{flex:1;padding:9px 6px;font-size:13px;background:var(--fr);box-shadow:none;border-radius:999px;white-space:nowrap}
+.n.exr,.nm2.exr,.dp.exr{color:#ef4444!important}
 .pg{height:8px;border-radius:4px;background:var(--fr);overflow:hidden;margin-top:10px}.pg i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#4f46e5);border-radius:4px}
 .dtap{cursor:pointer}
 .dgr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.dgr b{display:block;font-size:17px;font-variant-numeric:tabular-nums}.dgr span{font-size:11px;color:var(--mu)}
@@ -212,14 +217,14 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v20</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v21</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint"><span id="st">…</span></div><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v20</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v21</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"]];
@@ -332,7 +337,7 @@ function render(){
   LY=lay();LY.forEach(function(g,gi){
     h+='<tr class="gh" data-g="'+gi+'"><td colspan="'+(D.length+K.length+3)+'">'+g[0]+'</td></tr>';
     g[1].forEach(function(p,pi){
-      var t=tot(p[3]),vn=0,jd0=jDay(p[3]),ve=(jd0&&jd0>key(D[0]))?Math.min(5,Math.floor(jAtt(t)/6)):5,ar=aMap(p[3],D),rf=((raisedOf(p[3],D)||(RO.c[p[3]]||{}).rz)?" rf":"")+shMark(p,gi)+resMark(p,gi);
+      var t=tot(p[3]),vn=0,jd0=jDay(p[3]),ve=(jd0&&jd0>key(D[0]))?Math.min(5,Math.floor(jAtt(t)/6)):5,ar=aMap(p[3],D),rf=((raisedOf(p[3],D)||(RO.c[p[3]]||{}).rz)?" rf":"")+shMark(p,gi)+resMark(p,gi)+(exInfo(p[3])?" exr":"");
       h+='<tr><td class="n'+rf+'" data-id="'+p[3]+'">'+esc(p[0].split(/\s+/).slice(0,3).join(" "))+(p[1]?'<small>'+p[1]+'</small>':'')+'</td>';
       D.forEach(function(d,di){var k=key(d),c=get(p[3],k),jb=!!jd0&&k<jd0,jf=!jb&&!!jd0&&k==jd0&&(c=="D"||c=="N"||c=="DS");if(jb)c="";h+='<td data-r="'+gi+"_"+pi+'" data-k="'+k+'" class="'+(c?"c "+c+" ":"")+(jb?"jb ":"")+(jf?"jf ":"")+(d.getDate()==1?"ms ":"")+(k==TK?"td":"")+'">'+(c=="R"?(di>0&&get(p[3],key(D[di-1]))=="A"&&parseInt(ar[key(D[di-1])])>=5?'<small class=vc>OUT</small>':""):c=="V"?'V<small class=vc>'+(++vn)+'/'+ve+'</small>':c=="A"&&ar[k]?'A<small class=vc>'+ar[k]+'</small>':kd(c))+'</td>'});
       h+=K.map(function(k){return '<td class="t '+(t[k[0]]?"c ":"")+k[0]+'">'+(t[k[0]]||"")+'</td>'}).join("")+'<td class="nm2'+rf+'">'+esc(p[0].split(/\s+/).slice(0,3).join(" "))+'</td><td class="t x">'+extra(t,p[3])+'</td></tr>';
@@ -1270,6 +1275,7 @@ function rpScore(mt,ct){
   var sc=tot/mt.length,mc=mt.join(''),cc=ct.join('');
   if(mc.length>=6&&cc.indexOf(mc)==0)sc=Math.max(sc,1);else if(mc.length>=6&&cc.indexOf(mc)>=0)sc=Math.max(sc,.9);
   return sc}
+function exInfo(id){var td=key(bizNow()),r=null;(RO.fm||[]).forEach(function(e){if(e.t!='exc'||e.s!='signed'||e.i!=id)return;var d=(e.v&&e.v.date)||e.d||'';if(d&&d<=td&&(!r||d>r))r=d});return r}
 function rpCands(){var o=[];lay().forEach(function(g,gi){g[1].forEach(function(p){o.push({id:p[3],name:p[0],role:p[1],gi:gi,night:(gi==3||(gi<2&&p[2]=='N')),tk:rpToks(p[0])})})});return o}
 function rpMatch(name,shift,C){
   var mt=rpToks(name);if(!mt.length)return{id:'',conf:'none',alts:[]};
@@ -1500,7 +1506,7 @@ function sfCap(po,sh){var n=rpNorm(po).replace(/[^ا-يa-z0-9]/g,'').replace(/^�
 function sfKeyMake(){var a=new Uint8Array(10);crypto.getRandomValues(a);return Array.prototype.map.call(a,function(b){return(b%36).toString(36)}).join('')}
 function sfLink(){
   if(!(RO.f||{}).sfk){RO.f=Object.assign({},RO.f,{sfk:sfKeyMake()});saveRO()}
-  var C=rpCands().filter(function(c){return c.gi>=1}),P=[];tmPts().forEach(function(p){var q=/lms/i.test(p)?'مخزن LMS':p;if(P.indexOf(q)<0)P.push(q)});
+  var C=rpCands().filter(function(c){return c.gi>=1&&!exInfo(c.id)}),P=[];tmPts().forEach(function(p){var q=/lms/i.test(p)?'مخزن LMS':p;if(P.indexOf(q)<0)P.push(q)});
   if(!P.some(function(p){return/lms/i.test(p)}))P.push('مخزن LMS');
   var o={v:2,k:RO.f.sfk,P:P,L:C.map(function(c){return[c.id,c.name,c.night?1:0,c.gi]}),S:{}},sd=C.filter(function(c){return c.gi==1&&!c.night})[0],sn=C.filter(function(c){return c.gi==1&&c.night})[0];
   if(sd)o.S.D=sd.id;if(sn)o.S.N=sn.id;
@@ -1515,7 +1521,7 @@ function sfShowLink(){
   if(!(RO.f||{}).sfurl){sfAskUrl();return}
   $('rpf').innerHTML='';$('rpb').innerHTML='<div style="padding:14px 0;color:var(--mu,#888)">Preparing the link…</div>';
   sfLink().then(function(u){
-    $('rpb').innerHTML='<div style="font-size:13px;color:var(--mu,#888);margin:6px 0">Send this link to the supervisor once (you can pin it in the WhatsApp group). It opens his shift form - no login, and it contains no link to this app. If you add or rename employees, send a fresh link.</div><textarea id="sfl" readonly rows="7" dir="ltr" style="width:100%;box-sizing:border-box;padding:10px;font-size:13px;background:var(--bg,#fff);color:var(--tx,#000);border:1px solid var(--mu,#888);border-radius:10px"></textarea><a onclick="sfAskUrl()" style="display:inline-block;margin-top:8px;font-size:13px;text-decoration:underline;cursor:pointer">Change the form page address</a>';
+    $('rpb').innerHTML='<div style="font-size:13px;color:var(--mu,#888);margin:6px 0">Send this link to the supervisor once (you can pin it in the WhatsApp group). It opens his shift form - no login, and it contains no link to this app. If you add or rename employees, or an exclusion memo is approved or changed, send a fresh link. People with an approved exclusion memo are left out of it.</div><textarea id="sfl" readonly rows="7" dir="ltr" style="width:100%;box-sizing:border-box;padding:10px;font-size:13px;background:var(--bg,#fff);color:var(--tx,#000);border:1px solid var(--mu,#888);border-radius:10px"></textarea><a onclick="sfAskUrl()" style="display:inline-block;margin-top:8px;font-size:13px;text-decoration:underline;cursor:pointer">Change the form page address</a>';
     $('sfl').value=u;
     rpBtn('← Back',function(){rpStage1('')});rpBtn('Copy',function(){sfCopy(u,function(){err('Link copied','#2f9e5b',2000)})});rpBtn('WhatsApp ▶',function(){sfShare(u)},true)})}
 
@@ -2298,12 +2304,12 @@ window.arDays=window.arOpen;window.arOpen=P.home;window.alOpen=L.home;
 (function(){
 var TAB='today',RVM='day',SEL=null;
 /* ---------- Today dashboard (LMD web v59) ---------- */
-var DQ=['shift','today','attn','period','pay','quick','recent'],
-DN={shift:'Shift start',today:'Today',attn:'Needs attention',period:'Pay period',pay:'Payroll snapshot',quick:'Quick actions',recent:'Last changes'};
-function dq(){var d=(RO.f||{}).dash||{},o=(d.o||[]).filter(function(x){return DQ.indexOf(x)>=0});DQ.forEach(function(x){if(o.indexOf(x)<0){if(x=='shift')o.unshift(x);else o.push(x)}});return{o:o,h:(d.h||[]).filter(function(x){return DQ.indexOf(x)>=0})}}
+var DQ=['shift','asst','today','attn','period','pay','quick','recent'],
+DN={shift:'Shift start',asst:'Assistant',today:'Today',attn:'Needs attention',period:'Pay period',pay:'Payroll snapshot',quick:'Quick actions',recent:'Last changes'};
+function dq(){var d=(RO.f||{}).dash||{},o=(d.o||[]).filter(function(x){return DQ.indexOf(x)>=0});DQ.forEach(function(x){if(o.indexOf(x)<0){if(x=='shift')o.unshift(x);else if(x=='asst')o.splice(1,0,x);else o.push(x)}});return{o:o,h:(d.h||[]).filter(function(x){return DQ.indexOf(x)>=0})}}
 function dsave(d){RO.f=Object.assign({},RO.f,{dash:d});saveRO()}
 function sn(n){return esc(ppNm(n,2))}
-function pill(e){return '<span class="dp" data-go="'+esc(e.id)+'">'+sn(e.n)+'</span>'}
+function pill(e){return '<span class="dp'+(exInfo(e.id)?' exr':'')+'" data-go="'+esc(e.id)+'">'+sn(e.n)+'</span>'}
 function emps(){var o=[];lay().forEach(function(g,gi){g[1].forEach(function(p){o.push({id:p[3],n:p[0],g:gi,s:p[2]})})});return o}
 function card(id,t,b){return '<div class="dcard" data-c="'+id+'"><h3>'+t+'</h3>'+b+'</div>'}
 function fmt(n){return (Math.round(n*100)/100).toLocaleString('en-US')}
@@ -2364,21 +2370,22 @@ function nlOpen(c,dk){var L=attn(dk),a=nlOf(L,c),G0=lay(),d=new Date(dk+'T12:00:
 $('sh').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(!g)return;$('sh').style.display='none';goCard(g.dataset.go)});
 function ssSet(k,v){var f=Object.assign({},RO.f),ss=Object.assign({},f.ss);ss[k]=Object.assign({},ss[k],v);var ks=Object.keys(ss).sort();while(ks.length>20)delete ss[ks.shift()];f.ss=ss;RO.f=f;saveRO()}
 var SSO={};
+function memoStat(dk){var M=(RO.fm||[]).filter(function(e){return(e.t=='exc'||e.t=='memo')&&e.d==dk&&pinfo(e.i)!==undefined}),ok=M.filter(function(e){return e.s=='signed'&&(e.tr=='sent'||e.tr=='returned')}).length;return{n:M.length,ok:M.length==ok,t:M.length?' · '+ok+'/'+M.length:' · none today'}}
 function shBlock(sh,cur){
   var N=shOf(sh),f=RO.f||{},ss=(f.ss||{})[N.k]||{},tm=((f.tm||{})[N.dk+'_'+N.sk]||{}).p||{},ap=(f.ap||{})[N.dk+'_'+N.sk]||{};
-  var st=[[1,'📥','Shift report from WhatsApp',!!(f.rpt||{})[N.k]],[2,'📒','Check the original paper',!!ss.c],[3,'🕘','LMD Daily reports',Object.keys(tm).length>0],[4,'✅','Approve',!!(ap.m&&ap.s)],[5,'📤','Send to upper management',!!ss.s],[6,'📊','Follow-up',!!ss.u]];
+  var mm7=memoStat(N.dk),st=[[1,'📥','Shift report from WhatsApp',!!(f.rpt||{})[N.k]],[2,'📒','Check ASSC daily\'s report',!!ss.c],[3,'🕘','LMD Daily reports',Object.keys(tm).length>0],[4,'✅','Approve',!!(ap.m&&ap.s)],[5,'📤','Send to ASSC',!!ss.s],[6,'📊','Follow-up',!!ss.u],[7,'📝','Memos approved & sent'+mm7.t,mm7.ok]];
   var dn=st.filter(function(x){return x[3]}).length,L=attn(N.dk),op=cur?SSO[sh]!==0:SSO[sh]===1;
-  var h='<div class="shb'+(cur?' cur':'')+'"><div class="shh"><b>'+(sh=='D'?'☀️ Day shift':'🌙 Night shift')+(cur?' <span class="now">NOW</span>':'')+'</b><span class="lb">'+dn+' of 6 steps done</span></div>';
+  var h='<div class="shb'+(cur?' cur':'')+'"><div class="shh"><b>'+(sh=='D'?'☀️ Day shift':'🌙 Night shift')+(cur?' <span class="now">NOW</span>':'')+'</b><span class="lb">'+dn+' of 7 steps done</span></div>';
   /* own shift attendance + every other code used by this shift's guards (shown only when someone has it) */
   var cs=[sh];K.forEach(function(k){var c=k[0];if(c=='D'||c=='N')return;if(c=='DS'&&sh=='D')return;/* DS = day + night on the same date: shown in the night shift only */var key0=c=='DS'?'DS':sh+':'+c;if(!L.wait&&nlOf(L,key0).length)cs.push(key0)});
   h+='<div class="dg" style="margin-top:8px">'+cs.map(function(c){return chip(L,c,N.dk)}).join('')+'</div>';
-  h+='<div class="pg" style="margin:10px 0 4px"><i style="width:'+Math.round(dn/6*100)+'%"></i></div>';
+  h+='<div class="pg" style="margin:10px 0 4px"><i style="width:'+Math.round(dn/7*100)+'%"></i></div>';
   if(op){st.forEach(function(x){h+='<div class="rr ss" data-ss="'+x[0]+'" data-sh="'+sh+'" style="cursor:pointer"><span>'+x[1]+' '+x[2]+'</span><b style="color:'+(x[3]?'#16a34a':'var(--mu)')+';font-size:20px">'+(x[3]?'✓':'○')+'</b></div>'});
-    if(dn==6)h+='<div class="dok">✓ This shift is done</div>'}
-  h+='<div class="shx" data-sx="'+sh+'">'+(op?'Hide the 6 steps ▲':'Show the 6 steps ▼')+'</div></div>';
+    if(dn==7)h+='<div class="dok">✓ This shift is done</div>'}
+  h+='<div class="shx" data-sx="'+sh+'">'+(op?'Hide the 7 steps ▲':'Show the 7 steps ▼')+'</div></div>';
   return h}
 function cShift(){var c=ssNow().sh,d=bizNow();
-  return card('shift','Shift start · '+d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}),shBlock(c,1)+shBlock(c=='D'?'N':'D',0)+'<div class="lb dsm">Each shift has 6 steps: read the WhatsApp report, check the paper, fill the LMD Daily reports, approve, send, and the follow-up. “4 of 6” means 4 steps are done. The shift on top (NOW) switches at 9:00 am and 9:00 pm.</div>')}
+  return card('shift','Shift start · '+d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}),shBlock(c,1)+shBlock(c=='D'?'N':'D',0)+'<div class="lb dsm">Each shift has 7 steps: read the WhatsApp report, check the ASSC daily’s report, fill the LMD Daily reports, approve, send to ASSC, the follow-up, and today’s memos approved and sent. “4 of 7” means 4 steps are done. The shift on top (NOW) switches at 9:00 am and 9:00 pm.</div>')}
 function ssOpen(m,f){window.RCPRE={m:m,f:f};var b=$('rc');if(b)b.click()}
 var SSB={img:null,pdf:null};
 function ssPrep(){
@@ -2395,7 +2402,7 @@ var SSH=null;window.ssShare=function(w){var N=SSH?shOf(SSH):ssNow(),f=SSB[w];if(
 window.ssMark=function(){var N=SSH?shOf(SSH):ssNow(),ss=((RO.f||{}).ss||{})[N.k]||{};ssSet(N.k,{s:ss.s?0:1});$('sh').style.display='none';dashRender()};
 function ssSend(sh){
   var N=sh?shOf(sh):ssNow();
-  sheet('<b>Send to upper management</b><div class="lb" style="margin:6px 0">'+(N.sh=='D'?'Day':'Night')+' shift · '+N.dk+' · original paper</div><div class="bar"><button id="ssi" disabled onclick="ssShare(\'img\')">Preparing…</button></div><div class="bar"><button id="ssp" disabled onclick="ssShare(\'pdf\')">Preparing…</button></div><div class="bar"><button onclick="ssMark()">Mark as sent / not sent</button><button data-a="x">Close</button></div><div class="lb" style="font-size:12px">Pick WhatsApp in the share sheet, then choose the chat.</div>');
+  sheet('<b>Send to ASSC</b><div class="lb" style="margin:6px 0">'+(N.sh=='D'?'Day':'Night')+' shift · '+N.dk+' · original paper</div><div class="bar"><button id="ssi" disabled onclick="ssShare(\'img\')">Preparing…</button></div><div class="bar"><button id="ssp" disabled onclick="ssShare(\'pdf\')">Preparing…</button></div><div class="bar"><button onclick="ssMark()">Mark as sent / not sent</button><button data-a="x">Close</button></div><div class="lb" style="font-size:12px">Pick WhatsApp in the share sheet, then choose the chat.</div>');
   SSH=N.sh;ssPrep()}
 function cRecent(){
   var h='',L=hist.slice(-4).reverse();
@@ -2403,7 +2410,172 @@ function cRecent(){
   L.forEach(function(pv){var ks=Object.keys(pv);if(!ks.length)return;var k=ks[0],id=k.slice(0,-11),dt=k.slice(-10),i=pinfo(id),nv=cells[k]||'—',ov=pv[k]||'—';
     h+='<div class="rr"><span>'+(i?sn(i[0][0]):esc(id))+' <span class="lb">· '+fd(dt).slice(0,5)+'</span></span><span><b>'+kd(ov)+' → '+kd(nv)+'</b>'+(ks.length>1?' <span class="lb">+'+(ks.length-1)+'</span>':'')+'</span></div>'});
   return card('recent','Last changes',h+'<div class="bar" style="padding:10px 0 0"><button data-q="un">↶ Undo last</button></div>')}
-var F={shift:cShift,today:cToday,attn:cAttn,period:cPeriod,pay:cPay,quick:cQuick,recent:cRecent};
+/* ===== Assistant (text only): follows LMD-web-policy.md section 7. Warns and suggests; never changes data. ===== */
+function asEl(){var n=new Date(),h=n.getHours(),N=ssNow();return N.sh=='D'?h-9:(h>=21?h-21:h+3)}
+function asPrev(){var N=ssNow(),b=bizNow();if(N.sh=='N'){return{sh:'D',sk:'d',dk:N.dk}}var p=new Date(b.getFullYear(),b.getMonth(),b.getDate()-1);return{sh:'N',sk:'n',dk:key(p)}}
+function asDis(){try{var o=JSON.parse(localStorage.getItem('lmd_asdis')||'{}');return o}catch(e){return{}}}
+function asDisSet(dk,id){try{var o={};o[dk]=(asDis()[dk]||[]).concat([id]);localStorage.setItem('lmd_asdis',JSON.stringify(o))}catch(e){}}
+function asList(all){
+  var W=[],N=ssNow(),f=RO.f||{},el=asEl(),hr=new Date().getHours(),quiet=false,E=emps(),D=days(),TK=N.dk;
+  function add(id,lv,t,go){W.push({id:id,lv:lv,t:t,go:go||''})}
+  /* 1 shift report not applied */
+  if(el>=1&&!(f.rpt||{})[N.k])add('rp','n','The '+(N.sh=='D'?'day':'night')+' shift started '+el+' hour'+(el>1?'s':'')+' ago and its report is not applied yet.','rp');
+  /* 2 not everyone marked */
+  if(el>=2){var un=0;E.forEach(function(e){if(!jBef(e.id,TK)&&!get(e.id,TK))un++});if(un)add('un','n',un+' '+(un>1?'people have':'person has')+' no status today.','tab:roster')}
+  /* 3 V too early */
+  var v=0;E.forEach(function(e){var bad=false;D.forEach(function(d){var k=key(d);if(get(e.id,k)=="V"&&jVok(e.id,k))bad=true});if(bad)v++});
+  if(v)add('v','i','V entered before 6 days of work · '+v+' guard'+(v>1?'s':'')+'.','tab:roster');
+  /* 4 heading to OUT (4 or more A in a row) and 11 marked after OUT */
+  var a4=0,ro=0;E.forEach(function(e){var run=0,mx=0,out=false,back=false;D.forEach(function(d){var k=key(d);if(k>TK||jBef(e.id,k))return;var c=get(e.id,k);if(c=='R')out=true;else if(out&&(c=='D'||c=='N'||c=='DS'))back=true;if(c=='A'){run++;if(run>mx)mx=run}else run=0});if(mx>=4&&!out&&mx<=5)a4++;if(back)ro++});
+  if(a4)add('a4','i',a4+' guard'+(a4>1?'s have':' has')+' 4 or more A in a row. 6 in a row means OUT.','tab:roster');
+  if(ro)add('ro','i','Someone is marked at work after being OUT. Please check.','tab:roster');
+  /* 5 forms not returned for 3 days or more */
+  var fo=(RO.fm||[]).filter(function(e){if(e.tr=='returned'||!pinfo(e.i))return false;var d=new Date(String(e.d||'')+'T12:00:00');return!isNaN(d)&&(bizNow()-d)>=3*864e5}).length;
+  if(fo)add('fo','n',fo+' form'+(fo>1?'s are':' is')+' not returned after 3 days or more.','tr');
+  /* 6 and 7 earlier shift not approved / not sent */
+  var P=asPrev(),pap=(f.ap||{})[P.dk+'_'+P.sk]||{},pss=(f.ss||{})[P.dk+'_'+P.sh]||{},pdn=pap.m&&pap.s;
+  if(!pdn)add('pa','n','The '+(P.sh=='D'?'day':'night')+' shift is finished and its roll-call is not approved yet.','rc');
+  else if(!pss.s)add('ps','n','The '+(P.sh=='D'?'day':'night')+' shift is approved but not sent to ASSC yet.','rc');
+  var cap=(f.ap||{})[N.dk+'_'+N.sk]||{};if(cap.m&&cap.s&&!((f.ss||{})[N.k]||{}).s)add('cs','n','This shift is approved but not sent yet.','shift');
+  /* 8 backup */
+  var t=f.lastBk,bd=t?Math.floor((Date.now()-new Date(t).getTime())/864e5):999;if(bd>=7)add('bk','n',t?'Last backup was '+bd+' days ago.':'No backup saved yet.','bk');
+  /* 9 payroll week (from the 19th to the end of the period) and 10 month end */
+  var b=bizNow(),dd=b.getDate();
+  if(dd>=19&&dd<=25){var out=0,pn=0;try{E.forEach(function(e){if(pyAbs(e.id).out)out++});pyRows().forEach(function(r){pn+=(r.dd||0)+(r.pdd||0)})}catch(x){}
+    add('pw','n','Payroll week: '+(out?out+' OUT, ':'')+(pn?'deductions in this period. ':'')+'review Payroll before the period ends.','py')}
+  var last=D[D.length-1],left=Math.round((new Date(last.getFullYear(),last.getMonth(),last.getDate())-new Date(b.getFullYear(),b.getMonth(),b.getDate()))/864e5);
+  if(left>=0&&left<=1)add('me','n','The period ends '+(left?'tomorrow':'today')+'. Make LMD Monthly and the archive.','mm');
+  (f.mem||[]).forEach(function(x,i){var m=String(x.t||'').match(/(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?/);if(m&&+m[1]==b.getDate()&&+m[2]==b.getMonth()+1&&(!m[3]||(+m[3])%100==b.getFullYear()%100))add('m'+i,'n','Reminder: '+x.t,'ask')});
+  var dis=all?[]:(asDis()[TK]||[]);
+  return W.filter(function(w){return dis.indexOf(w.id)<0&&(!quiet||w.lv=='i')}).sort(function(a,b2){return(a.lv=='i'?0:1)-(b2.lv=='i'?0:1)})}
+function cAsst(){
+  var hr=new Date().getHours(),g=hr>=5&&hr<12?'Good morning':hr<17&&hr>=12?'Good afternoon':'Good evening',L=asList(),N=ssNow(),f=RO.f||{},ss=(f.ss||{})[N.k]||{};
+  var h='<div class="lb" style="margin:-2px 0 8px;font-size:13px">'+g+'.</div>'+tdCards();
+  if(!L.length&&!tdDue().length){var done=!!(f.rpt||{})[N.k]&&ss.s;h+='<div class="dok">'+(done?'All steps done. Nice work ✓':'✓ Nothing needs you right now.')+'</div>'}
+  else{L.slice(0,4).forEach(function(w){h+='<div class="di aw'+(w.lv=='i'?' im':'')+'" data-as="'+w.go+'" style="cursor:pointer"><span style="flex:1">'+(w.lv=='i'?'<b style="color:#ff453a">Important · </b>':'')+esc(w.t)+'</span><i data-asx="'+w.id+'" style="font-style:normal;color:var(--mu);padding:0 4px" title="Hide for today">✕</i></div>'});
+    if(L.length>4)h+='<div class="lb dsm">+'+(L.length-4)+' more</div>'}
+  h+='<div class="bar abtn"><button data-ask="1">💬 Ask</button><button data-asi="1">💡 Idea</button><button data-tdo="1">✅ To-do'+(tdList().filter(function(x){return!x.d}).length?' · '+tdList().filter(function(x){return!x.d}).length:'')+'</button><button data-asn="1">'+(sndOn()?'🔊 On':'🔇 Off')+'</button></div>';
+  return card('asst','Assistant',h)}
+function asIdeas(){
+  var I=(RO.f||{}).ideas||[],h='<b>Idea for the app</b><div class="lb" style="font-size:12px;margin:4px 0 6px">Write it in your own words. It is saved, and you can bring the list to Claude.</div><textarea id="asit" rows="3" dir="auto" placeholder="e.g. I always tap X then Y, make it one tap" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:inherit"></textarea><div class="bar"><button data-asv="1">Save idea</button><button data-a="x">Close</button></div>';
+  if(I.length){h+='<div class="lb" style="margin-top:8px">Saved ideas · '+I.length+'</div>';I.slice().reverse().slice(0,15).forEach(function(x,i){h+='<div class="rr"><span style="flex:1">'+esc(x.t)+'<span class="lb"> · '+new Date(x.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+'</span></span><button data-asd="'+(I.length-1-i)+'">✕</button></div>'})}
+  sheet(h)}
+function asIdeasSave(){var t=($('asit')||{}).value;t=(t||'').trim();if(!t){err('Write the idea first','#8a8a82',1800);return}var f=Object.assign({},RO.f),I=(f.ideas||[]).slice();I.push({t:t.slice(0,500),at:Date.now()});f.ideas=I.slice(-100);RO.f=f;saveRO();err('Idea saved ✓','#2f9e5b',1800);asIdeas()}
+/* ---- sounds (short tones, no voice) ---- */
+var SND={ctx:null};
+function sndOn(){try{return localStorage.getItem('lmd_snd')!=='0'}catch(e){return true}}
+function sndSet(v){try{localStorage.setItem('lmd_snd',v?'1':'0')}catch(e){}}
+var SQ={D:[[784,.09,'sine',.15,0]],N:[[392,.14,'sine',.18,0]],DS:[[784,.07,'sine',.14,0],[392,.1,'sine',.16,.09]],V:[[523,.08,'triangle',.13,0],[659,.1,'triangle',.13,.09]],A:[[160,.2,'square',.07,0]],C:[[587,.1,'triangle',.13,0]],Z:[[466,.1,'triangle',.13,0]],S:[[440,.14,'sine',.15,0]],SM:[[415,.1,'sine',.15,0],[415,.1,'sine',.12,.14]],R:[[300,.25,'sawtooth',.06,0,150]],VDS:[[523,.07,'triangle',.13,0],[784,.08,'triangle',.13,.08]],clear:[[250,.04,'sine',.09,0]],sent:[[523,.1,'sine',.15,0],[659,.1,'sine',.15,.11],[784,.2,'sine',.16,.22]],approve:[[659,.09,'sine',.15,0],[880,.16,'sine',.16,.1]],applied:[[587,.08,'sine',.14,0],[740,.08,'sine',.14,.09],[880,.14,'sine',.15,.18]],ok:[[660,.06,'sine',.12,0]]};
+function beep(name){var seq=SQ[name];if(!seq||!sndOn())return;try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!SND.ctx)SND.ctx=new AC();var c=SND.ctx;if(c.state=='suspended')c.resume();var t0=c.currentTime;seq.forEach(function(n){var o=c.createOscillator(),g=c.createGain(),t=t0+n[4];o.type=n[2];o.frequency.setValueAtTime(n[0],t);if(n[5])o.frequency.exponentialRampToValueAtTime(n[5],t+n[1]);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(n[3],t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+n[1]+.03)})}catch(e){}}
+var _wr=write;write=function(o,nh){var r=_wr.apply(this,arguments);try{var ks=Object.keys(o||{});if(ks.length==1)beep(o[ks[0]]&&SQ[o[ks[0]]]?o[ks[0]]:'clear');else if(ks.length>1&&!nh)beep('applied')}catch(e){}return r};
+var _ap=ppSetAp;ppSetAp=function(s,w,on){var r=_ap.apply(this,arguments);if(on)beep('approve');return r};
+/* ---- question box and notes (no AI: matches the question to the app's own data) ---- */
+function aN(x){return String(x||'').toLowerCase().replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[؟?!.,،:;()]/g,' ').replace(/\s+/g,' ').trim()}
+var A_STOP={};('who is on the a an of in for me show list what are how many much did has have was were at and to all this that period month today yesterday tomorrow shift shifts day night double ds guard guards people person employees payroll salary salaries net absent absence absences leave vacation form forms pending not marked status out total count notes unmarked sick casual with from by on it'+' مين ايه كام في علي من هو هي اليوم امس بكره بكرا الوردي وردي ورديه نهاري ليلي غياب غايب غائب اجازه اجازات مرتب مرتبات رواتب نموذج نماذج عدد كل الفتره الشهر حاله مش غير مسجل دبل مريض عارضه هل ده دي').split(' ').forEach(function(w){if(w)A_STOP[w]=1});
+function aPeople(q,E){var toks=q.split(' ').filter(function(w){return w.length>=2&&!A_STOP[w]&&!/^\d+([\/\-]\d+)*$/.test(w)&&!/^\d+(st|nd|rd|th)$/.test(w)});if(!toks.length)return[];var best=0,out=[];E.forEach(function(e){var nt=aN(e.n).split(' '),sc=0;toks.forEach(function(w){if(nt.some(function(x){return x==w||(w.length>=3&&x.indexOf(w)==0)}))sc++});if(sc>best){best=sc;out=[e]}else if(sc&&sc==best)out.push(e)});return best?out:[]}
+function aDate(q){var b=bizNow(),D=days().map(key),k=key(b),m;
+  if(/yesterday|امس|البارح/.test(q))k=key(new Date(b.getFullYear(),b.getMonth(),b.getDate()-1));
+  else if(/tomorrow|بكره|بكرا|غدا/.test(q))k=key(new Date(b.getFullYear(),b.getMonth(),b.getDate()+1));
+  else if((m=q.match(/(\d{1,2})[\/\-](\d{1,2})/))){var f=D.filter(function(x){var p=x.split('-');return +p[2]==+m[1]&&+p[1]==+m[2]});k=f[0]||'x'}
+  else if((m=q.match(/(\d{1,2})(?:st|nd|rd|th)\b/))||(m=q.match(/يوم (\d{1,2})\b/))){var f2=D.filter(function(x){return +x.split('-')[2]==+m[1]});k=f2[0]||'x'}
+  return k}
+function aNames(a,n){n=n||30;if(!a.length)return'—';return a.slice(0,n).map(function(e){return'<span data-ago="'+esc(e.id)+'" style="color:var(--ac);cursor:pointer">'+esc(ppNm(e.n,2))+'</span>'}).join(' · ')+(a.length>n?' · +'+(a.length-n):'')}
+function aDay(k){var L={D:[],N:[],un:[],c:{}};emps().forEach(function(e){if(jBef(e.id,k))return;var c=get(e.id,k);if(!c){L.un.push(e);return}(L.c[c]=L.c[c]||[]).push(e);if(e.g<2)return;if(c=='D'||c=='DS')L.D.push(e);if(c=='N'||c=='DS')L.N.push(e)});return L}
+function aRow(id){try{return pyRows().filter(function(r){return r.id==id})[0]}catch(e){return null}}
+function aDs(k){return new Date(k+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
+var A_HELP=['Who is not marked?','Night shift today','Day shift yesterday','Absences this period','Who is OUT?','Payroll total','Forms not returned','What is pending?','Notes','مين غايب النهارده؟','مرتب أحمد'];
+function asAnswer(raw){
+  var q0=String(raw||'').trim(),ar=/[؀-ۿ]/.test(q0)&&!/[a-z]{3,}/i.test(q0),q=aN(q0),f=RO.f||{},m;
+  function T(e,a){return ar?a:e}
+  if((m=q0.match(/^\s*(remember|note|تذكر|اتذكر|سجل)(?:\s*[:：\-]\s*|\s+)([\s\S]+)$/i))&&m[2].trim()){var f1=Object.assign({},RO.f),M=(f1.mem||[]).slice();M.push({t:m[2].trim().slice(0,300),at:Date.now()});f1.mem=M.slice(-200);RO.f=f1;saveRO();dashRender();beep('ok');return T('Saved ✓ (note '+M.length+'). It will show when you ask about that person, and as a reminder if it has a date like 5/12.','تم الحفظ ✓ (ملاحظة '+M.length+'). هتظهر لما تسأل عن الشخص ده، وكتذكير لو فيها تاريخ زي 5/12.')}
+  if((m=q.match(/^(forget|delete|انسي|امسح)\s*(?:note|ملاحظه)?\s*(\d+)$/))){var f2=Object.assign({},RO.f),M2=(f2.mem||[]).slice(),ix=+m[2]-1;if(ix<0||ix>=M2.length)return T('There is no note '+m[2]+'.','مفيش ملاحظة '+m[2]+'.');M2.splice(ix,1);f2.mem=M2;RO.f=f2;saveRO();dashRender();return T('Note deleted.','تم مسح الملاحظة.')}
+  if(/^(notes|my notes|show notes|remember|ملاحظات|نوتس|تذكر)$/.test(q)){var M3=f.mem||[];return M3.length?M3.map(function(x,i){return(i+1)+'. '+esc(x.t)}).join('<br>')+'<br><span class="lb">'+T('To delete: forget 2','للمسح: امسح 2')+'</span>':T('No notes yet. Type: remember: Ahmed is on approved leave until 5/12','مفيش ملاحظات. اكتب: تذكر: أحمد في إجازة معتمدة لحد 5/12')}
+  if((m=q0.match(/^\s*(todo|to-do|to do|مهمه|مهمة)(?:\s+tomorrow)?(?:\s*[:：\-]\s*|\s+)([\s\S]+)$/i))&&m[2].trim()){var tb=bizNow(),tk2=key(new Date(tb.getFullYear(),tb.getMonth(),tb.getDate()+1));tdAdd(m[2].trim().slice(0,300),tdAt(tk2,'11:00'));dashRender();beep('ok');return T('To-do saved ✓ I will remind you tomorrow from 11:00 am. Change the time under ✅ To-do.','تم الحفظ ✓ هفكرك بكرة من الساعة 11:00 صباحا.')}
+  if(/^(todos|to-dos|tasks|my todos|my tasks|مهام|مهامي)$/.test(q)){var tl=tdList().filter(function(x){return!x.d});return tl.length?tl.map(function(x){return'• '+esc(x.t)+' <span class="lb">· '+tdFmt(x.at)+'</span>'}).join('<br>'):T('No to-dos. Type: todo: call the manager','مفيش مهام. اكتب: todo: …')}
+  if(/^(help|مساعده|اوامر|\?)$/.test(q)||!q)return T('Ask about shifts, absences, leave, payroll, forms, a person, or what is pending. Or type: remember: … / todo: …','اسأل عن الورديات أو الغياب أو الإجازات أو المرتبات أو النماذج أو شخص أو المتبقي. أو اكتب: تذكر: …');
+  if(/pending|left to do|to do|todo|what is open|متبقي|ناقص|المطلوب|مطلوب/.test(q)){var W=asList(true);return W.length?W.map(function(w){return'• '+esc(w.t)}).join('<br>'):T('Nothing is pending right now ✓','مفيش حاجة معلقة دلوقتي ✓')}
+  var k=aDate(q),D=days().map(key);
+  if(D.indexOf(k)<0)return T('That date is not in the period shown. Use ‹ › to switch the period.','التاريخ ده مش في الفترة المعروضة. غيّر الفترة بالأسهم.');
+  var TK=key(bizNow()),E=emps(),P=aPeople(q,E),dl=aDs(k),dw=/yesterday|today|tomorrow|امس|اليوم|بكره|بكرا|\d/.test(q);
+  var wantPay=/payroll|salary|salaries|net pay|مرتب|مرتبات|رواتب|راتب|مكافا/.test(q),wantForm=/form|forms|نموذج|نماذج|استمار/.test(q),wantAbs=/absent|absence|absences|غياب|غايب|غائب/.test(q),wantLv=/leave|vacation|اجاز|راحه/.test(q),wantOut=/\bout\b|خارج|مفصول|ترك العمل/.test(q),wantUn=/not marked|no status|unmarked|not entered|missing|لم يسجل|مش مسجل|غير مسجل|ماسجل|مش متسجل/.test(q),wantDS=/double|\bds\b|دبل/.test(q),wantN=/night|ليل/.test(q),wantD=/\bday\b|day shift|نهار|صباح/.test(q),wantCnt=/how many|count|summary|total shifts|كام|عدد/.test(q);
+  var h=[],L;
+  if(wantForm){var fo=(RO.fm||[]).filter(function(e){return e.tr!='returned'&&pinfo(e.i)});return fo.length?fo.map(function(e){var i=pinfo(e.i);return'• '+esc(fmName(e.t))+' · '+esc(ppNm(i[0][0],2))+' · '+fmDMY(e.d,'/')+(e.tr=='sent'?' ('+T('sent','اتبعت')+')':'')}).join('<br>'):T('All forms are returned ✓','كل النماذج رجعت ✓')}
+  if(wantPay){var R;try{R=pyRows()}catch(x){return T('Open Payroll first to load the figures.','افتح المرتبات الأول.')}
+    if(P.length&&P.length<=3)return P.map(function(e){var r=R.filter(function(z){return z.id==e.id})[0];return r?'<b>'+esc(ppNm(e.n,2))+'</b><br>'+T('Net ','الصافي ')+fmt(r.net)+' · '+T('unit ','اليومية ')+fmt(r.unit)+'<br>'+T('Overtime ','إضافي ')+fmt(r.ot)+' · '+T('deductions ','خصومات ')+fmt(r.dd+r.pdd)+' · '+T('compensation ','مكافأة ')+fmt(r.ended?r.cp:r.cp0)+'<br>'+T('Total ','الإجمالي ')+'<b>'+fmt(r.tot)+'</b>'+(r.ended?'':' <span class="lb">('+T('so far','حتى الآن')+')</span>')+(r.out?' · OUT':''):esc(ppNm(e.n,2))+': —'}).join('<br><br>');
+    var tt=0,to=0,td=0,tc=0;R.forEach(function(r){tt+=r.tot;to+=r.ot;td+=r.dd+r.pdd;tc+=r.ended?r.cp:r.cp0});return T('Total ','الإجمالي ')+'<b>'+fmt(tt)+'</b><br>'+T('Overtime ','إضافي ')+fmt(to)+' · '+T('deductions ','خصومات ')+fmt(td)+' · '+T('compensation ','مكافأة ')+fmt(tc)}
+  if(P.length&&P.length>3&&!wantUn)return T('Which one? ','تقصد مين؟ ')+aNames(P,8);
+  if(P.length&&(wantAbs||wantLv||wantOut||!(wantUn||wantDS||wantN||wantD||wantCnt))){
+    return P.map(function(e){var cnt={},run=0,mx=0;D.forEach(function(x){if(x>TK||jBef(e.id,x))return;var c=get(e.id,x);if(c)cnt[c]=(cnt[c]||0)+1;if(c=='A'){run++;if(run>mx)mx=run}else run=0});
+      var r=aRow(e.id),j=jDay(e.id),st=get(e.id,k),mem=(f.mem||[]).filter(function(x){var nt=aN(x.t);return aN(e.n).split(' ').some(function(w){return w.length>=3&&nt.indexOf(w)>=0})});
+      var cs=Object.keys(cnt).map(function(c){return kd(c)+' '+cnt[c]}).join(' · ');
+      return'<b>'+esc(ppNm(e.n,3))+'</b> · '+(st?kd(st):T('not marked','مش مسجل'))+' '+T('on ','يوم ')+dl+'<br>'+(cs||'—')+(mx>=2?'<br>'+T('Longest A run: ','أطول غياب متتالي: ')+mx:'')+(r&&r.out?'<br><b>OUT</b>':'')+(j?'<br>'+T('Joined: ','التحاق: ')+fd(j):'')+(r&&r.ent!=null?'<br>'+T('Leave: ','الإجازة: ')+T('entitled ','مستحق ')+r.ent+' · '+T('taken ','مأخوذ ')+r.tk+' · '+T('left ','متبقي ')+r.rem0:'')+mem.map(function(x){return'<br>📝 '+esc(x.t)}).join('')}).join('<br><br>')}
+  if(wantAbs&&!dw||(wantAbs&&/period|month|فتره|شهر/.test(q))){var rows=[];E.forEach(function(e){var n=0,run=0,mx=0;D.forEach(function(x){if(x>TK||jBef(e.id,x))return;if(get(e.id,x)=='A'){n++;run++;if(run>mx)mx=run}else run=0});if(n)rows.push([e,n,mx])});rows.sort(function(a,b){return b[1]-a[1]});return rows.length?rows.map(function(r){return'<span data-ago="'+esc(r[0].id)+'" style="color:var(--ac);cursor:pointer">'+esc(ppNm(r[0].n,2))+'</span> · A '+r[1]+(r[2]>1?' ('+T('max in a row ','أقصى متتالي ')+r[2]+')':'')}).join('<br>'):T('No absences in this period ✓','مفيش غياب في الفترة دي ✓')}
+  L=aDay(k);
+  if(wantOut){var o=[];E.forEach(function(e){try{if(pyAbs(e.id).out)o.push(e)}catch(x){}});return o.length?'OUT · '+o.length+'<br>'+aNames(o):T('Nobody is OUT ✓','محدش OUT ✓')}
+  if(wantAbs)return'A · '+dl+' · '+(L.c.A||[]).length+'<br>'+aNames(L.c.A||[]);
+  if(wantLv)return T('Leave (V) on ','إجازة (V) يوم ')+dl+' · '+((L.c.V||[]).length+(L.c.VDS||[]).length)+'<br>'+aNames((L.c.V||[]).concat(L.c.VDS||[]));
+  if(wantUn)return T('Not marked on ','مش مسجلين يوم ')+dl+' · '+L.un.length+'<br>'+aNames(L.un);
+  if(wantDS)return'DS · '+dl+' · '+(L.c.DS||[]).length+'<br>'+aNames(L.c.DS||[]);
+  if(/sick|مريض|مرض/.test(q)){var sk=(L.c.S||[]).concat(L.c.SM||[]);return'S / SM · '+dl+' · '+sk.length+'<br>'+aNames(sk)}
+  if(/casual|عارض/.test(q))return'C · '+dl+' · '+(L.c.C||[]).length+'<br>'+aNames(L.c.C||[]);
+  if(wantN&&!wantD)return T('Night shift guards on ','حرس الوردية الليلية يوم ')+dl+' · '+L.N.length+'<br>'+aNames(L.N);
+  if(wantD&&!wantN)return T('Day shift guards on ','حرس الوردية النهارية يوم ')+dl+' · '+L.D.length+'<br>'+aNames(L.D);
+  if(wantCnt||wantN||wantD||/shift|وردي|today|اليوم|who|مين/.test(q)){var cc=['V','A','S','SM','C','Z','R'].filter(function(c){return(L.c[c]||[]).length}).map(function(c){return kd(c)+' '+L.c[c].length}).join(' · ');return'<b>'+dl+'</b><br>D '+L.D.length+' · N '+L.N.length+' · DS '+(L.c.DS||[]).length+(cc?'<br>'+cc:'')+(L.un.length?'<br>'+T('Not marked ','مش مسجل ')+L.un.length:'')+'<br><span class="lb">'+T('Guards only; a DS counts in both D and N.','حرس فقط؛ الدبل بيتحسب في الاتنين.')+'</span>'}
+  return T('I did not understand. Try: ','مفهمتش. جرب: ')+A_HELP.slice(0,4).map(esc).join(' · ')}
+window.asAsk=asAnswer;
+var ASH=[];
+function askOpen(){
+  var h='<b>Ask the assistant</b><div class="lb" style="font-size:12px;margin:4px 0 8px">English or Arabic. It answers from the app\'s own data. To save a note: <b>remember: …</b> · a to-do for tomorrow 11:00: <b>todo: …</b></div><div style="display:flex;gap:8px"><input id="asq" dir="auto" enterkeyhint="send" placeholder="Ask or remember…" style="flex:1;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:inherit"><button data-asq="1">Ask</button></div><div class="dpw" style="margin-top:8px">'+A_HELP.map(function(x){return'<span class="dp" data-asc="'+esc(x)+'">'+esc(x)+'</span>'}).join('')+'</div>';
+  ASH.slice(0,6).forEach(function(x){h+='<div style="margin-top:10px;padding-top:8px;border-top:.5px solid var(--bd)"><div class="lb" style="font-size:12px">'+esc(x.q)+'</div><div style="margin-top:4px;line-height:1.5">'+x.a+'</div></div>'});
+  sheet(h+'<div class="bar"><button data-a="x">Close</button></div>')}
+function askDo(q){q=(q||'').trim();if(!q)return;var a;try{a=asAnswer(q)}catch(e){a='Could not answer that.'}ASH.unshift({q:q,a:a});if(ASH.length>12)ASH.pop();askOpen();var i=$('asq');if(i){i.value='';try{i.focus()}catch(e){}}}
+$('sh').addEventListener('keydown',function(e){if(e.key=='Enter'&&e.target&&e.target.id=='asq'){e.preventDefault();askDo(e.target.value)}});
+
+/* ===== To-do reminders (v21): write it, the assistant reminds you from the time you choose; snooze 1 hour or pick a time ===== */
+function tdList(){return((RO.f||{}).todo||[])}
+function tdSave(a){RO.f=Object.assign({},RO.f,{todo:a.slice(-100)});saveRO()}
+function tdAt(ds,tm){var p=String(ds).split('-'),q=String(tm||'11:00').split(':');return new Date(+p[0],+p[1]-1,+p[2],+q[0]||0,+q[1]||0).getTime()}
+function tdAdd(t,at){var a=tdList().slice();a.push({h:Date.now()+'-'+Math.floor(Math.random()*1000),t:t,at:at});tdSave(a)}
+function tdDue(){var n=Date.now();return tdList().filter(function(x){return!x.d&&x.at<=n})}
+function tdFmt(at){var d=new Date(at);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+function tdCards(){var h='';tdDue().forEach(function(x){h+='<div class="di aw im"><span style="flex:1"><b style="color:#ff453a">⏰ To-do · </b>'+esc(x.t)+'<span class="lb"> · '+tdFmt(x.at)+'</span></span></div><div class="bar abtn"><button data-tdd="'+x.h+'">✓ Done</button><button data-tds="'+x.h+'">+1 hour</button><button data-tdp="'+x.h+'">🕒 Pick time</button></div>'});return h}
+function tdSet(h,f){var a=tdList().map(function(x){if(x.h!=h)return x;var y=Object.assign({},x);f(y);return y});tdSave(a)}
+function tdOpen(){
+  var b=bizNow(),tm=key(new Date(b.getFullYear(),b.getMonth(),b.getDate()+1)),L=tdList().filter(function(x){return!x.d}).sort(function(p,q){return p.at-q.at});
+  var h='<b>To-do</b><div class="lb" style="font-size:12px;margin:4px 0 6px">Write it now. The assistant reminds you from the time you choose (default: tomorrow 11:00 am). Reminders show on Today with a tone while the app is open. Snooze 1 hour or pick a time.</div><textarea id="tdt" rows="2" dir="auto" placeholder="What to do…" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:inherit"></textarea><div style="display:flex;gap:8px;margin-top:8px"><input id="tdd" type="date" value="'+tm+'" style="flex:1"><input id="tdh" type="time" value="11:00" style="flex:1"></div><div class="bar"><button data-tda="1">Add to-do</button><button data-a="x">Close</button></div>';
+  if(L.length){h+='<div class="lb" style="margin-top:8px">Open · '+L.length+'</div>';L.forEach(function(x){h+='<div class="rr"><span style="flex:1">'+esc(x.t)+'<span class="lb"> · '+tdFmt(x.at)+'</span></span><button data-tdd="'+x.h+'">✓</button><button data-tdx="'+x.h+'">✕</button></div>'})}
+  sheet(h)}
+function tdPick(h){var x=tdList().filter(function(q){return q.h==h})[0];if(!x)return;var d=new Date(Math.max(Date.now()+36e5,x.at)),ds=key(d);
+  sheet('<b>Remind me again</b><div class="lb" style="margin:6px 0">'+esc(x.t)+'</div><div style="display:flex;gap:8px"><input id="tdd" type="date" value="'+ds+'" style="flex:1"><input id="tdh" type="time" value="'+pad(d.getHours())+':'+pad(d.getMinutes())+'" style="flex:1"></div><div class="bar"><button data-tdq="'+h+'">Save</button><button data-a="x">Cancel</button></div>')}
+var TDAL={};
+function tdTick(){var d=tdDue(),fresh=d.filter(function(x){var k=x.h+':'+x.at;if(TDAL[k])return false;TDAL[k]=1;return true});if(fresh.length){beep('remind');if(typeof TAB!='undefined'&&TAB=='today')dashRender()}}
+setInterval(function(){try{tdTick()}catch(e){}},30000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){try{tdTick();if(typeof ready!='undefined'&&ready)dashRender()}catch(e){}}});
+$('dash').addEventListener('click',function(e){
+  var ax=e.target.closest('[data-asx]');if(ax){asDisSet(ssNow().dk,ax.dataset.asx);dashRender();return}
+  if(e.target.closest('[data-asi]')){asIdeas();return}
+  if(e.target.closest('[data-ask]')){askOpen();return}
+  if(e.target.closest('[data-tdo]')){tdOpen();return}
+  if(e.target.closest('[data-asn]')){sndSet(!sndOn());if(sndOn())beep('ok');dashRender();return}
+  var d1=e.target.closest('[data-tdd]');if(d1){tdSet(d1.dataset.tdd,function(y){y.d=1});beep('ok');dashRender();return}
+  var s1=e.target.closest('[data-tds]');if(s1){tdSet(s1.dataset.tds,function(y){y.at=Date.now()+36e5});dashRender();err('Snoozed for 1 hour','#2f9e5b',1800);return}
+  var p1=e.target.closest('[data-tdp]');if(p1){tdPick(p1.dataset.tdp);return}
+  var as=e.target.closest('[data-as]');if(as){var g=as.dataset.as;if(g.indexOf('tab:')==0)tabGo(g.slice(4));else if(g=='shift'){var sc=document.querySelector('[data-c="shift"]');if(sc)sc.scrollIntoView({block:'start'})}else if(g=='ask')askOpen();else{var gb=$(g);if(gb)gb.click()}return}
+});
+$('sh').addEventListener('click',function(e){
+  var aq=e.target.closest('[data-asq]');if(aq){askDo(($('asq')||{}).value);return}
+  var ac=e.target.closest('[data-asc]');if(ac){askDo(ac.dataset.asc);return}
+  var ag=e.target.closest('[data-ago]');if(ag){var gid=ag.dataset.ago;$('sh').style.display='none';tabGo('roster');setTimeout(function(){var c=document.querySelector('td.n[data-id="'+gid+'"]');if(c)c.scrollIntoView({block:'center'})},40);return}
+  var v=e.target.closest('[data-asv]');if(v){asIdeasSave();return}
+  var dl=e.target.closest('[data-asd]');if(dl){var f=Object.assign({},RO.f),I=(f.ideas||[]).slice();I.splice(+dl.dataset.asd,1);f.ideas=I;RO.f=f;saveRO();asIdeas();return}
+  var ta=e.target.closest('[data-tda]');if(ta){var t=(($('tdt')||{}).value||'').trim();if(!t){err('Write the to-do first','#8a8a82',1800);return}var at=tdAt($('tdd').value,$('tdh').value);if(isNaN(at)){err('Pick a date and time');return}tdAdd(t.slice(0,300),at);err('To-do saved ✓','#2f9e5b',1800);dashRender();tdOpen();return}
+  var td=e.target.closest('[data-tdd]');if(td){tdSet(td.dataset.tdd,function(y){y.d=1});dashRender();tdOpen();return}
+  var tx=e.target.closest('[data-tdx]');if(tx){tdSave(tdList().filter(function(y){return y.h!=tx.dataset.tdx}));dashRender();tdOpen();return}
+  var tq=e.target.closest('[data-tdq]');if(tq){var at2=tdAt($('tdd').value,$('tdh').value);if(isNaN(at2)){err('Pick a date and time');return}tdSet(tq.dataset.tdq,function(y){y.at=at2});$('sh').style.display='none';dashRender();err('Reminder set ✓','#2f9e5b',1800);return}
+});
+SQ.remind=[[880,.12,'sine',.18,0],[880,.12,'sine',.18,.2],[1175,.22,'sine',.2,.4]];
+
+var F={shift:cShift,asst:cAsst,today:cToday,attn:cAttn,period:cPeriod,pay:cPay,quick:cQuick,recent:cRecent};
 window.dashRender=function(){
   var el=$('dash');if(!el||TAB!='today')return;
   if(!ready){el.innerHTML='<div class="dcard"><div class="lb">Loading…</div></div>';return}
@@ -2423,7 +2595,7 @@ function runQ(q){if(q=='w2copy'){w2Open();return}if(q=='cust'){custOpen();return
 $('dash').addEventListener('click',function(e){
   var nl=e.target.closest('[data-nl]');if(nl){nlOpen(nl.dataset.nl,nl.dataset.dk);return}
   var sx=e.target.closest('[data-sx]');if(sx){var k=sx.dataset.sx,cur=ssNow().sh==k,op=cur?SSO[k]!==0:SSO[k]===1;SSO[k]=op?0:1;dashRender();return}
-  var ss=e.target.closest('[data-ss]');if(ss){var N=shOf(ss.dataset.sh),i=+ss.dataset.ss;if(i==1)$('rp').click();else if(i==2){ssSet(N.k,{c:1});ssOpen(N.sk,'p')}else if(i==3)ssOpen(N.sk,'t');else if(i==4)ssOpen(N.sk,'p');else if(i==6){ssSet(N.k,{u:1});$('fu').click();dashRender()}else ssSend(N.sh);return}
+  var ss=e.target.closest('[data-ss]');if(ss){var N=shOf(ss.dataset.sh),i=+ss.dataset.ss;if(i==1)$('rp').click();else if(i==2){ssSet(N.k,{c:1});ssOpen(N.sk,'p')}else if(i==3)ssOpen(N.sk,'t');else if(i==4)ssOpen(N.sk,'p');else if(i==6){ssSet(N.k,{u:1});$('fu').click();dashRender()}else if(i==7){trOpen()}else ssSend(N.sh);return}
   var t=e.target.closest('[data-go],[data-q]');if(!t)return;
   if(t.dataset.go){goCard(t.dataset.go);return}
   runQ(t.dataset.q)});
