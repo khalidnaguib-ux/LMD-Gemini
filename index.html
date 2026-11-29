@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v32</title>
+<title>LMD Gemini v33</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -28,8 +28,8 @@ button{padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background
 .pal button span{display:block;font-size:9px;font-weight:400}
 .pal button.D:not(.s){color:#9a6a00}
 .pal button.s{background:var(--cc);color:var(--ct);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--tx)}
-.D{--cc:#fbbf24;--ct:#3a2600}.N{--cc:#16a34a;--ct:#fff}.DS{--cc:#7c3aed;--ct:#fff}.V{--cc:#2563eb;--ct:#fff}.Z{--cc:#38bdf8;--ct:#04283a}.C{--cc:#f9a8d4;--ct:#4a0d2b}.A{--cc:#dc2626;--ct:#fff}.X{--cc:#8a8a82;--ct:#fff}.R{--cc:#000;--ct:#fff}.S{--cc:#0f766e;--ct:#fff}.SM{--cc:#1e3a8a;--ct:#fff}.VDS{--cc:#4338ca;--ct:#fff}
-td.R{box-shadow:inset 0 0 0 1px #777}
+.D{--cc:#fbbf24;--ct:#3a2600}.N{--cc:#16a34a;--ct:#fff}.DS{--cc:#7c3aed;--ct:#fff}.V{--cc:#2563eb;--ct:#fff}.Z{--cc:#38bdf8;--ct:#04283a}.C{--cc:#f9a8d4;--ct:#4a0d2b}.A{--cc:#dc2626;--ct:#fff}.X{--cc:#8a8a82;--ct:#fff}.R{--cc:#000;--ct:#fff}.EX{--cc:#7f1d1d;--ct:#fecaca}.S{--cc:#0f766e;--ct:#fff}.SM{--cc:#1e3a8a;--ct:#fff}.VDS{--cc:#4338ca;--ct:#fff}
+td.R{box-shadow:inset 0 0 0 1px #777}td.EX{background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.22) 0 4px,transparent 4px 9px)}
 td.jb{background:#000!important;cursor:not-allowed;box-shadow:inset 0 0 0 1px #777}
 td.jf{color:#0b3fd1!important;font-weight:800;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .hint{font-size:12px;color:var(--mu);margin-top:6px;display:flex;justify-content:space-between;gap:8px}
@@ -257,14 +257,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v32</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v33</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v32</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v33</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"]];
@@ -283,7 +283,10 @@ function days(){var a=[],d=new Date(Y,M-1,26),e=new Date(Y,M,25);while(d<=e){a.p
 function key(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function st(t,c){var e=$("st");e.textContent=t;e.style.color=c||"var(--mu)"}
-function get(id,k){return cells[id+"_"+k]||""}
+var EXC={fm:null,n:-1,v:-1,m:{}},EXV=0;
+function exMap(){var fm=RO.fm||[];if(EXC.fm===fm&&EXC.n===fm.length&&EXC.v===EXV)return EXC.m;var m={};fm.forEach(function(e){if(e.t!='exc'||e.s!='signed'||!e.i)return;var d=(e.v&&e.v.date)||e.d||'';if(d&&(!m[e.i]||d<m[e.i]))m[e.i]=d});EXC={fm:fm,n:fm.length,v:EXV,m:m};return m}
+function exOn(id,k){var x=exMap()[id];return!!x&&k>=x&&k<resEnd(x)}
+function get(id,k){var v=cells[id+"_"+k]||"";if(v!="R"&&exOn(id,k))return"EX";return v}
 function ref(){return DB.collection("data/users/"+UID).doc("p-"+pid())}
 var hist=[],RO={h:{},g:{},a:[],e:{},o:{},c:{},f:{},fm:[]},LY=[],DL=null,erT=null;
 function plist(){var a=[];G.forEach(function(g,gi){g[1].forEach(function(p){a.push([p,gi])})});(RO.a||[]).forEach(function(x){a.push([[x.n,x.r,"",x.id],x.g])});return a}
@@ -298,6 +301,7 @@ function roParts(){
   Object.keys(f).forEach(function(k){p["f_"+pname(k)]={k:k,v:f[k]}});
   return p}
 function saveRO(){
+  EXV++;
   if(!ROK){st("⚠ Not saved - data was not loaded, reopen the app","#d64545");return}
   var parts=roParts(),writes=[],man={v:2,p:{}},keep={};
   Object.keys(parts).forEach(function(n){var cs=jchunks(JSON.stringify(parts[n]));man.p[n]=cs.length;cs.forEach(function(c,i){var id="r-"+n+"-"+i;keep[id]=1;writes.push([id,c])})});
@@ -337,8 +341,8 @@ function lvLeft(id,t){if(!id||!K.some(function(k){return t[k[0]]>0}))return 0;va
 function extra(t,id){return Math.max(0,t.DS-(t.VDS||0))+(pEnded()?lvLeft(id,t):0)}
 function updUndo(){var b=$("un");if(b){b.disabled=!hist.length;b.style.opacity=hist.length?1:.4}}
 function write(obj,noHist){
-  if(!noHist){var blk=[];Object.keys(obj).forEach(function(k){var v=obj[k];if(!v||v=='A')return;var x=exAny(k.slice(0,-11));if(x&&k.slice(-10)>=x)blk.push(k)});
-    if(blk.length){var o2={};Object.keys(obj).forEach(function(k){if(blk.indexOf(k)<0)o2[k]=obj[k]});obj=o2;err('Excluded by memo - only A is allowed','#d64545',3500);if(!Object.keys(obj).length)return}}
+  if(!noHist){var blk=[];Object.keys(obj).forEach(function(k){var v=obj[k];if(!v)return;if(exOn(k.slice(0,-11),k.slice(-10)))blk.push(k)});
+    if(blk.length){var o2={};Object.keys(obj).forEach(function(k){if(blk.indexOf(k)<0)o2[k]=obj[k]});obj=o2;err('Excluded by memo - no code is accepted','#d64545',3500);if(!Object.keys(obj).length)return}}
   if(!noHist){var pv={};Object.keys(obj).forEach(function(k){pv[k]=cells[k]||""});hist.push(pv);if(hist.length>100)hist.shift()}
   Object.keys(obj).forEach(function(k){if(obj[k])cells[k]=obj[k];else delete cells[k]});updUndo();
   var r=ref();st("Saving…");
@@ -393,13 +397,13 @@ $("tb").onclick=function(e){
   if(noClick)return;
   var nn=e.target.closest("td.n");if(nn&&ready){cardV(nn.dataset.id);return}
   var c=e.target.closest("td[data-k]");if(!c||!ready)return;
+  var pp0=who(c.dataset.r);if(get(pp0[3],c.dataset.k)=="EX"){exShow(pp0[3]);return}
   if(brush===null){err("Choose a code first","#8a8a82",1400);return}
   bTimer();
   var p=who(c.dataset.r),k=c.dataset.k,o={};
   if(brush&&jBef(p[3],k)){err("⛔ Not allowed: this day is before his first working day ("+fd(jDay(p[3]))+")","#d64545",5000);return}
   if(get(p[3],k)=="R"&&brush){err("⛔ Not allowed: this day is blocked (OUT) — "+brush+" can’t be marked on a black square","#d64545",5000);return}
   var nv0=(get(p[3],k)==brush)?"":brush;
-  if(nv0&&nv0!="A"){var xq=exAny(p[3]);if(xq&&k>=xq){err("Excluded by memo - only A is allowed","#d64545",3500);return}}
   if(nv0=="V"&&tot(p[3]).V>=5){err("Max five V in a period");return}
   if(nv0=="V"){var jv=jVok(p[3],k);if(jv){err("⛔ Not allowed: "+jv,"#d64545",5500);return}}
   var gi0=parseInt(c.dataset.r.split("_")[0]),ng0=(gi0==3||(gi0<2&&p[2]=="N"));
@@ -486,6 +490,7 @@ function openR(){
   var h='<b>Removed names</b>',n=0;
   Object.keys(RO.h).forEach(function(id){if(RO.h[id]!=1)return;var i=pinfo(id);if(!i)return;n++;h+='<div class="rr"><span>'+esc(i[0][0])+'</span><span><button data-a="rs" data-id="'+id+'">Restore</button> <button data-a="dl" data-id="'+id+'" style="color:#d64545">Delete</button></span></div>'});
   var t0=key(days()[0]);plist().forEach(function(z){var id=z[0][3],c=RO.c[id]||{},x=exAny(id);if(!id||RO.h[id]||c.xr||!x||resEnd(x)>t0)return;var i=pinfo(id);if(!i)return;n++;h+='<div class="rr"><span>'+esc(i[0][0])+'<span class="lb" style="display:block;font-size:12px;color:#ef4444">Removed by exclusion memo · '+fd(x)+'</span></span><span><button data-a="rsxm" data-id="'+id+'">Restore</button></span></div>'});
+  plist().forEach(function(z){var id=z[0][3],c=RO.c[id]||{};if(!id||RO.h[id]||!c.rv||resEnd(c.rv)>t0)return;var i=pinfo(id);if(!i)return;n++;h+='<div class="rr"><span>'+esc(i[0][0])+'<span class="lb" style="display:block;font-size:12px">Removed by you · '+fd(c.rv)+'</span></span><span><button data-a="rsv" data-id="'+id+'">Restore</button></span></div>'});
   if(!n)h+='<div class="rr">None</div>';
   sheet(h+'<div class="bar"><button data-a="add">+ Add new name</button><button data-a="x">Close</button></div>');
 }
@@ -594,7 +599,11 @@ $("sh").onclick=function(e){
   if(a=="sv"){var n=$("fn").value.trim(),r=$("fr").value.trim();if(!n){err("Enter a name");return}
     if(SID)RO.e[SID]={n:n,r:r};else RO.a.push({n:n,r:r,id:"x"+Date.now().toString(36),g:+$("fg").value,c:key(new Date())});saveRO()}
   if(a=="mv"){RO.g[SID]=+b.dataset.t;saveRO()}
-  if(a=="rm"){RO.h[SID]=1;saveRO();err("Removed - restore it from Names","#2f9e5b")}
+  if(a=="rm"){var i9=pinfo(SID);sheet('<b>Remove '+esc(i9?i9[0][0]:'')+'</b><div class="lb" style="font-size:12px;margin:6px 0">Choose how to remove him.</div><div class="bar"><button data-a="rm1">From next 26th (keeps past months)</button><button data-a="rm2">Now, from all months</button><button data-a="x">Cancel</button></div>');return}
+  if(a=="rm1"){var c9=Object.assign({},RO.c[SID]||{});c9.rv=key(bizNow());RO.c=Object.assign({},RO.c);RO.c[SID]=c9;saveRO();err("Removed from "+fd(resEnd(c9.rv))+" - past months keep his name","#2f9e5b",4500)}
+  if(a=="rm2"){RO.h[SID]=1;saveRO();err("Removed from all months - restore it from Names","#2f9e5b")}
+  if(a=="rvx"){var c8=Object.assign({},RO.c[SID]||{});delete c8.rv;RO.c=Object.assign({},RO.c);RO.c[SID]=c8;saveRO();err("Removal cancelled","#2f9e5b")}
+  if(a=="rsv"){var c7=Object.assign({},RO.c[b.dataset.id]||{});delete c7.rv;RO.c=Object.assign({},RO.c);RO.c[b.dataset.id]=c7;saveRO();render();openR();return}
   $("sh").style.display="none";render();
 };
 $("nm").onclick=openR;
@@ -615,6 +624,7 @@ function cardV(id){
   jsApply();SID=id;var i=pinfo(id);if(!i)return;var c=RO.c[id]||{},inf=idInfo(c.i),m=c.m||"";
   var r=function(l,v,x){return '<div class="rr"><span class="lb">'+l+'</span><span class="vl" dir="auto">'+(v?esc(v):'—')+(x||'')+'</span></div>'};
   var h='<b>'+esc(i[0][0])+'</b>'+(i[0][1]?' <small class="lb">· '+esc(i[0][1])+'</small>':'');
+  h+=exBox(id)+(c.rv?'<div class="di aw" style="display:block">Removal set from '+fd(resEnd(c.rv))+' · past months keep his name <button data-a="rvx">Cancel removal</button></div>':'');
   h+=r("Full name",i[0][0]);
   h+=r("National ID",c.i,inf?'<small class="lb" style="display:block">'+fd(inf.dob)+' (Age '+ageOf(inf.dob)+') · '+(inf.male?"Male":"Female")+(inf.gov?' · '+inf.gov:'')+'</small>':(c.i?'<small style="display:block;color:#d64545">Not a valid 14-digit ID</small>':''));
   h+=r("Employee code",c.k)+r("Address",c.a)+r("Date of joining",(c.dc||c.d)?fd(c.dc||c.d)+(c.dc&&c.d&&c.dc!=c.d?" ("+fd(c.d)+")":""):"")+r("Resigned",c.rs?fd(c.rs)+" (off the list from "+fd(resEnd(c.rs))+")":"",c.rs?' <button data-a="rsc" style="margin-top:4px">Cancel resignation</button>':"")+r("Out (5 absences)",c.rz?fd(c.rz)+" (off the list from "+fd(resEnd(c.rz))+")":"",c.rz?' <button data-a="rzc" style="margin-top:4px">Cancel</button>':"")+r("Mobile",m)+r("Other details",c.x);
@@ -1141,7 +1151,7 @@ function trOpen(){var bs=function(v){return TRF==v?'font-weight:700;border-color
 function shMark(p,gi){return(gi==3||(gi<2&&p[2]=='N'))?' sn':' sd'}
 function resMark(p,gi){var c=RO.c[p[3]];if(!c||!c.rs)return'';return(gi==3||(gi<2&&p[2]=='N'))?' rgn':' rgd'}
 function resEnd(r){var d=new Date(r+'T12:00:00');if(d.getDate()<26)d.setDate(26);else{d.setMonth(d.getMonth()+1);d.setDate(26)}return key(d)}
-function resGone(id,on){var c=RO.c[id]||{},e=(c.rs&&c.rz)?(c.rs<c.rz?c.rs:c.rz):(c.rs||c.rz),x=c.xr?null:exAny(id);if(x&&(!e||x<e))e=x;return!!(e&&on>=resEnd(e))}
+function resGone(id,on){var c=RO.c[id]||{},e=(c.rs&&c.rz)?(c.rs<c.rz?c.rs:c.rz):(c.rs||c.rz),x=c.xr?null:exAny(id);if(x&&(!e||x<e))e=x;if(c.rv&&(!e||c.rv<e))e=c.rv;return!!(e&&on>=resEnd(e))}
 function rzSyncAll(){if(!ready||!RO||!RO.c)return;var D=days().map(key),a=D[0],b=D[D.length-1],ch=false;
   plist().forEach(function(z){var id=z[0][3];if(!id||RO.h[id])return;var c=RO.c[id]||{},cand='',i=0;
     while(i<D.length){if(get(id,D[i])=='A'){var j=i;while(j+1<D.length&&get(id,D[j+1])=='A')j++;if(j-i+1>=5){cand=D[i+4];break}i=j+1}else i++}
@@ -1197,13 +1207,13 @@ function pyCat(id,gi){var g=RO.g[id];g=g==null?gi:g;return g==0?'m':g==1?'s':'f'
 function pySet(k,f,v){var p=pyS();p[k]=Object.assign({},p[k]);p[k][f]=v;RO.f=Object.assign({},RO.f,{pay:p});saveRO();pyOpen()}
 function pySetP(id,v){var p=pyS();p.p=Object.assign({},p.p);if(v==='')delete p.p[id];else p.p[id]=v;RO.f=Object.assign({},RO.f,{pay:p});saveRO();pyOpen()}
 function r2(x){return Math.round(x*100)/100}
-function pyAcc(id,a,b){var j=jDay(id),s=(j&&j>a)?j:a,td=key(bizNow()),e='';days().forEach(function(d){var k=key(d);if(k>=s&&k<=td&&k<=b){var c=get(id,k);if(c&&c!='R')e=k}});if(!e)return 0;return Math.round((new Date(e+'T12:00:00')-new Date(s+'T12:00:00'))/864e5)+1}
+function pyAcc(id,a,b){var j=jDay(id),s=(j&&j>a)?j:a,td=key(bizNow()),e='';days().forEach(function(d){var k=key(d);if(k>=s&&k<=td&&k<=b){var c=get(id,k);if(c&&c!='R'&&c!='EX')e=k}});if(!e)return 0;return Math.round((new Date(e+'T12:00:00')-new Date(s+'T12:00:00'))/864e5)+1}
 function pyEnt(id,a,b){var j=jDay(id);if(!j||j<=a)return{e:5,w:30,late:false};var w=Math.max(0,Math.round((new Date(b+'T12:00:00')-new Date(j+'T12:00:00'))/864e5)+1);return{e:Math.min(5,Math.floor(jAtt(tot(id))/6)),w:Math.min(30,w),late:true}}
 function pnDays(t){t=String(t||"").replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");if(!/خصم/.test(t))return 0;if(/نصف\s*يوم/.test(t))return .5;if(/ربع\s*يوم/.test(t))return .25;var m=t.match(/(\d+(?:\.\d+)?)\s*(?:يوم|ايام)/);if(m)return+m[1];if(/يومين/.test(t))return 2;if(/ثلاثه\s*ايام/.test(t))return 3;if(/اربعه\s*ايام/.test(t))return 4;if(/خمسه\s*ايام/.test(t))return 5;return /يوم/.test(t)?1:0}
 function pyRows(){var S=pyS(),D=days(),a=key(D[0]),b=key(D[D.length-1]),rows=[];
   plist().forEach(function(z){var id=z[0][3];if(!id||RO.h[id]||resGone(id,a))return;var i=pinfo(id);if(!i)return;var c=pyCat(id,z[1]),t=tot(id),has=K.some(function(k){return t[k[0]]>0}),g=RO.g[id]==null?z[1]:RO.g[id],
-    net=S.p[id]!=null?+S.p[id]:+(S[c].n||0),comp=+(S[c].c||0),unit=r2(net/30),en=pyEnt(id,a,b),paid=pEnded()?en.w:Math.min(30,pyAcc(id,a,b)),er=r2(net*paid/30),ent=has?en.e:0,rem0=has?Math.max(0,ent-t.V):0,rem=pEnded()?rem0:0,ds2=Math.max(0,t.DS-(t.VDS||0)),ex=rem+(has?ds2:0),ot=r2(ex*unit*1.5),pend=false,
-    pl=(RO.fm||[]).filter(function(e){var d=(e.v&&e.v.date)||e.d;return e.t=='pen'&&e.s=='signed'&&e.i==id&&d>=a&&d<=b}),pen=pl.length,pdy=pl.reduce(function(q,e){return q+pnDays(e.v&&e.v.pun)},0),pdd=r2(pdy*unit),ab=t.A,aa=pyAbs(id),dd=r2(aa.u*unit),cp0=(!en.late&&ab==0&&pen==0)?comp:0,cp=pEnded()?cp0:0;
+    net=S.p[id]!=null?+S.p[id]:+(S[c].n||0),comp=+(S[c].c||0),unit=r2(net/30),en=pyEnt(id,a,b),paid=pEnded()?en.w:Math.min(30,pyAcc(id,a,b)),xd=exAny(id),xin=!!(xd&&xd>=a&&xd<=b),paid=xin?Math.min(paid,Math.max(0,Math.round((new Date(xd+'T12:00:00')-new Date(((jDay(id)&&jDay(id)>a)?jDay(id):a)+'T12:00:00'))/864e5))):paid,er=r2(net*paid/30),ent=has?en.e:0,rem0=has?Math.max(0,ent-t.V):0,rem=pEnded()?rem0:0,ds2=Math.max(0,t.DS-(t.VDS||0)),ex=rem+(has?ds2:0),ot=r2(ex*unit*1.5),pend=false,
+    pl=(RO.fm||[]).filter(function(e){var d=(e.v&&e.v.date)||e.d;return e.t=='pen'&&e.s=='signed'&&e.i==id&&d>=a&&d<=b}),pen=pl.length,pdy=pl.reduce(function(q,e){return q+pnDays(e.v&&e.v.pun)},0),pdd=r2(pdy*unit),ab=t.A,aa=pyAbs(id),dd=r2(aa.u*unit),cp0=(!en.late&&ab==0&&pen==0&&!xin)?comp:0,cp=pEnded()?cp0:0;
     rows.push({id:id,n:i[0][0],k:(RO.c[id]||{}).k||'',cat:PYN[c],net:net,unit:unit,pd:paid,er:pend?0:er,late:en.late,pend:pend,ended:pEnded(),rem0:rem0,cp0:cp0,proj:r2(er+ot+cp0-dd-pdd),ent:ent,tk:t.V,rem:rem,ds:ds2,dsg:t.DS,vds:t.VDS||0,ex:ex,ot:pend?0:ot,ab:ab,sx:(t.S||0)+(t.SM||0),du:aa.u,dd:pend?0:dd,out:aa.out,runs:aa.runs.join('+'),pen:pen,pdy:pdy,pdd:pend?0:pdd,comp:comp,cp:pend?0:cp,rs:!!(RO.c[id]||{}).rs,ng:(g==3||(g<2&&z[0][2]=='N')),tot:pend?0:r2(er+ot+cp-dd-pdd)})});
   return rows}
 function pyOpen(){var S=pyS(),D=days(),R=pyRows(),T=0;
@@ -1376,7 +1386,11 @@ function qrUrl(text,px){var M=qrM(String(text||''));if(!M)return'';var n=M.lengt
 
 function exInfo(id){var td=key(bizNow()),r=null;(RO.fm||[]).forEach(function(e){if(e.t!='exc'||e.s!='signed'||e.i!=id)return;var d=(e.v&&e.v.date)||e.d||'';if(d&&d<=td&&(!r||d>r))r=d});return r}
 /* approved exclusion memo: name stays (red) to the end of the pay period, then is off the list from the next 26th like a resignation; earlier periods still show him */
-function exAny(id){var r=null;(RO.fm||[]).forEach(function(e){if(e.t!='exc'||e.s!='signed'||e.i!=id)return;var d=(e.v&&e.v.date)||e.d||'';if(d&&(!r||d<r))r=d});return r}
+function exAny(id){return exMap()[id]||null}
+function exMemos(id){return(RO.fm||[]).filter(function(e){return e.t=='exc'&&e.s=='signed'&&e.i==id}).sort(function(a,b){var x=(a.v&&a.v.date)||a.d||'',y=(b.v&&b.v.date)||b.d||'';return x<y?-1:x>y?1:0})}
+function exBox(id){var L=exMemos(id);if(!L.length)return'';return L.map(function(e){var v=e.v||{},d=v.date||e.d||'',en=new Date(resEnd(d)+'T12:00:00');en.setDate(en.getDate()-1);
+  return'<div class="di aw im" style="display:block"><b style="color:#ef4444">🚫 Excluded by memo · '+fd(d)+'</b><div class="lb" style="font-size:12px;margin-top:3px">EX from '+fd(d)+' to '+fd(key(en))+' · off the roster from '+fd(resEnd(d))+'</div>'+(v.reason?'<div style="margin-top:4px" dir="auto">Reason: '+esc(v.reason)+'</div>':'')+(v.cl?'<div style="margin-top:2px">By client request</div>':'')+'</div>'}).join('')}
+function exShow(id){var i=pinfo(id);sheet('<b>'+esc(i?i[0][0]:'')+'</b>'+exBox(id)+'<div class="bar"><button data-a="x">Close</button></div>')}
 function rpCands(){var o=[];lay().forEach(function(g,gi){g[1].forEach(function(p){o.push({id:p[3],name:p[0],role:p[1],gi:gi,night:(gi==3||(gi<2&&p[2]=='N')),tk:rpToks(p[0])})})});return o}
 function rpMatch(name,shift,C){
   var mt=rpToks(name);if(!mt.length)return{id:'',conf:'none',alts:[]};
@@ -2771,7 +2785,7 @@ function rvRender(){
     var full=((pinfo(id)||[['']])[0][0])||'';if(q&&nm.indexOf(q)<0&&full.indexOf(q)<0)return;
     var cls=(n.classList.contains('sd')?'sd':n.classList.contains('sn')?'sn':'')+(exInfo(id)?' exr':'');
     var bd=jb?'<span class="bdg e">—</span>':code?'<span class="bdg '+code+'">'+((c.classList.contains(code)&&c.innerHTML.trim())||kd(code))+'</span>':'<span class="bdg e">·</span>';
-    var pl=jb?'<div class="lb" style="font-size:12px;margin-top:8px">Before his first working day</div>':'<div class="pls" dir="ltr">'+PL.map(function(p){if(p=='|')return '<i></i>';if(p==='')return '<button class="X" data-p="" data-id="'+id+'">✕</button>';return '<button class="'+p+(code==p?' on':'')+'" data-p="'+p+'" data-id="'+id+'">'+kd(p)+'</button>'}).join('')+'</div>';
+    var pl=jb?'<div class="lb" style="font-size:12px;margin-top:8px">Before his first working day</div>':code=='EX'?'<div class="lb" style="font-size:12px;margin-top:8px;color:#ef4444" data-ex="'+id+'">Excluded by memo - tap the name for details</div>':'<div class="pls" dir="ltr">'+PL.map(function(p){if(p=='|')return '<i></i>';if(p==='')return '<button class="X" data-p="" data-id="'+id+'">✕</button>';return '<button class="'+p+(code==p?' on':'')+'" data-p="'+p+'" data-id="'+id+'">'+kd(p)+'</button>'}).join('')+'</div>';
     h+='<div class="ec'+(jb?' jb':'')+'" data-ec="'+id+'"><div class="ech"><div class="ecn '+cls+'" data-cv="'+id+'"><b>'+esc(nm)+'</b>'+(tt?'<small>'+esc(tt)+'</small>':'')+'</div>'+bd+'</div>'+pl+'</div>'});
   var un=AL.un.length,cn=K.filter(function(k){return k[0]=='D'||k[0]=='N'||nlOf(AL,k[0]).length}).map(function(k){return '<span class="'+k[0]+'" data-nl="'+k[0]+'" data-dk="'+SEL+'">'+kd(k[0])+' '+nlOf(AL,k[0]).length+'</span>'}).join('')+((AL.c_R||[]).length?'<span>OUT '+AL.c_R.length+'</span>':'')+(un?'<span data-nl="un" data-dk="'+SEL+'">Not marked '+un+'</span>':'<span style="--cc:#16a34a">✓ All marked</span>');
   var y=el.querySelector('#dstrip'),sl=y?y.scrollLeft:null,qf=document.activeElement&&document.activeElement.id=='rvq';
