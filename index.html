@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v26</title>
+<title>LMD Gemini v27</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -154,7 +154,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .di.aw.im{border-inline-start-color:#ff453a}
 .abtn{display:flex;gap:8px;padding:12px 0 0}
 .abtn button{flex:1;padding:9px 6px;font-size:13px;background:var(--fr);box-shadow:none;border-radius:999px;white-space:nowrap}
-.n.exr,.nm2.exr,.dp.exr{color:#ef4444!important}
+.n.exr,.nm2.exr,.dp.exr,.ecn.exr,.ecn.exr b{color:#ef4444!important}
 button.armed{background:#e11d48!important;color:#fff!important;border-color:#e11d48!important}
 .pg{height:8px;border-radius:4px;background:var(--fr);overflow:hidden;margin-top:10px}.pg i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#4f46e5);border-radius:4px}
 .dtap{cursor:pointer}
@@ -218,14 +218,14 @@ button.armed{background:#e11d48!important;color:#fff!important;border-color:#e11
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v26</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v27</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint"><span id="st">…</span></div><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v26</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v27</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"]];
@@ -514,6 +514,9 @@ $("sh").onclick=function(e){
   if(a=="dc_add"){$("cdg").click();return}
   if(a=="dc_rd"){idRead(SID,true);return}
   if(a=="gk_s"){gkSave();return}
+  if(a=="tg_k"){tgAsk(b.dataset.id);return}
+  if(a=="tg_s"){tgSave();return}
+  if(a=="tg_x"){cardV(SID);return}
   if(a=="gk_x"){cardE(SID);gkRest();return}
   if(a=="dc_view"){docsView(SID,+b.dataset.i);return}
   if(a=="dc_rm"){var j0=+b.dataset.i;docsGet(SID).then(function(cur){var n=cur.slice();n.splice(j0,1);return docsPut(SID,n)}).then(function(){docsDraw(SID)});return}
@@ -542,7 +545,7 @@ $("sh").onclick=function(e){
   if(a=="sc"){$("cf").click();return}
   if(a=="sg"){$("cg").click();return}
   if(a=="rs"){delete RO.h[b.dataset.id];saveRO();render();openR();return}
-  if(a=="qr_sh"){var qk=b.dataset.k,qc=new Image();qc.onload=function(){var cv=document.createElement("canvas");cv.width=cv.height=qc.width;cv.getContext("2d").drawImage(qc,0,0);cv.toBlob(function(bl){var f=new File([bl],"QR-"+qk+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});else err("Press and hold the QR to save it","#8a8a82",3500)})};qc.src=qrUrl(qk,12);return}
+  if(a=="qr_sh"){var qk=b.dataset.k,qc=new Image();qc.onload=function(){var cv=document.createElement("canvas");cv.width=cv.height=qc.width;cv.getContext("2d").drawImage(qc,0,0);cv.toBlob(function(bl){var f=new File([bl],"QR-"+qk+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});else err("Press and hold the QR to save it","#8a8a82",3500)})};qc.src=qrUrl(b.dataset.t||qk,12);return}
   if(a=="rsxm"){var c9=Object.assign({},RO.c[b.dataset.id]);c9.xr=1;RO.c[b.dataset.id]=c9;saveRO();render();openR();err("Restored - the exclusion memo stays (red name, only A)","#2f9e5b",3500);return}
   if(a=="dl"){SID=b.dataset.id;var q0=pinfo(SID);sheet('<b>Delete '+esc(q0[0][0])+' permanently?</b><div class="lb" style="font-size:13px;margin-top:6px">The name, contact card and attendance are deleted and cannot be restored.</div><div class="bar"><button data-a="dl2" style="color:#d64545">Delete</button><button data-a="rl">Back</button></div>');return}
   if(a=="dl2"){var id0=SID,ob={};RO.h[id0]=2;delete RO.c[id0];delete RO.e[id0];delete RO.g[id0];Object.keys(cells).forEach(function(k){if(k.indexOf(id0+"_")==0)ob[k]=""});if(Object.keys(ob).length)write(ob,true);saveRO();render();openR();return}
@@ -579,7 +582,7 @@ function cardV(id){
   h+='<div class="bar">';
   if(m)h+='<a href="tel:+'+waN(m)+'" onclick="callFB(\''+esc(m)+'\')">📞 Call</a><a href="https://wa.me/'+esc(waN(m))+'" target="_blank" rel="noopener" aria-label="WhatsApp" style="display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><button data-a="cpn">Copy number</button>';
   setTimeout(function(){docsDraw(id)},0);
-  if(c.k){var qu=qrUrl(c.k,6);if(qu)h+='<div style="text-align:center;margin:12px 0 4px"><img src="'+qu+'" alt="QR" style="width:150px;height:150px;border-radius:8px;background:#fff"><div class="lb" style="font-size:12px">QR · employee code '+esc(c.k)+'</div><div class="bar"><button data-a="qr_sh" data-k="'+esc(c.k)+'">Share QR image</button></div></div>'}
+  if(c.k){var qu=qrUrl(c.k,6);if(qu){h+='<div style="text-align:center;margin:12px 0 4px"><img id="qri" data-k="'+esc(c.k)+'" src="'+qu+'" alt="QR" style="width:150px;height:150px;border-radius:8px;background:#fff"><div class="lb" id="qrl" style="font-size:12px">QR · employee code '+esc(c.k)+'</div><div class="bar" id="qrb"><button id="qrs" data-a="qr_sh" data-k="'+esc(c.k)+'">Share QR image</button></div></div>';setTimeout(function(){qrUp(id,c.k)},0)}}
   sheet(h+'<div id="cdocs"></div>'+(m?'':'<button data-a="ce">📞 Add number</button>')+(id=='m1'?'<button data-a="adv_go">💵 Advances sheet (كشف السلف)</button><button data-a="sp_go">👥 Staff PDF</button><button data-a="lb_go">🏖 Leave balance</button>':'')+'<button data-a="m_home">🗂 Archived forms ('+(RO.fm||[]).filter(function(q){return q.i==id}).length+')</button>'+'<button data-a="ce">Edit card</button><button data-a="po">More</button><button data-a="cl">All cards</button><button data-a="x">Close</button></div>');
 }
 var DOCS={};
@@ -1290,21 +1293,28 @@ function rpScore(mt,ct){
   return sc}
 function qrM(text){
   var b=[],i,j,k;for(i=0;i<text.length;i++){var c=text.charCodeAt(i);if(c>127)return null;b.push(c)}
-  if(b.length>14)return null;
+  var VT=[[14,26,10,1],[26,44,16,1],[42,70,26,1],[62,100,18,2],[84,134,24,2]],V=-1;
+  for(i=0;i<VT.length;i++)if(b.length<=VT[i][0]){V=i;break}
+  if(V<0)return null;
+  var tot=VT[V][1],ecn=VT[V][2],nb=VT[V][3],ndata=tot-ecn*nb,S=21+4*V;
   var bits=[];function put(v,n){for(var q=n-1;q>=0;q--)bits.push((v>>q)&1)}
   put(4,4);put(b.length,8);b.forEach(function(v){put(v,8)});
-  var cap=16*8;for(i=0;i<4&&bits.length<cap;i++)bits.push(0);while(bits.length%8)bits.push(0);
+  var cap=ndata*8;for(i=0;i<4&&bits.length<cap;i++)bits.push(0);while(bits.length%8)bits.push(0);
   var cw=[];for(i=0;i<bits.length;i+=8){var v=0;for(j=0;j<8;j++)v=v*2+bits[i+j];cw.push(v)}
-  for(i=0;cw.length<16;i++)cw.push(i%2?0x11:0xEC);
-  var ex=[1],lg=[],ev=[],x=1;for(i=0;i<255;i++){ev[i]=x;lg[x]=i;x<<=1;if(x&256)x^=0x11d}
+  for(i=0;cw.length<ndata;i++)cw.push(i%2?0x11:0xEC);
+  var ev=[],lg=[],x=1;for(i=0;i<255;i++){ev[i]=x;lg[x]=i;x<<=1;if(x&256)x^=0x11d}
   function mul(a,c){return a&&c?ev[(lg[a]+lg[c])%255]:0}
-  var g=[1];for(i=0;i<10;i++){var ng=[];for(j=0;j<=g.length;j++)ng[j]=(j<g.length?g[j]:0)^(j>0?mul(g[j-1],ev[i]):0);g=ng}
-  var rs=[0,0,0,0,0,0,0,0,0,0];cw.forEach(function(d){var f=d^rs[0];rs.shift();rs.push(0);for(var q=0;q<10;q++)rs[q]^=mul(g[q+1],f)});
-  var all=cw.concat(rs),S=21,M=[],F=[];for(i=0;i<S;i++){M.push([]);F.push([]);for(j=0;j<S;j++){M[i][j]=0;F[i][j]=0}}
+  var g=[1];for(i=0;i<ecn;i++){var ng=[];for(j=0;j<=g.length;j++)ng[j]=(j<g.length?g[j]:0)^(j>0?mul(g[j-1],ev[i]):0);g=ng}
+  var per=ndata/nb,blocks=[],ecs=[];
+  for(var bi=0;bi<nb;bi++){var d=cw.slice(bi*per,(bi+1)*per),rs=[];for(i=0;i<ecn;i++)rs.push(0);d.forEach(function(dv){var f=dv^rs[0];rs.shift();rs.push(0);for(var q=0;q<ecn;q++)rs[q]^=mul(g[q+1],f)});blocks.push(d);ecs.push(rs)}
+  var all=[];for(i=0;i<per;i++)for(j=0;j<nb;j++)all.push(blocks[j][i]);
+  for(i=0;i<ecn;i++)for(j=0;j<nb;j++)all.push(ecs[j][i]);
+  var M=[],F=[];for(i=0;i<S;i++){M.push([]);F.push([]);for(j=0;j<S;j++){M[i][j]=0;F[i][j]=0}}
   function set(cx,cy,v){M[cy][cx]=v?1:0;F[cy][cx]=1}
   function fin(cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var xx=cx+dx,yy=cy+dy;if(xx<0||xx>=S||yy<0||yy>=S)continue;var d=Math.max(Math.abs(dx),Math.abs(dy));set(xx,yy,d!=2&&d!=4)}}
   fin(3,3);fin(S-4,3);fin(3,S-4);
   for(i=8;i<S-8;i++){set(6,i,i%2==0);set(i,6,i%2==0)}
+  if(V>0){var ac=S-7;for(var ay=-2;ay<=2;ay++)for(var ax=-2;ax<=2;ax++)set(ac+ax,ac+ay,Math.max(Math.abs(ax),Math.abs(ay))!=1)}
   var data=0<<3|0,rem=data;for(i=0;i<10;i++)rem=(rem<<1)^((rem>>9)*0x537);var fb=(data<<10|rem)^0x5412;
   function fbit(n){return((fb>>n)&1)==1}
   for(i=0;i<=5;i++)set(8,i,fbit(i));set(8,7,fbit(6));set(8,8,fbit(7));set(7,8,fbit(8));for(i=9;i<15;i++)set(14-i,8,fbit(i));
@@ -1312,6 +1322,17 @@ function qrM(text){
   k=0;for(var right=S-1;right>=1;right-=2){if(right==6)right=5;for(var vert=0;vert<S;vert++)for(j=0;j<2;j++){var xx=right-j,up=((right+1)&2)==0,yy=up?S-1-vert:vert;if(!F[yy][xx]&&k<all.length*8){M[yy][xx]=(all[k>>3]>>(7-(k&7)))&1;k++}}}
   for(var yy2=0;yy2<S;yy2++)for(var xx2=0;xx2<S;xx2++)if(!F[yy2][xx2]&&(xx2+yy2)%2==0)M[yy2][xx2]^=1;
   return M}
+var TGK=null,TGB='LMD_Tamam_bot';
+function tgGet(){if(TGK!==null)return Promise.resolve(TGK);return DB.collection("data/users/"+UID).doc("tgkey").get().then(function(q){TGK=q.exists?(q.data().k||""):"";return TGK},function(){return""})}
+function tgLink(code){return tgGet().then(function(k){if(!/^[0-9a-f]{64}$/i.test(k||"")||!/^\d{6,12}$/.test(String(code)))return"";if(!window.crypto||!crypto.subtle)return"";
+  var kb=new Uint8Array(32);for(var i=0;i<32;i++)kb[i]=parseInt(k.substr(i*2,2),16);
+  return crypto.subtle.importKey("raw",kb,{name:"HMAC",hash:"SHA-256"},false,["sign"]).then(function(ck){return crypto.subtle.sign("HMAC",ck,new TextEncoder().encode(String(code)))}).then(function(sg){var a=new Uint8Array(sg),h="";for(var i=0;i<5;i++)h+=("0"+a[i].toString(16)).slice(-2);return"https://t.me/"+TGB+"?start=LMD1-"+code+"-"+h}).catch(function(){return""})})}
+function tgAsk(id){SID=id;sheet('<b>Telegram link for QR codes</b><div class="lb" style="font-size:12px;margin-top:6px">Paste the QR secret of the Telegram bot once (64 letters and numbers, the same one saved in the bot as QR_SECRET). It is kept only in your private data. Never send it in a chat.</div><input id="tgi" dir="ltr" placeholder="Paste the secret here" autocomplete="off"><div class="bar"><button data-a="tg_s">Save</button><button data-a="tg_x">Cancel</button></div>')}
+function tgSave(){var k=($("tgi").value||"").trim();if(!/^[0-9a-fA-F]{64}$/.test(k)){err("That does not look like the QR secret (64 letters and numbers)","#d64545",4000);return}
+  DB.collection("data/users/"+UID).doc("tgkey").set({k:k}).then(function(){TGK=k;cardV(SID);err("Saved - QR codes now open the Telegram bot","#2f9e5b",3500)},function(){err("Could not save - check your connection")})}
+function qrUp(id,code){tgGet().then(function(k){var im=$("qri");if(!im||im.dataset.k!=code)return;
+  if(!k){var bx=$("qrb");if(bx)bx.insertAdjacentHTML("afterbegin",'<button data-a="tg_k" data-id="'+id+'">🔗 Link QR to Telegram</button>');return}
+  tgLink(code).then(function(u){var im2=$("qri");if(!im2||im2.dataset.k!=code||!u)return;var q=qrUrl(u,5);if(!q)return;im2.src=q;im2.dataset.t=u;var lb=$("qrl");if(lb)lb.textContent="QR · opens Telegram bot · code "+code;var sb=$("qrs");if(sb)sb.dataset.t=u})})}
 function qrUrl(text,px){var M=qrM(String(text||''));if(!M)return'';var n=M.length,q=4,s=px||8,cv=document.createElement('canvas');cv.width=cv.height=(n+2*q)*s;var c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#000';for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(M[y][x])c.fillRect((x+q)*s,(y+q)*s,s,s);return cv.toDataURL('image/png')}
 
 function exInfo(id){var td=key(bizNow()),r=null;(RO.fm||[]).forEach(function(e){if(e.t!='exc'||e.s!='signed'||e.i!=id)return;var d=(e.v&&e.v.date)||e.d||'';if(d&&d<=td&&(!r||d>r))r=d});return r}
@@ -2705,7 +2726,7 @@ function rvRender(){
     var id=n.dataset.id,c=tr.querySelector('td[data-k="'+SEL+'"]');if(!c)return;
     var code=get(id,SEL),jb=c.classList.contains('jb'),nm=n.childNodes[0]?n.childNodes[0].textContent:'',tt=(n.querySelector('small')||{}).textContent||'';
     var full=((pinfo(id)||[['']])[0][0])||'';if(q&&nm.indexOf(q)<0&&full.indexOf(q)<0)return;
-    var cls=(n.classList.contains('sd')?'sd':n.classList.contains('sn')?'sn':'');
+    var cls=(n.classList.contains('sd')?'sd':n.classList.contains('sn')?'sn':'')+(exInfo(id)?' exr':'');
     var bd=jb?'<span class="bdg e">—</span>':code?'<span class="bdg '+code+'">'+((c.classList.contains(code)&&c.innerHTML.trim())||kd(code))+'</span>':'<span class="bdg e">·</span>';
     var pl=jb?'<div class="lb" style="font-size:12px;margin-top:8px">Before his first working day</div>':'<div class="pls" dir="ltr">'+PL.map(function(p){if(p=='|')return '<i></i>';if(p==='')return '<button class="X" data-p="" data-id="'+id+'">✕</button>';return '<button class="'+p+(code==p?' on':'')+'" data-p="'+p+'" data-id="'+id+'">'+kd(p)+'</button>'}).join('')+'</div>';
     h+='<div class="ec'+(jb?' jb':'')+'" data-ec="'+id+'"><div class="ech"><div class="ecn '+cls+'" data-cv="'+id+'"><b>'+esc(nm)+'</b>'+(tt?'<small>'+esc(tt)+'</small>':'')+'</div>'+bd+'</div>'+pl+'</div>'});
