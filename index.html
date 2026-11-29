@@ -3,7 +3,8 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v28</title>
+<title>LMD Gemini v29</title>
+<script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -214,18 +215,50 @@ button.armed{background:#e11d48!important;color:#fff!important;border-color:#e11
 .shx{text-align:center;font-size:12px;font-weight:600;color:var(--ac,#2563eb);padding:8px 0 2px;cursor:pointer}
 [data-nl]{cursor:pointer}[data-nl]:active{transform:scale(.96)}
 .dc.X{--cc:#8a8a82;--ct:#fff}
+
+/* ===== v29: Gemini look (colours, shapes, dark / light switch). Look only - no data or rules changed ===== */
+:root{--bg:#fff;--card:#f0f4f9;--fr:#e9eef6;--tx:#1f1f1f;--mu:#444746;--bd:#dde3ea;--ac:#0b57d0;--onac:#fff;--gl:rgba(255,255,255,.86);--sh1:none;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#131314;--card:#1e1f20;--fr:#282a2c;--tx:#e3e3e3;--mu:#9aa0a6;--bd:#37393b;--ac:#a8c7fa;--onac:#062e6f;--gl:rgba(19,19,20,.86);--sh1:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131314;--card:#1e1f20;--fr:#282a2c;--tx:#e3e3e3;--mu:#9aa0a6;--bd:#37393b;--ac:#a8c7fa;--onac:#062e6f;--gl:rgba(19,19,20,.86);--sh1:none;color-scheme:dark}
+:root[data-theme="light"]{--bg:#fff;--card:#f0f4f9;--fr:#e9eef6;--tx:#1f1f1f;--mu:#444746;--bd:#dde3ea;--ac:#0b57d0;--onac:#fff;--gl:rgba(255,255,255,.86);--sh1:none;color-scheme:light}
+body{font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--bd);position:sticky}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#4285f4 0 25%,#ea4335 25% 50%,#fbbc04 50% 75%,#34a853 75% 100%);opacity:.85}
+.top .vb{background:linear-gradient(135deg,#4285f4,#9b72cb 60%,#d96570)}
+header .hint#hst{min-height:38px;display:flex;align-items:center;padding-inline-end:48px}
+#thm{position:absolute;right:12px;bottom:4px;width:36px;height:36px;padding:0;border:none;background:var(--fr);color:var(--tx);font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center}
+#pv,#nx{width:44px;height:44px}
+.dcard,.ec,.rvsum,#dstrip button,#tbar button{box-shadow:none}
+.dcard,.ec{border-radius:24px}
+.w{border-radius:24px;box-shadow:none}
+.pal button{min-height:44px}
+.pls button{min-height:44px;min-width:44px}
+.abtn button,.dqg button{min-height:44px}
+#dstrip button.on{background:linear-gradient(135deg,#4285f4,#9b72cb);color:#fff}
+.pg i{background:linear-gradient(90deg,#4285f4,#9b72cb,#d96570)}
+.rvsum b.t,.di i{color:var(--ac)}
+#lg button{background:var(--ac);color:var(--onac)}
+#tab button[data-t=today],#tab button[data-t=roster]{--tc:var(--ac)}
+#tab button.on i{background:color-mix(in srgb,var(--ac) 22%,transparent)}
+:root[data-theme="light"] td.n.sd,:root[data-theme="light"] td.nm2.sd{color:#0b4fb8}
+:root[data-theme="light"] td.n.sn,:root[data-theme="light"] td.nm2.sn{color:#0a7a35}
+:root[data-theme="light"] .ecn.sd b{color:#2563eb}:root[data-theme="light"] .ecn.sn b{color:#16a34a}
+:root[data-theme="dark"] td.n.sd,:root[data-theme="dark"] td.nm2.sd{color:#6aaeff}
+:root[data-theme="dark"] td.n.sn,:root[data-theme="dark"] td.nm2.sn{color:#55d68a}
+:root[data-theme="dark"] .ecn.sd b{color:#6aaeff}:root[data-theme="dark"] .ecn.sn b{color:#55d68a}
+.n.exr,.nm2.exr,.dp.exr,.ecn.exr,.ecn.exr b{color:#ef4444!important}
 </style>
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v28</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v29</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
-<div class="hint"><span id="st">…</span></div><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
+<div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v28</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v29</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"]];
@@ -2788,6 +2821,13 @@ $('tab').addEventListener('click',function(e){var b=e.target.closest('button');i
 var _r=render;render=function(){_r.apply(this,arguments);if(TAB=='today')dashRender();else if(TAB=='roster'&&RVM=='day')rvRender()};
 tabGo('today');
 })();
+
+/* v29: dark / light switch (saved on this phone only) */
+(function(){var b=document.getElementById('thm');if(!b)return;
+  function eff(){var t=document.documentElement.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+  function paint(){var d=eff()==='dark';b.textContent=d?'☀':'🌙';b.title=d?'Switch to light':'Switch to dark';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#131314':'#ffffff')}
+  b.onclick=function(){var n=eff()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('lmd_theme',n)}catch(e){}paint()};
+  paint()})();
 </script>
 
 </body>
