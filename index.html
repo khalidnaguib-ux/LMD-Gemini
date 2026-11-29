@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v22</title>
+<title>LMD Gemini v23</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -217,14 +217,14 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v22</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v23</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint"><span id="st">…</span></div><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v22</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v23</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"]];
@@ -2372,7 +2372,7 @@ function nlOpen(c,dk){var L=attn(dk),a=nlOf(L,c),G0=lay(),d=new Date(dk+'T12:00:
 $('sh').addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(!g)return;$('sh').style.display='none';goCard(g.dataset.go)});
 function ssSet(k,v){var f=Object.assign({},RO.f),ss=Object.assign({},f.ss);ss[k]=Object.assign({},ss[k],v);var ks=Object.keys(ss).sort();while(ks.length>20)delete ss[ks.shift()];f.ss=ss;RO.f=f;saveRO()}
 var SSO={};
-function memoStat(dk){var M=(RO.fm||[]).filter(function(e){return(e.t=='exc'||e.t=='memo')&&e.d==dk&&pinfo(e.i)!==undefined}),ok=M.filter(function(e){return e.s=='signed'&&(e.tr=='sent'||e.tr=='returned')}).length;return{n:M.length,ok:M.length==ok,t:M.length?' · '+ok+'/'+M.length:' · none today'}}
+function memoStat(dk){var M=(RO.fm||[]).filter(function(e){return(e.t=='exc'||e.t=='memo')&&e.d==dk&&pinfo(e.i)!==undefined}),ok=M.filter(function(e){return e.s=='signed'&&(e.tr=='sent'||e.tr=='returned')}).length;return{n:M.length,c:ok,ok:M.length==ok,t:M.length?' · '+ok+'/'+M.length:' · none today'}}
 function shBlock(sh,cur){
   var N=shOf(sh),f=RO.f||{},ss=(f.ss||{})[N.k]||{},tm=((f.tm||{})[N.dk+'_'+N.sk]||{}).p||{},ap=(f.ap||{})[N.dk+'_'+N.sk]||{};
   var mm7=memoStat(N.dk),st=[[1,'📥','Shift report from WhatsApp',!!(f.rpt||{})[N.k]],[2,'📒','Check ASSC daily\'s report',!!ss.c],[3,'🕘','LMD Daily reports',Object.keys(tm).length>0],[4,'✅','Approve',!!(ap.m&&ap.s)],[5,'📤','Send to ASSC',!!ss.s],[6,'📊','Follow-up',!!ss.u],[7,'📝','Memos approved & sent'+mm7.t,mm7.ok]];
@@ -2439,6 +2439,17 @@ function asList(all){
   if(!pdn)add('pa','n','The '+(P.sh=='D'?'day':'night')+' shift is finished and its roll-call is not approved yet.','rc');
   else if(!pss.s)add('ps','n','The '+(P.sh=='D'?'day':'night')+' shift is approved but not sent to ASSC yet.','rc');
   var cap=(f.ap||{})[N.dk+'_'+N.sk]||{};if(cap.m&&cap.s&&!((f.ss||{})[N.k]||{}).s)add('cs','n','This shift is approved but not sent yet.','shift');
+  /* memo watch */
+  var mA=0,mD=0;(RO.fm||[]).forEach(function(e){if((e.t!='exc'&&e.t!='memo')||!pinfo(e.i))return;if(e.s=='signed'&&!e.tr)mA++;else if(e.s!='signed'){var dd2=new Date(String(e.d||'')+'T12:00:00');if(!isNaN(dd2)&&(bizNow()-dd2)>=864e5)mD++}});
+  if(mA)add('mw','n',mA+' memo'+(mA>1?'s are':' is')+' approved but not sent yet.','tr');
+  if(mD)add('md','n',mD+' memo'+(mD>1?'s are':' is')+' not approved after a day or more.','tr');
+  /* mistake catcher */
+  var ids={},dup=[],bad=0,xb=0;Object.keys(RO.c||{}).forEach(function(id){var c=RO.c[id];if(!c||!c.i||!pinfo(id))return;(ids[c.i]=ids[c.i]||[]).push(id);if(!idInfo(c.i))bad++});
+  Object.keys(ids).forEach(function(i){if(ids[i].length>1)dup.push(ids[i].map(function(x){return ppNm(pinfo(x)[0][0],2)}).join(' & '))});
+  if(dup.length)add('dp','i','Same national ID on two cards: '+dup.slice(0,2).join(' · ')+'.','cb');
+  if(bad)add('bd','n',bad+' contact card'+(bad>1?'s have':' has')+' a national ID that is not valid.','cb');
+  E.forEach(function(e){var x=exAny(e.id);if(!x)return;if(D.some(function(d){var k=key(d);return k>=x&&k<=TK&&['D','N','DS'].indexOf(get(e.id,k))>=0}))xb++});
+  if(xb)add('xb','i',xb+' guard'+(xb>1?'s have':' has')+' an approved exclusion memo but '+(xb>1?'are':'is')+' marked at work after its date.','tab:roster');
   /* 8 backup */
   var t=f.lastBk,bd=t?Math.floor((Date.now()-new Date(t).getTime())/864e5):999;if(bd>=7)add('bk','n',t?'Last backup was '+bd+' days ago.':'No backup saved yet.','bk');
   /* 9 payroll week (from the 19th to the end of the period) and 10 month end */
@@ -2450,9 +2461,14 @@ function asList(all){
   (f.mem||[]).forEach(function(x,i){var m=String(x.t||'').match(/(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?/);if(m&&+m[1]==b.getDate()&&+m[2]==b.getMonth()+1&&(!m[3]||(+m[3])%100==b.getFullYear()%100))add('m'+i,'n','Reminder: '+x.t,'ask')});
   var dis=all?[]:(asDis()[TK]||[]);
   return W.filter(function(w){return dis.indexOf(w.id)<0&&(!quiet||w.lv=='i')}).sort(function(a,b2){return(a.lv=='i'?0:1)-(b2.lv=='i'?0:1)})}
+function asSum(){var N=ssNow(),L=aDay(N.dk),n=N.sh=='D'?L.D.length:L.N.length,M=memoStat(N.dk);
+  return(N.sh=='D'?'☀️ Day shift':'🌙 Night shift')+': '+n+' guard'+(n==1?'':'s')+' on the ground · '+L.un.length+' not marked'+(M.n?' · memos '+M.c+'/'+M.n+' sent':'')}
+function asTom(){if(new Date().getHours()<17)return'';var b=bizNow(),tk=key(new Date(b.getFullYear(),b.getMonth(),b.getDate()+1));if(days().map(key).indexOf(tk)<0)return'';
+  var L=aDay(tk),off=[].concat(L.c.V||[],L.c.VDS||[],L.c.Z||[],L.c.C||[],L.c.S||[],L.c.SM||[],L.c.A||[]),ex=emps().filter(function(e){return exAny(e.id)==tk}),nm=function(a){return a.slice(0,3).map(function(e){return ppNm(e.n,2)}).join(', ')+(a.length>3?' +'+(a.length-3):'')};
+  var t='Tomorrow ('+aDs(tk)+'): '+(L.D.length+L.N.length?'D '+L.D.length+' · N '+L.N.length:'not marked yet')+(off.length?' · off: '+nm(off):'')+(ex.length?' · exclusion starts: '+nm(ex):'');return t}
 function cAsst(){
   var hr=new Date().getHours(),g=hr>=5&&hr<12?'Good morning':hr<17&&hr>=12?'Good afternoon':'Good evening',L=asList(),N=ssNow(),f=RO.f||{},ss=(f.ss||{})[N.k]||{};
-  var h='<div class="lb" style="margin:-2px 0 8px;font-size:13px">'+g+'.</div>'+tdCards();
+  var h='<div class="lb" style="margin:-2px 0 8px;font-size:13px">'+g+'.</div>'+tdCards()+'<div class="di aw"><span style="flex:1">'+esc(asSum())+'</span></div>'+(asTom()?'<div class="di aw"><span style="flex:1">🗓 '+esc(asTom())+'</span></div>':'');
   if(!L.length&&!tdDue().length){var done=!!(f.rpt||{})[N.k]&&ss.s;h+='<div class="dok">'+(done?'All steps done. Nice work ✓':'✓ Nothing needs you right now.')+'</div>'}
   else{L.slice(0,4).forEach(function(w){h+='<div class="di aw'+(w.lv=='i'?' im':'')+'" data-as="'+w.go+'" style="cursor:pointer"><span style="flex:1">'+(w.lv=='i'?'<b style="color:#ff453a">Important · </b>':'')+esc(w.t)+'</span><i data-asx="'+w.id+'" style="font-style:normal;color:var(--mu);padding:0 4px" title="Hide for today">✕</i></div>'});
     if(L.length>4)h+='<div class="lb dsm">+'+(L.length-4)+' more</div>'}
@@ -2473,7 +2489,7 @@ var _wr=write;write=function(o,nh){var r=_wr.apply(this,arguments);try{var ks=Ob
 var _ap=ppSetAp;ppSetAp=function(s,w,on){var r=_ap.apply(this,arguments);if(on)beep('approve');return r};
 /* ---- question box and notes (no AI: matches the question to the app's own data) ---- */
 function aN(x){return String(x||'').toLowerCase().replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[؟?!.,،:;()]/g,' ').replace(/\s+/g,' ').trim()}
-var A_STOP={};('who is on the a an of in for me show list what are how many much did has have was were at and to all this that period month today yesterday tomorrow shift shifts day night double ds guard guards people person employees payroll salary salaries net absent absence absences leave vacation form forms pending not marked status out total count notes unmarked sick casual with from by on it'+' مين ايه كام في علي من هو هي اليوم امس بكره بكرا الوردي وردي ورديه نهاري ليلي غياب غايب غائب اجازه اجازات مرتب مرتبات رواتب نموذج نماذج عدد كل الفتره الشهر حاله مش غير مسجل دبل مريض عارضه هل ده دي').split(' ').forEach(function(w){if(w)A_STOP[w]=1});
+var A_STOP={};('id code phone mobile number national address memo memos مذكره مذكرات كود رقم تليفون موبايل قومي عنوان who is on the a an of in for me show list what are how many much did has have was were at and to all this that period month today yesterday tomorrow shift shifts day night double ds guard guards people person employees payroll salary salaries net absent absence absences leave vacation form forms pending not marked status out total count notes unmarked sick casual with from by on it'+' مين ايه كام في علي من هو هي اليوم امس بكره بكرا الوردي وردي ورديه نهاري ليلي غياب غايب غائب اجازه اجازات مرتب مرتبات رواتب نموذج نماذج عدد كل الفتره الشهر حاله مش غير مسجل دبل مريض عارضه هل ده دي').split(' ').forEach(function(w){if(w)A_STOP[w]=1});
 function aPeople(q,E){var toks=q.split(' ').filter(function(w){return w.length>=2&&!A_STOP[w]&&!/^\d+([\/\-]\d+)*$/.test(w)&&!/^\d+(st|nd|rd|th)$/.test(w)});if(!toks.length)return[];var best=0,out=[];E.forEach(function(e){var nt=aN(e.n).split(' '),sc=0;toks.forEach(function(w){if(nt.some(function(x){return x==w||(w.length>=3&&x.indexOf(w)==0)}))sc++});if(sc>best){best=sc;out=[e]}else if(sc&&sc==best)out.push(e)});return best?out:[]}
 function aDate(q){var b=bizNow(),D=days().map(key),k=key(b),m;
   if(/yesterday|امس|البارح/.test(q))k=key(new Date(b.getFullYear(),b.getMonth(),b.getDate()-1));
@@ -2485,14 +2501,20 @@ function aNames(a,n){n=n||30;if(!a.length)return'—';return a.slice(0,n).map(fu
 function aDay(k){var L={D:[],N:[],un:[],c:{}};emps().forEach(function(e){if(jBef(e.id,k))return;var c=get(e.id,k);if(!c){L.un.push(e);return}(L.c[c]=L.c[c]||[]).push(e);if(e.g<2)return;if(c=='D'||c=='DS')L.D.push(e);if(c=='N'||c=='DS')L.N.push(e)});return L}
 function aRow(id){try{return pyRows().filter(function(r){return r.id==id})[0]}catch(e){return null}}
 function aDs(k){return new Date(k+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
-var A_HELP=['Who is not marked?','Night shift today','Day shift yesterday','Absences this period','Who is OUT?','Payroll total','Forms not returned','What is pending?','Notes','مين غايب النهارده؟','مرتب أحمد'];
+var A_HELP=['Memos not sent','الرقم القومي أحمد','Who is not marked?','Night shift today','Day shift yesterday','Absences this period','Who is OUT?','Payroll total','Forms not returned','What is pending?','Notes','مين غايب النهارده؟','مرتب أحمد'];
 function asAnswer(raw){
   var q0=String(raw||'').trim(),ar=/[؀-ۿ]/.test(q0)&&!/[a-z]{3,}/i.test(q0),q=aN(q0),f=RO.f||{},m;
   function T(e,a){return ar?a:e}
   if((m=q0.match(/^\s*(remember|note|تذكر|اتذكر|سجل)(?:\s*[:：\-]\s*|\s+)([\s\S]+)$/i))&&m[2].trim()){var f1=Object.assign({},RO.f),M=(f1.mem||[]).slice();M.push({t:m[2].trim().slice(0,300),at:Date.now()});f1.mem=M.slice(-200);RO.f=f1;saveRO();dashRender();beep('ok');return T('Saved ✓ (note '+M.length+'). It will show when you ask about that person, and as a reminder if it has a date like 5/12.','تم الحفظ ✓ (ملاحظة '+M.length+'). هتظهر لما تسأل عن الشخص ده، وكتذكير لو فيها تاريخ زي 5/12.')}
   if((m=q.match(/^(forget|delete|انسي|امسح)\s*(?:note|ملاحظه)?\s*(\d+)$/))){var f2=Object.assign({},RO.f),M2=(f2.mem||[]).slice(),ix=+m[2]-1;if(ix<0||ix>=M2.length)return T('There is no note '+m[2]+'.','مفيش ملاحظة '+m[2]+'.');M2.splice(ix,1);f2.mem=M2;RO.f=f2;saveRO();dashRender();return T('Note deleted.','تم مسح الملاحظة.')}
   if(/^(notes|my notes|show notes|remember|ملاحظات|نوتس|تذكر)$/.test(q)){var M3=f.mem||[];return M3.length?M3.map(function(x,i){return(i+1)+'. '+esc(x.t)}).join('<br>')+'<br><span class="lb">'+T('To delete: forget 2','للمسح: امسح 2')+'</span>':T('No notes yet. Type: remember: Ahmed is on approved leave until 5/12','مفيش ملاحظات. اكتب: تذكر: أحمد في إجازة معتمدة لحد 5/12')}
-  if((m=q0.match(/^\s*(todo|to-do|to do|مهمه|مهمة)(?:\s+tomorrow)?(?:\s*[:：\-]\s*|\s+)([\s\S]+)$/i))&&m[2].trim()){var tb=bizNow(),tk2=key(new Date(tb.getFullYear(),tb.getMonth(),tb.getDate()+1));tdAdd(m[2].trim().slice(0,300),tdAt(tk2,'11:00'));dashRender();beep('ok');return T('To-do saved ✓ I will remind you tomorrow from 11:00 am. Change the time under ✅ To-do.','تم الحفظ ✓ هفكرك بكرة من الساعة 11:00 صباحا.')}
+  if((m=q0.match(/^\s*(todo|to-do|to do|مهمه|مهمة)(?:\s+tomorrow)?(?:\s*[:：\-]\s*|\s+)([\s\S]+)$/i))&&m[2].trim()){var tb=bizNow(),tk2=key(new Date(tb.getFullYear(),tb.getMonth(),tb.getDate()+1)),rest=m[2].trim(),mr=rest.match(/^(daily|every day|weekly|every week|monthly|every month|يوميا|اسبوعيا|شهريا)(?:\s+(\d{1,2})(?::(\d{2}))?)?\s*[:：\-]\s*([\s\S]+)$/i);
+    if(mr){var kd0=/^(daily|every day|يوميا)$/i.test(mr[1])?'d':/^(weekly|every week|اسبوعيا)$/i.test(mr[1])?'w':'m',at0;
+      if(kd0=='d')at0=tdAt(tk2,pad(mr[2]!=null?+mr[2]:11)+':'+pad(+mr[3]||0));
+      else if(kd0=='w')at0=tdAt(tk2,'11:00');
+      else{var dn=mr[2]!=null?+mr[2]:+tk2.slice(8),ty=+tk2.slice(0,4),tm=+tk2.slice(5,7),tdy=+tk2.slice(8);var ld=new Date(ty,tm,0).getDate(),dd=Math.min(dn,ld);if(dd<tdy){tm++;if(tm>12){tm=1;ty++}dd=Math.min(dn,new Date(ty,tm,0).getDate())}at0=tdAt(ty+'-'+pad(tm)+'-'+pad(dd),'11:00')}
+      tdAdd(mr[4].trim().slice(0,300),at0,kd0);dashRender();beep('ok');return T('Repeating to-do saved ✓ First reminder: '+tdFmt(at0)+tdRp({rp:kd0}),'تم الحفظ ✓ أول تذكير: '+tdFmt(at0))}
+    tdAdd(rest.slice(0,300),tdAt(tk2,'11:00'));dashRender();beep('ok');return T('To-do saved ✓ I will remind you tomorrow from 11:00 am. Change the time under ✅ To-do.','تم الحفظ ✓ هفكرك بكرة من الساعة 11:00 صباحا.')}
   if(/^(todos|to-dos|tasks|my todos|my tasks|مهام|مهامي)$/.test(q)){var tl=tdList().filter(function(x){return!x.d});return tl.length?tl.map(function(x){return'• '+esc(x.t)+' <span class="lb">· '+tdFmt(x.at)+'</span>'}).join('<br>'):T('No to-dos. Type: todo: call the manager','مفيش مهام. اكتب: todo: …')}
   if(/^(help|مساعده|اوامر|\?)$/.test(q)||!q)return T('Ask about shifts, absences, leave, payroll, forms, a person, or what is pending. Or type: remember: … / todo: …','اسأل عن الورديات أو الغياب أو الإجازات أو المرتبات أو النماذج أو شخص أو المتبقي. أو اكتب: تذكر: …');
   if(/pending|left to do|to do|todo|what is open|متبقي|ناقص|المطلوب|مطلوب/.test(q)){var W=asList(true);return W.length?W.map(function(w){return'• '+esc(w.t)}).join('<br>'):T('Nothing is pending right now ✓','مفيش حاجة معلقة دلوقتي ✓')}
@@ -2501,6 +2523,8 @@ function asAnswer(raw){
   var TK=key(bizNow()),E=emps(),P=aPeople(q,E),dl=aDs(k),dw=/yesterday|today|tomorrow|امس|اليوم|بكره|بكرا|\d/.test(q);
   var wantPay=/payroll|salary|salaries|net pay|مرتب|مرتبات|رواتب|راتب|مكافا/.test(q),wantForm=/form|forms|نموذج|نماذج|استمار/.test(q),wantAbs=/absent|absence|absences|غياب|غايب|غائب/.test(q),wantLv=/leave|vacation|اجاز|راحه/.test(q),wantOut=/\bout\b|خارج|مفصول|ترك العمل/.test(q),wantUn=/not marked|no status|unmarked|not entered|missing|لم يسجل|مش مسجل|غير مسجل|ماسجل|مش متسجل/.test(q),wantDS=/double|\bds\b|دبل/.test(q),wantN=/night|ليل/.test(q),wantD=/\bday\b|day shift|نهار|صباح/.test(q),wantCnt=/how many|count|summary|total shifts|كام|عدد/.test(q);
   var h=[],L;
+  if(/memo|memos|مذكر/.test(q)&&!P.length){var ms=(RO.fm||[]).filter(function(e){return(e.t=='exc'||e.t=='memo')&&pinfo(e.i)&&!(e.s=='signed'&&(e.tr=='sent'||e.tr=='returned'))});return ms.length?ms.map(function(e){return'• '+esc(fmName(e.t))+' · '+esc(ppNm(pinfo(e.i)[0][0],2))+' · '+fmDMY(e.d,'/')+' · '+(e.s=='signed'?T('approved, not sent','معتمدة ولم ترسل'):T('not approved','غير معتمدة'))}).join('<br>'):T('All memos are approved and sent ✓','كل المذكرات معتمدة ومرسلة ✓')}
+  if(P.length&&P.length<=3&&/\bid\b|national|code|phone|mobile|number|address|كود|رقم|قومي|تليفون|موبايل|عنوان/.test(q)){return P.map(function(e){var c=RO.c[e.id]||{},j=jDay(e.id);return'<b>'+esc(ppNm(e.n,3))+'</b><br>'+T('National ID: ','الرقم القومي: ')+(c.i?esc(c.i):'—')+'<br>'+T('Code: ','الكود: ')+(c.k?esc(c.k):'—')+'<br>'+T('Mobile: ','الموبايل: ')+(c.m?esc(c.m):'—')+(c.a?'<br>'+T('Address: ','العنوان: ')+esc(c.a):'')+(j?'<br>'+T('Joined: ','التحاق: ')+fd(j):'')}).join('<br><br>')}
   if(wantForm){var fo=(RO.fm||[]).filter(function(e){return e.tr!='returned'&&pinfo(e.i)});return fo.length?fo.map(function(e){var i=pinfo(e.i);return'• '+esc(fmName(e.t))+' · '+esc(ppNm(i[0][0],2))+' · '+fmDMY(e.d,'/')+(e.tr=='sent'?' ('+T('sent','اتبعت')+')':'')}).join('<br>'):T('All forms are returned ✓','كل النماذج رجعت ✓')}
   if(wantPay){var R;try{R=pyRows()}catch(x){return T('Open Payroll first to load the figures.','افتح المرتبات الأول.')}
     if(P.length&&P.length<=3)return P.map(function(e){var r=R.filter(function(z){return z.id==e.id})[0];return r?'<b>'+esc(ppNm(e.n,2))+'</b><br>'+T('Net ','الصافي ')+fmt(r.net)+' · '+T('unit ','اليومية ')+fmt(r.unit)+'<br>'+T('Overtime ','إضافي ')+fmt(r.ot)+' · '+T('deductions ','خصومات ')+fmt(r.dd+r.pdd)+' · '+T('compensation ','مكافأة ')+fmt(r.ended?r.cp:r.cp0)+'<br>'+T('Total ','الإجمالي ')+'<b>'+fmt(r.tot)+'</b>'+(r.ended?'':' <span class="lb">('+T('so far','حتى الآن')+')</span>')+(r.out?' · OUT':''):esc(ppNm(e.n,2))+': —'}).join('<br><br>');
@@ -2527,7 +2551,7 @@ function asAnswer(raw){
 window.asAsk=asAnswer;
 var ASH=[];
 function askOpen(){
-  var h='<b>Ask the assistant</b><div class="lb" style="font-size:12px;margin:4px 0 8px">English or Arabic. It answers from the app\'s own data. To save a note: <b>remember: …</b> · a to-do for tomorrow 11:00: <b>todo: …</b></div><div style="display:flex;gap:8px"><input id="asq" dir="auto" enterkeyhint="send" placeholder="Ask or remember…" style="flex:1;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:inherit"><button data-asq="1">Ask</button></div><div class="dpw" style="margin-top:8px">'+A_HELP.map(function(x){return'<span class="dp" data-asc="'+esc(x)+'">'+esc(x)+'</span>'}).join('')+'</div>';
+  var h='<b>Ask the assistant</b><div class="lb" style="font-size:12px;margin:4px 0 8px">English or Arabic. It answers from the app\'s own data. To save a note: <b>remember: …</b> · a to-do for tomorrow 11:00: <b>todo: …</b> · repeating: <b>todo monthly 20: …</b> or <b>todo daily 10:30: …</b></div><div style="display:flex;gap:8px"><input id="asq" dir="auto" enterkeyhint="send" placeholder="Ask or remember…" style="flex:1;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:inherit"><button data-asq="1">Ask</button></div><div class="dpw" style="margin-top:8px">'+A_HELP.map(function(x){return'<span class="dp" data-asc="'+esc(x)+'">'+esc(x)+'</span>'}).join('')+'</div>';
   ASH.slice(0,6).forEach(function(x){h+='<div style="margin-top:10px;padding-top:8px;border-top:.5px solid var(--bd)"><div class="lb" style="font-size:12px">'+esc(x.q)+'</div><div style="margin-top:4px;line-height:1.5">'+x.a+'</div></div>'});
   sheet(h+'<div class="bar"><button data-a="x">Close</button></div>')}
 function askDo(q){q=(q||'').trim();if(!q)return;var a;try{a=asAnswer(q)}catch(e){a='Could not answer that.'}ASH.unshift({q:q,a:a});if(ASH.length>12)ASH.pop();askOpen();var i=$('asq');if(i){i.value='';try{i.focus()}catch(e){}}}
@@ -2537,15 +2561,18 @@ $('sh').addEventListener('keydown',function(e){if(e.key=='Enter'&&e.target&&e.ta
 function tdList(){return((RO.f||{}).todo||[])}
 function tdSave(a){RO.f=Object.assign({},RO.f,{todo:a.slice(-100)});saveRO()}
 function tdAt(ds,tm){var p=String(ds).split('-'),q=String(tm||'11:00').split(':');return new Date(+p[0],+p[1]-1,+p[2],+q[0]||0,+q[1]||0).getTime()}
-function tdAdd(t,at){var a=tdList().slice();a.push({h:Date.now()+'-'+Math.floor(Math.random()*1000),t:t,at:at});tdSave(a)}
+function tdAdd(t,at,rp){var a=tdList().slice(),o={h:Date.now()+'-'+Math.floor(Math.random()*1000),t:t,at:at};if(rp){o.rp=rp;o.dm=new Date(at).getDate()}a.push(o);tdSave(a)}
+function tdNext(x){var d=new Date(x.at),n=Date.now(),g=0;do{if(x.rp=='d')d.setDate(d.getDate()+1);else if(x.rp=='w')d.setDate(d.getDate()+7);else{d.setDate(1);d.setMonth(d.getMonth()+1);var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(x.dm||1,last))}g++}while(d.getTime()<=n&&g<400);return d.getTime()}
+function tdDone(h){tdSet(h,function(y){if(y.rp)y.at=tdNext(y);else y.d=1})}
+function tdRp(x){return x.rp=='d'?' · every day':x.rp=='w'?' · every week':x.rp=='m'?' · every month':''}
 function tdDue(){var n=Date.now();return tdList().filter(function(x){return!x.d&&x.at<=n})}
 function tdFmt(at){var d=new Date(at);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
-function tdCards(){var h='';tdDue().forEach(function(x){h+='<div class="di aw im"><span style="flex:1"><b style="color:#ff453a">⏰ To-do · </b>'+esc(x.t)+'<span class="lb"> · '+tdFmt(x.at)+'</span></span></div><div class="bar abtn"><button data-tdd="'+x.h+'">✓ Done</button><button data-tds="'+x.h+'">+1 hour</button><button data-tdp="'+x.h+'">🕒 Pick time</button></div>'});return h}
+function tdCards(){var h='';tdDue().forEach(function(x){h+='<div class="di aw im"><span style="flex:1"><b style="color:#ff453a">⏰ To-do · </b>'+esc(x.t)+'<span class="lb"> · '+tdFmt(x.at)+tdRp(x)+'</span></span></div><div class="bar abtn"><button data-tdd="'+x.h+'">✓ Done'+(x.rp?' (next)':'')+'</button><button data-tds="'+x.h+'">+1 hour</button><button data-tdp="'+x.h+'">🕒 Pick time</button></div>'});return h}
 function tdSet(h,f){var a=tdList().map(function(x){if(x.h!=h)return x;var y=Object.assign({},x);f(y);return y});tdSave(a)}
 function tdOpen(){
   var b=bizNow(),tm=key(new Date(b.getFullYear(),b.getMonth(),b.getDate()+1)),L=tdList().filter(function(x){return!x.d}).sort(function(p,q){return p.at-q.at});
-  var h='<b>To-do</b><div class="lb" style="font-size:12px;margin:4px 0 6px">Write it now. The assistant reminds you from the time you choose (default: tomorrow 11:00 am). Reminders show on Today with a tone while the app is open. Snooze 1 hour or pick a time.</div><textarea id="tdt" rows="2" dir="auto" placeholder="What to do…" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:inherit"></textarea><div style="display:flex;gap:8px;margin-top:8px"><input id="tdd" type="date" value="'+tm+'" style="flex:1"><input id="tdh" type="time" value="11:00" style="flex:1"></div><div class="bar"><button data-tda="1">Add to-do</button><button data-a="x">Close</button></div>';
-  if(L.length){h+='<div class="lb" style="margin-top:8px">Open · '+L.length+'</div>';L.forEach(function(x){h+='<div class="rr"><span style="flex:1">'+esc(x.t)+'<span class="lb"> · '+tdFmt(x.at)+'</span></span><button data-tdd="'+x.h+'">✓</button><button data-tdx="'+x.h+'">✕</button></div>'})}
+  var h='<b>To-do</b><div class="lb" style="font-size:12px;margin:4px 0 6px">Write it now. The assistant reminds you from the time you choose (default: tomorrow 11:00 am). Reminders show on Today with a tone while the app is open. Snooze 1 hour or pick a time.</div><textarea id="tdt" rows="2" dir="auto" placeholder="What to do…" style="width:100%;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:inherit"></textarea><div style="display:flex;gap:8px;margin-top:8px"><input id="tdd" type="date" value="'+tm+'" style="flex:1"><input id="tdh" type="time" value="11:00" style="flex:1"></div><select id="tdr" style="width:100%;margin-top:8px;padding:10px;border-radius:12px;font:inherit"><option value="">Does not repeat</option><option value="d">Repeats every day</option><option value="w">Repeats every week</option><option value="m">Repeats every month (same day)</option></select><div class="bar"><button data-tda="1">Add to-do</button><button data-a="x">Close</button></div>';
+  if(L.length){h+='<div class="lb" style="margin-top:8px">Open · '+L.length+'</div>';L.forEach(function(x){h+='<div class="rr"><span style="flex:1">'+esc(x.t)+'<span class="lb"> · '+tdFmt(x.at)+tdRp(x)+'</span></span><button data-tdd="'+x.h+'">✓</button><button data-tdx="'+x.h+'">✕</button></div>'})}
   sheet(h)}
 function tdPick(h){var x=tdList().filter(function(q){return q.h==h})[0];if(!x)return;var d=new Date(Math.max(Date.now()+36e5,x.at)),ds=key(d);
   sheet('<b>Remind me again</b><div class="lb" style="margin:6px 0">'+esc(x.t)+'</div><div style="display:flex;gap:8px"><input id="tdd" type="date" value="'+ds+'" style="flex:1"><input id="tdh" type="time" value="'+pad(d.getHours())+':'+pad(d.getMinutes())+'" style="flex:1"></div><div class="bar"><button data-tdq="'+h+'">Save</button><button data-a="x">Cancel</button></div>')}
@@ -2559,7 +2586,7 @@ $('dash').addEventListener('click',function(e){
   if(e.target.closest('[data-ask]')){askOpen();return}
   if(e.target.closest('[data-tdo]')){tdOpen();return}
   if(e.target.closest('[data-asn]')){sndSet(!sndOn());if(sndOn())beep('ok');dashRender();return}
-  var d1=e.target.closest('[data-tdd]');if(d1){tdSet(d1.dataset.tdd,function(y){y.d=1});beep('ok');dashRender();return}
+  var d1=e.target.closest('[data-tdd]');if(d1){tdDone(d1.dataset.tdd);beep('ok');dashRender();return}
   var s1=e.target.closest('[data-tds]');if(s1){tdSet(s1.dataset.tds,function(y){y.at=Date.now()+36e5});dashRender();err('Snoozed for 1 hour','#2f9e5b',1800);return}
   var p1=e.target.closest('[data-tdp]');if(p1){tdPick(p1.dataset.tdp);return}
   var as=e.target.closest('[data-as]');if(as){var g=as.dataset.as;if(g.indexOf('tab:')==0)tabGo(g.slice(4));else if(g=='shift'){var sc=document.querySelector('[data-c="shift"]');if(sc)sc.scrollIntoView({block:'start'})}else if(g=='ask')askOpen();else{var gb=$(g);if(gb)gb.click()}return}
@@ -2570,8 +2597,8 @@ $('sh').addEventListener('click',function(e){
   var ag=e.target.closest('[data-ago]');if(ag){var gid=ag.dataset.ago;$('sh').style.display='none';tabGo('roster');setTimeout(function(){var c=document.querySelector('td.n[data-id="'+gid+'"]');if(c)c.scrollIntoView({block:'center'})},40);return}
   var v=e.target.closest('[data-asv]');if(v){asIdeasSave();return}
   var dl=e.target.closest('[data-asd]');if(dl){var f=Object.assign({},RO.f),I=(f.ideas||[]).slice();I.splice(+dl.dataset.asd,1);f.ideas=I;RO.f=f;saveRO();asIdeas();return}
-  var ta=e.target.closest('[data-tda]');if(ta){var t=(($('tdt')||{}).value||'').trim();if(!t){err('Write the to-do first','#8a8a82',1800);return}var at=tdAt($('tdd').value,$('tdh').value);if(isNaN(at)){err('Pick a date and time');return}tdAdd(t.slice(0,300),at);err('To-do saved ✓','#2f9e5b',1800);dashRender();tdOpen();return}
-  var td=e.target.closest('[data-tdd]');if(td){tdSet(td.dataset.tdd,function(y){y.d=1});dashRender();tdOpen();return}
+  var ta=e.target.closest('[data-tda]');if(ta){var t=(($('tdt')||{}).value||'').trim();if(!t){err('Write the to-do first','#8a8a82',1800);return}var at=tdAt($('tdd').value,$('tdh').value);if(isNaN(at)){err('Pick a date and time');return}tdAdd(t.slice(0,300),at,($('tdr')||{}).value||'');err('To-do saved ✓','#2f9e5b',1800);dashRender();tdOpen();return}
+  var td=e.target.closest('[data-tdd]');if(td){tdDone(td.dataset.tdd);dashRender();tdOpen();return}
   var tx=e.target.closest('[data-tdx]');if(tx){tdSave(tdList().filter(function(y){return y.h!=tx.dataset.tdx}));dashRender();tdOpen();return}
   var tq=e.target.closest('[data-tdq]');if(tq){var at2=tdAt($('tdd').value,$('tdh').value);if(isNaN(at2)){err('Pick a date and time');return}tdSet(tq.dataset.tdq,function(y){y.at=at2});$('sh').style.display='none';dashRender();err('Reminder set ✓','#2f9e5b',1800);return}
 });
