@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v56</title>
+<title>LMD Gemini v57</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -302,14 +302,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v56</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v57</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v56</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v57</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -1796,6 +1796,7 @@ function mmDraw1(R){
   mmSg().forEach(function(q,j){tx(q[0],cxs[j],y,22,'center',360);tx(q[1],cxs[j],y+34,20,'center',360);tx('التوقيع',cxs[j],y+78,20,'center')});
   y+=134;
   [['نهارية',tot[2]],['ليلية',tot[3]]].forEach(function(q){var l='اجمالي العجز في طوال شهر '+MMN[R.m]+' الورديه '+q[0],lw=wd(l,21);tx(l,RT-8,y,21,'right');ul(RT-8-lw,y+14,RT-8,1.2);bx(RT-8-lw-86,y-17,72,34);tx(ad(q[1]),RT-8-lw-50,y+1,21,'center');y+=46});
+  (function(){var l='اجمالي العجز في الورديتين',lw=wd(l,21);tx(l,RT-8,y,21,'right');ul(RT-8-lw,y+14,RT-8,1.2);bx(RT-8-lw-86,y-17,72,34);tx(ad(tot[2]+tot[3]),RT-8-lw-50,y+1,21,'center');y+=46})();
   var pen=(mmCfg().pen||'').split('\n').map(function(l){return l.trim()}).filter(Boolean);
   if(pen.length){y+=6;tx('ملاحظات:',RT-8,y,22,'right');y+=36;
     pen.forEach(function(l){var ws=l.split(' '),cur='';ws.forEach(function(w){var t=cur?cur+' '+w:w;if(wd(t,20)>W-120&&cur){tx(cur,RT-30,y,20,'right',null,'normal');y+=30;cur=w}else cur=t});if(cur){tx(cur,RT-30,y,20,'right',null,'normal');y+=34}})}
@@ -1843,12 +1844,15 @@ function mmShow(){var c=mmCfg();
 function mmRefresh(){mmSigPre().then(function(){return mmCalc()}).then(function(r){MM.res=r;var e=$('mmp');if(!e)return;e.innerHTML='<img style="width:100%;border:1px solid #888;background:#fff" src="'+mmDraw1(r).toDataURL('image/jpeg',0.8)+'"><img style="width:100%;border:1px solid #888;background:#fff;margin-top:8px" src="'+mmDraw2(r).toDataURL('image/jpeg',0.8)+'">'})}
 function mmOv(w,k,sd,el){var o=Object.assign({},mmCfg()[w]||{}),v=el.value,mx=w=='sv'?5:10,u={};if(v===''||isNaN(+v))delete o[k+'_'+sd];else o[k+'_'+sd]=Math.max(0,Math.min(mx,Math.round(+v)));u[w]=o;mmSet(u);el.style.background=(k+'_'+sd) in o?'#ffedd5':''}
 function mmOvRs(w,k){var o=Object.assign({},mmCfg()[w]||{}),u={};delete o[k+'_d'];delete o[k+'_n'];u[w]=o;mmSet(u);mmCalc().then(function(r){MM.res=r;mmEdit(w)})}
+var LMDP={'2026-11':[[7,8],[8,7],[9,8],[9,8],[8,9],[8,8],[8,8],[8,8],[8,9],[9,9],[9,10],[10,8],[8,10],[8,10],[8,10],[6,9],[8,9],[8,10],[8,9],[7,9],[8,9],[7,9],[8,8],[9,9],[9,10],[9,9],[8,9],[9,9],[8,7],[7,9]]};
+function mmOvFill(){var L=LMDP[mmK()];if(!L)return;if(!confirm('Put LMD paper numbers (Day and Night) in all days of this month?'))return;var o=Object.assign({},mmCfg().ov||{});L.forEach(function(q,i){var k=mmK()+'-'+pad(i+1);o[k+'_d']=q[0];o[k+'_n']=q[1]});mmSet({ov:o});mmCalc().then(function(r){MM.res=r;mmEdit('ov')})}
 function mmOvAll(w){var o=mmCfg()[w]||{},u={};if(!Object.keys(o).length)return;if(!confirm('Put back the calculated numbers for the whole month?'))return;u[w]={};mmSet(u);mmCalc().then(function(r){MM.res=r;mmEdit(w)})}
 function mmEdit(w){var R=MM.res;if(!R){err('Wait for the statement to load');return}w=w||'ov';var sv=w=='sv',o=mmCfg()[w]||{};
   var h='<b>'+(sv?'Edit LMS numbers':'Edit guard numbers')+' · '+MMN[MM.m]+' '+MM.y+'</b><div class="lb" style="font-size:12px;margin:4px 0">'+(sv?'LMS store guards (فرد), 0 to 5. ':'Guards (فرد) on the ground, 0 to 10. ')+'Type a number; it is saved at once and the totals and the PDF follow. Orange = your number. ↺ puts back the calculated one. Each month has its own list.</div>'
    +'<div class="rr" style="font-weight:bold"><span style="flex:1">Date</span><span style="width:64px;text-align:center">☀️ Day</span><span style="width:64px;text-align:center">🌙 Night</span><span style="width:32px"></span></div>';
   R.rows.forEach(function(r){var inp=function(sd){var q=r.s[sd],e=(r.k+'_'+sd) in o,v=sv?q.st:q.land,c=sv?q.calcSt:q.calc;return '<input type="number" inputmode="numeric" min="0" max="'+(sv?5:10)+'" style="width:56px;text-align:center'+(e?';background:#ffedd5':'')+'" value="'+((q.has||e)?v:'')+'" placeholder="'+c+'" onchange="mmOv(\''+w+'\',\''+r.k+'\',\''+sd+'\',this)">'};
     h+='<div class="rr"><span style="flex:1">'+r.d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})+'</span>'+inp('d')+inp('n')+'<button style="width:32px" onclick="mmOvRs(\''+w+'\',\''+r.k+'\')">↺</button></div>'});
+  if(!sv&&LMDP[mmK()])h+='<div class="bar"><button onclick="mmOvFill()">📋 Fill from LMD paper ('+MMN[MM.m]+' '+MM.y+')</button></div>';
   h+='<div class="bar"><button onclick="mmOvAll(\''+w+'\')">↺ All calculated</button><button onclick="mmShow()">✔ Done</button></div>';
   sheet(h)}
 function mmLms(){RO.f=Object.assign({},RO.f,{lmsN:{d:$('mld').value,n:$('mln').value},lms2:$('ml2').value||'2026-11-11'});saveRO();mmRefresh()}
