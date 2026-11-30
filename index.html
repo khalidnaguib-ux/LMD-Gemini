@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v36</title>
+<title>LMD Gemini v37</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -257,14 +257,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v36</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v37</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v36</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v37</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"]];
@@ -584,6 +584,7 @@ $("sh").onclick=function(e){
   if(a=="iaa"){impAA();return}
   if(a=="cc"||a=="cv"){cardV(SID);return}
   if(a=="gf"){gfOpen(b.dataset.id);return}
+  if(a=="cwgo"){cwGo();return}
   if(a=="co"){cardV(b.dataset.id);return}
   if(a=="ce"){cardE(SID);return}
   if(a=="cs"){saveC();return}
@@ -2514,6 +2515,7 @@ function shBlock(sh,cur){
   h+='<div class="dg" style="margin-top:8px">'+cs.map(function(c){return chip(L,c,N.dk)}).join('')+'</div>';
   h+='<div class="pg" style="margin:10px 0 4px"><i style="width:'+Math.round(dn/7*100)+'%"></i></div>';
   if(op){st.forEach(function(x){h+='<div class="rr ss" data-ss="'+x[0]+'" data-sh="'+sh+'" style="cursor:pointer"><span>'+x[1]+' '+x[2]+'</span><b style="color:'+(x[3]?'#16a34a':'var(--mu)')+';font-size:20px">'+(x[3]?'✓':'○')+'</b></div>'});
+    if(!st[0][3])h+='<div class="bar"><button onclick="supRemind(\''+sh+'\')">📲 Remind the supervisor (WhatsApp)</button></div>';
     if(dn==7)h+='<div class="dok">✓ This shift is done</div>'}
   h+='<div class="shx" data-sx="'+sh+'">'+(op?'Hide the 7 steps ▲':'Show the 7 steps ▼')+'</div></div>';
   return h}
@@ -2777,10 +2779,28 @@ function gfOpen(id){var i=pinfo(id);if(!i)return;var c=RO.c[id]||{},t={};days().
   fs.slice(0,30).forEach(function(e){var ft=FT.filter(function(x){return x[0]==e.t})[0];h+='<div class="rr"><span style="flex:1">'+esc(ft?ft[1]+' · '+ft[2]:e.t)+'<span class="lb" style="display:block;font-size:12px">'+fd(e.d)+' · '+(e.s=='signed'?'signed':'draft')+(e.tr?' · '+e.tr:'')+'</span></span></div>'});
   sheet(h+'<div class="bar"><button data-a="co" data-id="'+id+'">‹ Contact card</button><button data-a="x">Close</button></div>');
   docsGet(id).then(function(a){var g=$('gfd');if(g&&a&&a[0])g.innerHTML='<img src="'+a[0]+'" alt="" style="max-width:100%;border-radius:10px;margin-bottom:8px">'}).catch(function(){})}
+var CW={s:'',t:''};
+function cwAdd(k,n){var d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return key(d)}
+function cwPlan(){var D=days().map(key),o={},c={},sk=0,E=emps(),vn={};
+  for(var j=0;j<7;j++){var sd=cwAdd(CW.s,j),td=cwAdd(CW.t,j);if(D.indexOf(sd)<0||D.indexOf(td)<0){sk++;continue}
+    E.forEach(function(e){var v=get(e.id,sd);if(['D','N','DS','V','Z'].indexOf(v)<0)return;if(get(e.id,td)||exOn(e.id,td)||jBef(e.id,td)){sk++;return}
+      if(v=='V'){if(vn[e.id]==null){vn[e.id]=0;D.forEach(function(q){if(get(e.id,q)=='V')vn[e.id]++})}if(vn[e.id]>=5){sk++;return}vn[e.id]++}
+      o[e.id+'_'+td]=v;c[v]=(c[v]||0)+1})}
+  return{o:o,c:c,sk:sk,n:Object.keys(o).length}}
+function cwOpen(){var D=days().map(key),td=key(bizNow()),i=Math.max(0,D.indexOf(td));
+  if(!CW.s||D.indexOf(CW.s)<0&&!CW.keep){CW.s=D[Math.max(0,i-7)];CW.t=D[Math.min(D.length-1,i)]}
+  var P=cwPlan(),inp=function(id,l,v){return '<label class="lb" style="display:block;margin-top:8px;font-size:12px">'+l+'<input id="'+id+'" type="date" value="'+v+'" min="'+D[0]+'" max="'+D[D.length-1]+'" onchange="cwUp()"></label>'};
+  sheet('<b>Copy a week</b><div class="lb" style="font-size:12px;margin-top:6px">Copies D, N, DS, V and Z from 7 days to 7 other days of the period shown. Only empty days are filled, nothing existing is changed. V stops at 5 per person.</div>'+inp('cws','Copy from (first day)',CW.s)+inp('cwt','Paste to (first day)',CW.t)
+   +'<div class="rr" style="margin-top:10px"><span><b>'+P.n+'</b> marks will be added'+(P.n?'<span class="lb" style="display:block;font-size:12px">'+Object.keys(P.c).map(function(k){return k+' '+P.c[k]}).join(' · ')+'</span>':'')+(P.sk?'<span class="lb" style="display:block;font-size:12px">'+P.sk+' skipped (already filled, excluded, outside the period or V limit)</span>':'')+'</span></div>'
+   +'<div class="bar"><button data-a="cwgo"'+(P.n?'':' disabled style="opacity:.4"')+'>Add '+P.n+' marks</button><button data-a="x">Close</button></div>')}
+function cwUp(){var a=$('cws'),b=$('cwt');if(a&&a.value)CW.s=a.value;if(b&&b.value)CW.t=b.value;CW.keep=1;cwOpen()}
+function cwGo(){var P=cwPlan();if(!P.n)return;write(P.o);$('sh').style.display='none';err('Added '+P.n+' marks','#2f9e5b',3000);try{render()}catch(e){}}
+function supRemind(sh){var e=emps().filter(function(x){return x.g==1&&x.s==sh})[0],m=e&&(RO.c[e.id]||{}).m;if(!e){err("No supervisor found for this shift");return}if(!m){err("Add the supervisor's mobile on his contact card first","#d2691e",4500);return}
+  var t='السلام عليكم يا فندم، برجاء إرسال تقرير الوردية '+(sh=='D'?'النهارية':'الليلية')+' بتاريخ '+fd(key(bizNow()))+'. شكراً.';window.open('https://wa.me/'+waN(m)+'?text='+encodeURIComponent(t))}
 function fzCan(p){return key(bizNow())>=p+'-25'}
 function fzOpen(p){p=p||pid();var on=((RO.f||{}).fz||{})[p],e=fzCan(p);sheet('<b>Freeze month · '+p+'</b><div class="lb" style="font-size:12px;margin-top:6px">'+(on?'This month is frozen: no code can be added, changed or cleared in it. Unfreeze only if you really need to correct something.':e?'You can freeze it now (from the 25th). Review Payroll and make the archive first. If a mark needs correcting later, unfreeze, fix it and freeze again.':'You can freeze a month from its 25th.')+'</div><div class="bar">'+(on?'<button data-a="fz0" data-p="'+p+'">🔓 Unfreeze</button>':'<button data-a="fz1" data-p="'+p+'"'+(e?'':' disabled style="opacity:.4"')+'>🔒 Freeze this month</button>')+'<button data-a="x">Close</button></div>')}
 function fzDue(){var b=bizNow(),d=b.getDate(),y=b.getFullYear(),m=b.getMonth()+1;if(d>=25){}else if(d<=3){m--;if(m<1){m=12;y--}}else return null;var p=y+'-'+pad(m);return((RO.f||{}).fz||{})[p]?null:p}
-function runQ(q){if(q=='w2copy'){w2Open();return}if(q=='fz'){fzOpen();return}if(q=='cl'){clOpen();return}if(q=='cust'){custOpen();return}if(q=='restore'){if(ready)impA();return}var b=$(q);if(b)b.click()}
+function runQ(q){if(q=='w2copy'){w2Open();return}if(q=='fz'){fzOpen();return}if(q=='cl'){clOpen();return}if(q=='cw'){CW.keep=0;CW.s='';cwOpen();return}if(q=='cust'){custOpen();return}if(q=='restore'){if(ready)impA();return}var b=$(q);if(b)b.click()}
 $('dash').addEventListener('click',function(e){
   var nl=e.target.closest('[data-nl]');if(nl){nlOpen(nl.dataset.nl,nl.dataset.dk);return}
   var sx=e.target.closest('[data-sx]');if(sx){var k=sx.dataset.sx,cur=ssNow().sh==k,op=cur?SSO[k]!==0:SSO[k]===1;SSO[k]=op?0:1;dashRender();return}
@@ -2860,7 +2880,7 @@ gb.addEventListener('click',function(e){var t=e.target.closest('[data-m]');if(t)
 
 /* ---------- Reports / More pages ---------- */
 var PR=[['pd','📄','Month PDF','#e11d48'],['p2','⏱','Overtime PDF','#f59e0b'],['mm','📊','LMD Monthly','#2563eb'],['xl','📗','Excel','#16a34a'],['fu','📈','Follow-up','#7c3aed'],['tr','📋','Track forms','#0891b2'],['al','🗓','Landmark archive','#4f46e5'],['ar','🔒','Archive','#64748b']];
-var PM=[['rp','📥','Shift report','#2563eb'],['rc','📒','Roll-call','#f59e0b'],['fx','🗂','Create form','#7c3aed'],['nm','👥','Names','#0891b2'],['cb','🪪','Contacts','#16a34a'],['bk','⬇️','Backup','#2563eb'],['restore','♻️','Restore','#e11d48'],['w2copy','🪪','Copy ID scans from LMD web2','#4f46e5'],['fz','🔒','Freeze month','#b45309'],['cl','🕘','Change log','#0891b2'],['hs','📲','Home Screen','#64748b']];
+var PM=[['rp','📥','Shift report','#2563eb'],['rc','📒','Roll-call','#f59e0b'],['fx','🗂','Create form','#7c3aed'],['nm','👥','Names','#0891b2'],['cb','🪪','Contacts','#16a34a'],['bk','⬇️','Backup','#2563eb'],['restore','♻️','Restore','#e11d48'],['w2copy','🪪','Copy ID scans from LMD web2','#4f46e5'],['fz','🔒','Freeze month','#b45309'],['cl','🕘','Change log','#0891b2'],['cw','📋','Copy a week','#16a34a'],['hs','📲','Home Screen','#64748b']];
 function tiles(a){return '<div class="tiles">'+a.map(function(x){return '<button data-q="'+x[0]+'" style="--tc:'+x[3]+'"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('')+'</div>'}
 $('pgr').innerHTML='<h2>Reports</h2><p class="lb">PDFs, Excel and archives for the period shown above.</p>'+tiles(PR);
 $('pgm').innerHTML='<h2>More</h2><p class="lb">Shift tools, names, contacts and your backups.</p>'+tiles(PM);
