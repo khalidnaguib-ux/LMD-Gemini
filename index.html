@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v61</title>
+<title>LMD Gemini v62</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -307,14 +307,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v61</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v62</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v61</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v62</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -679,12 +679,13 @@ function nd(v){v=wd(v).trim();if(!v)return"";var m;
   if(m=v.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))return m[1]+"-"+pad(+m[2])+"-"+pad(+m[3]);
   if(m=v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/)){var y=+m[3];if(y<100)y+=2000;return y+"-"+pad(+m[2])+"-"+pad(+m[1])}
   return""}
+function gfLbl(g){return g==0?'Manager file':g==1?'Supervisor file':'Guard file'}
 function cardV(id){
   jsApply();SID=id;var i=pinfo(id);if(!i)return;var c=RO.c[id]||{},inf=idInfo(c.i),m=c.m||"";
   var r=function(l,v,x){return '<div class="rr"><span class="lb">'+l+'</span><span class="vl" dir="auto">'+(v?esc(v):'—')+(x||'')+'</span></div>'};
   var h='<b>'+esc(i[0][0])+'</b>'+(i[0][1]?' <small class="lb">· '+esc(i[0][1])+'</small>':'');
   h+=exBox(id)+(c.rv?'<div class="di aw" style="display:block">Removal set from '+fd(resEnd(c.rv))+' · past months keep his name <button data-a="rvx">Cancel removal</button></div>':'');
-  h+='<div class="bar"><button data-a="gf" data-id="'+id+'">📁 Guard file</button></div>';
+  h+='<div class="bar"><button data-a="gf" data-id="'+id+'">📁 '+gfLbl(i[1])+'</button></div>';
   h+=r("Full name",i[0][0]);
   h+=r("National ID",c.i,inf?'<small class="lb" style="display:block">'+fd(inf.dob)+' (Age '+ageOf(inf.dob)+') · '+(inf.male?"Male":"Female")+(inf.gov?' · '+inf.gov:'')+'</small>':(c.i?'<small style="display:block;color:#d64545">Not a valid 14-digit ID</small>':''));
   h+=r("Employee code",c.k)+r("Address",c.a)+r("Date of joining",(c.dc||c.d)?fd(c.dc||c.d)+(c.dc&&c.d&&c.dc!=c.d?" ("+fd(c.d)+")":""):"")+r("Resigned",c.rs?fd(c.rs)+" (off the list from "+fd(resEnd(c.rs))+")":"",c.rs?' <button data-a="rsc" style="margin-top:4px">Cancel resignation</button>':"")+r("Out (5 absences)",c.rz?fd(c.rz)+" (off the list from "+fd(resEnd(c.rz))+")":"",c.rz?' <button data-a="rzc" style="margin-top:4px">Cancel</button>':"")+r("Mobile",m)+r("Other details",c.x);
@@ -2941,7 +2942,7 @@ function clOpen(p){p=p||pid();sheet('<b>Change log · '+p+'</b><div class="lb" s
 function gfOpen(id){var i=pinfo(id);if(!i)return;var c=RO.c[id]||{},t={};days().forEach(function(d){var v=get(id,key(d));if(v)t[v]=(t[v]||0)+1});
   var cnt=Object.keys(t).map(function(k){return k+' '+t[k]}).join(' · ')||'—',fs=(RO.fm||[]).filter(function(e){return e.i==id}).sort(function(a,b){return String(b.d).localeCompare(String(a.d))}),r=aRow(id);
   var row=function(l,v){return '<div class="rr"><span class="lb">'+l+'</span><span dir="auto">'+(v||'—')+'</span></div>'};
-  var h='<b>📁 '+esc(i[0][0])+'</b><div class="lb" style="font-size:12px;margin:4px 0 6px">Guard file · period '+pid()+'</div><div id="gfd"></div>'
+  var h='<b>📁 '+esc(i[0][0])+'</b><div class="lb" style="font-size:12px;margin:4px 0 6px">'+gfLbl(i[1])+' · period '+pid()+'</div><div id="gfd"></div>'
    +row('Employee code',esc(c.k||''))+row('National ID',esc(c.i||''))+row('Mobile',esc(c.m||''))+row('Joined',c.dc||c.d?fd(c.dc||c.d):'')+row('ID / contract expires',c.xp?fd(c.xp):'')
    +row('Marks this period',esc(cnt))+row('Leave used (V)',(t.V||0)+' / 5')+row('Double shifts (DS)',String(t.DS||0))+row('Absences (A)',String(t.A||0))+(r&&r.tot!=null?row('Pay this period',esc(String(r.tot))):'')
    +'<div class="lb" style="margin-top:10px">Forms · '+fs.length+'</div>';
