@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v50</title>
+<title>LMD Gemini v51</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -302,14 +302,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v50</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v51</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v50</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v51</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -1845,7 +1845,7 @@ function mmPdf(){if(!MM.res||!DL||!window.jspdf){err('PDF is not available yet')
 function mmPdf2(){
   var doc=new window.jspdf.jsPDF({unit:'mm',format:'a3'});doc.addImage(mmDraw1(MM.res).toDataURL('image/jpeg',0.93),'JPEG',0,0,297,420);
   doc.addPage('a4','portrait');doc.addImage(mmDraw2(MM.res).toDataURL('image/jpeg',0.93),'JPEG',0,0,210,297);
-  DL.save({filename:'lmd-monthly-'+mmK()+'.pdf',data:doc.output('blob')}).then(function(){err('PDF saved','#2f9e5b',2500)},function(e){if(!e||e.code!='declined')err('Could not save the PDF')})}
+  DL.save({filename:'lmd-monthly-'+mmK()+'.pdf',data:doc.output('blob')}).then(function(){var f0=RO.f=RO.f||{};f0.mmd=f0.mmd||{};f0.mmd[mmK()]=1;saveRO();err('PDF saved','#2f9e5b',2500);try{dashRender()}catch(e){}},function(e){if(!e||e.code!='declined')err('Could not save the PDF')})}
 function rcDraw(){return RCF=='t'?tmDraw():ppDraw()}
 function rcText(){var n=rcTot(RC.n),d=rcTot(RC.d);return 'دفتر التمام اليومي - '+rcDs(RCD)+'\nالورديه الليليه: موجود '+n[0]+' - القوة '+n[1]+'\nالورديه النهاريه: موجود '+d[0]+' - القوة '+d[1]}
 function rcNum(){var f=RO.f||{};return wd(f.r!=null?f.r:(f.n||'')).replace(/[^\d+]/g,'')}
@@ -2597,19 +2597,21 @@ function memoStat(dk){var rd=new Date().getHours()<9?key(new Date()):dk,M=(RO.fm
 function shBlock(sh,cur){
   var N=shOf(sh),f=RO.f||{},ss=(f.ss||{})[N.k]||{},tm=((f.tm||{})[N.dk+'_'+N.sk]||{}).p||{},ap=(f.ap||{})[N.dk+'_'+N.sk]||{};
   var mm7=memoStat(key(bizNow())),st=[[1,'📥','Shift report from WhatsApp',!!(f.rpt||{})[N.k]],[2,'📒','Check ASSC daily\'s report',!!ss.c],[3,'🕘','LMD Daily reports',Object.keys(tm).length>0],[4,'✅','Approve',!!(ap.m&&ap.s)],[5,'📤','Send to ASSC',!!ss.s],[6,'📊','Follow-up',!!ss.u],[7,'📝','Today\'s Memos approved & sent'+mm7.t,mm7.ok]];
-  var dn=st.filter(function(x){return x[3]}).length,L=attn(N.dk),op=cur?SSO[sh]!==0:SSO[sh]===1;
-  var h='<div class="shb'+(cur?' cur':'')+'"><div class="shh"><b>'+(sh=='D'?'☀️ Day shift':'🌙 Night shift')+(cur?' <span class="now">NOW</span>':'')+'</b><span class="lb">'+dn+' of 7 steps done</span></div>';
+  var bz=bizNow(),lastD=new Date(bz.getFullYear(),bz.getMonth()+1,0).getDate()==bz.getDate();
+  if(lastD)st.push([8,'📊','LMD Monthly',!!((f.mmd||{})[bz.getFullYear()+'-'+pad(bz.getMonth()+1)])]);
+  var NS=st.length,dn=st.filter(function(x){return x[3]}).length,L=attn(N.dk),op=cur?SSO[sh]!==0:SSO[sh]===1;
+  var h='<div class="shb'+(cur?' cur':'')+'"><div class="shh"><b>'+(sh=='D'?'☀️ Day shift':'🌙 Night shift')+(cur?' <span class="now">NOW</span>':'')+'</b><span class="lb">'+dn+' of '+NS+' steps done</span></div>';
   /* own shift attendance + every other code used by this shift's guards (shown only when someone has it) */
   var cs=[sh];K.forEach(function(k){var c=k[0];if(c=='D'||c=='N')return;if(c=='DS'&&sh=='D')return;/* DS = day + night on the same date: shown in the night shift only */if(c=='CG'&&sh!='D')return;var key0=c=='DS'?'DS':sh+':'+c;if(!L.wait&&nlOf(L,key0).length)cs.push(key0)});
   h+='<div class="dg" style="margin-top:8px">'+cs.map(function(c){return chip(L,c,N.dk)}).join('')+'</div>';
-  h+='<div class="pg" style="margin:10px 0 4px"><i style="width:'+Math.round(dn/7*100)+'%"></i></div>';
+  h+='<div class="pg" style="margin:10px 0 4px"><i style="width:'+Math.round(dn/NS*100)+'%"></i></div>';
   if(op){st.forEach(function(x){h+='<div class="rr ss" data-ss="'+x[0]+'" data-sh="'+sh+'" style="cursor:pointer"><span>'+x[1]+' '+x[2]+'</span><b style="color:'+(x[3]?'#16a34a':'var(--mu)')+';font-size:20px">'+(x[3]?'✓':'○')+'</b></div>'});
     if(!st[0][3])h+='<div class="bar"><button onclick="supRemind(\''+sh+'\')">📲 Remind the supervisor (WhatsApp)</button></div>';
-    if(dn==7)h+='<div class="dok">✓ This shift is done</div>'}
-  h+='<div class="shx" data-sx="'+sh+'">'+(op?'Hide the 7 steps ▲':'Show the 7 steps ▼')+'</div></div>';
+    if(dn==NS)h+='<div class="dok">✓ This shift is done</div>'}
+  h+='<div class="shx" data-sx="'+sh+'">'+(op?'Hide the '+NS+' steps ▲':'Show the '+NS+' steps ▼')+'</div></div>';
   return h}
 function cShift(){var c=ssNow().sh,d=bizNow();
-  return card('shift','Shift start · '+d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}),shBlock(c,1)+shBlock(c=='D'?'N':'D',0)+'<div class="lb dsm">Each shift has 7 steps: read the WhatsApp report, check the ASSC daily’s report, fill the LMD Daily reports, approve, send to ASSC, the follow-up, and today’s memos approved and sent (only memos dated today). “4 of 7” means 4 steps are done. The shift on top (NOW) switches at 9:00 am and 9:00 pm.</div>')}
+  return card('shift','Shift start · '+d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}),shBlock(c,1)+shBlock(c=='D'?'N':'D',0)+'<div class="lb dsm">Each shift has 7 steps: read the WhatsApp report, check the ASSC daily’s report, fill the LMD Daily reports, approve, send to ASSC, the follow-up, and today’s memos approved and sent (only memos dated today). On the last day of the month there is an 8th step: LMD Monthly (it ticks when the month’s PDF is saved). “4 of 7” means 4 steps are done. The shift on top (NOW) switches at 9:00 am and 9:00 pm.</div>')}
 function ssOpen(m,f){window.RCPRE={m:m,f:f};var b=$('rc');if(b)b.click()}
 var SSB={img:null,pdf:null};
 function ssPrep(){
@@ -2897,7 +2899,7 @@ function runQ(q){if(q=='w2copy'){w2Open();return}if(q=='fz'){fzOpen();return}if(
 $('dash').addEventListener('click',function(e){
   var nl=e.target.closest('[data-nl]');if(nl){nlOpen(nl.dataset.nl,nl.dataset.dk);return}
   var sx=e.target.closest('[data-sx]');if(sx){var k=sx.dataset.sx,cur=ssNow().sh==k,op=cur?SSO[k]!==0:SSO[k]===1;SSO[k]=op?0:1;dashRender();return}
-  var ss=e.target.closest('[data-ss]');if(ss){var N=shOf(ss.dataset.sh),i=+ss.dataset.ss;if(i==1)$('rp').click();else if(i==2){ssSet(N.k,{c:1});ssOpen(N.sk,'p')}else if(i==3)ssOpen(N.sk,'t');else if(i==4)ssOpen(N.sk,'p');else if(i==6){ssSet(N.k,{u:1});$('fu').click();dashRender()}else if(i==7){trOpen()}else ssSend(N.sh);return}
+  var ss=e.target.closest('[data-ss]');if(ss){var N=shOf(ss.dataset.sh),i=+ss.dataset.ss;if(i==1)$('rp').click();else if(i==2){ssSet(N.k,{c:1});ssOpen(N.sk,'p')}else if(i==3)ssOpen(N.sk,'t');else if(i==4)ssOpen(N.sk,'p');else if(i==6){ssSet(N.k,{u:1});$('fu').click();dashRender()}else if(i==7){trOpen()}else if(i==8){var Bz=bizNow();MM.y=Bz.getFullYear();MM.m=Bz.getMonth();mmOpen()}else ssSend(N.sh);return}
   var t=e.target.closest('[data-go],[data-q]');if(!t)return;
   if(t.dataset.go){goCard(t.dataset.go);return}
   runQ(t.dataset.q)});
