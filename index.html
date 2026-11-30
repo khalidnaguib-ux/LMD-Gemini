@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v49</title>
+<title>LMD Gemini v50</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -302,14 +302,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v49</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v50</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v49</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v50</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -1722,6 +1722,45 @@ function mmCalc(){
         row.s[s]={land:Math.min(10,ind-st),st:st};if(has)row.has=true});
       rows.push(row)}
     return{y:y,m:m,n:n,rows:rows}})}
+var MMSKIP=-1,MMIM={};
+function mmSigs(){return((RO.f||{}).mmSig)||{}}
+function mmSigPre(){return Promise.all([0,1,2].map(function(j){var S=mmSigs()[j];if(!S||!S.img)return 0;if(MMIM[j]&&MMIM[j].src==S.img&&MMIM[j].im.complete)return 0;return new Promise(function(ok){var im=new Image();im.onload=function(){MMIM[j]={src:S.img,im:im};ok()};im.onerror=ok;im.src=S.img})}))}
+function mmSigOver(x,W,H,pg){for(var j=0;j<3;j++){var S=mmSigs()[j],P=S&&S['p'+pg],M=MMIM[j];if(j==MMSKIP||!S||!S.img||!P||!M||M.src!=S.img||!M.im.naturalWidth)continue;var w=P.w*W,h=w*M.im.naturalHeight/M.im.naturalWidth;x.drawImage(M.im,P.x*W-w/2,P.y*H-h/2,w,h)}}
+function mmSigPut(j,o){var a=Object.assign({},mmSigs()),b=Object.assign({},a[j],o);if(o===null)delete a[j];else a[j]=b;RO.f=Object.assign({},RO.f,{mmSig:a});saveRO()}
+var MMSJ=0;
+function mmSgPick(j){MMSJ=j;var f=$('mmsf');if(f)f.click()}
+function mmSgLoad(f){if(!f)return;var u=URL.createObjectURL(f),im=new Image();
+  im.onload=function(){var k=Math.min(1,1000/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);var g=cv.getContext('2d');g.drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);
+    var id=g.getImageData(0,0,cv.width,cv.height),d=id.data,i,l,x0=cv.width,y0=cv.height,x1=0,y1=0,xx,yy;
+    for(i=0;i<d.length;i+=4){l=d[i]*.3+d[i+1]*.59+d[i+2]*.11;var a=Math.max(0,Math.min(255,(190-l)*255/110));d[i]=20;d[i+1]=20;d[i+2]=40;d[i+3]=a}
+    g.putImageData(id,0,0);
+    for(yy=0;yy<cv.height;yy++)for(xx=0;xx<cv.width;xx++){if(d[(yy*cv.width+xx)*4+3]>40){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}}
+    if(x1<=x0||y1<=y0){err('No signature found in the photo - use dark ink on white paper');return}
+    x0=Math.max(0,x0-6);y0=Math.max(0,y0-6);x1=Math.min(cv.width-1,x1+6);y1=Math.min(cv.height-1,y1+6);
+    var w=x1-x0+1,h=y1-y0+1,k2=Math.min(1,420/w),o=document.createElement('canvas');o.width=Math.round(w*k2);o.height=Math.round(h*k2);o.getContext('2d').drawImage(cv,x0,y0,w,h,0,0,o.width,o.height);
+    mmSigPut(MMSJ,{img:o.toDataURL('image/png')});err('Signature saved - now tap Page 1 / Page 2 to place it','#2f9e5b',4000);mmShow()};
+  im.onerror=function(){err('Could not read the photo')};im.src=u}
+function mmSgDel(j){mmSigPut(j,null);MMIM[j]=null;mmShow()}
+var MMP=null;
+function mmPlace(j,pg){var S=mmSigs()[j];if(!S||!S.img){err('Add the signature photo first');return}
+  mmSigPre().then(function(){MMSKIP=j;var base;try{base=pg==1?mmDraw1(MM.res):mmDraw2(MM.res)}finally{MMSKIP=-1}
+    var pw=720,ph=Math.round(pw*base.height/base.width),sm=document.createElement('canvas');sm.width=pw;sm.height=ph;sm.getContext('2d').drawImage(base,0,0,pw,ph);
+    var P=Object.assign({x:.5,y:.88,w:.14},S['p'+pg]||{});MMP={j:j,pg:pg,P:P,sm:sm,pw:pw,ph:ph};
+    var nm=(mmSg()[j]||[''])[0];
+    sheet('<b>Place signature · '+esc(nm)+' · page '+pg+'</b><div class="lb" style="font-size:12px;margin:4px 0">Drag the signature on the page. Use the slider for its size.</div><div class="bar"><button onclick="mmPlace('+j+',1)"'+(pg==1?' style="font-weight:700"':'')+'>Page 1</button><button onclick="mmPlace('+j+',2)"'+(pg==2?' style="font-weight:700"':'')+'>Page 2</button></div>'
+      +'<canvas id="mmpc" width="'+pw+'" height="'+ph+'" style="width:100%;touch-action:none;border:1px solid #888;background:#fff;margin-top:6px"></canvas>'
+      +'<label class="lb" style="display:block;margin-top:8px;font-size:12px">Size<input id="mmpz" type="range" min="4" max="45" value="'+Math.round(P.w*100)+'" style="width:100%"></label>'
+      +'<div class="bar"><button onclick="mmPlaceDone()">✔ Save position</button><button onclick="mmPlaceRm()">Remove from this page</button><button onclick="mmShow()">Back</button></div>');
+    mmPlaceDraw();var c=$('mmpc'),dn=false;
+    function mv(e){var r=c.getBoundingClientRect();MMP.P.x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));MMP.P.y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));mmPlaceDraw()}
+    c.onpointerdown=function(e){dn=true;if(c.setPointerCapture)c.setPointerCapture(e.pointerId);mv(e);e.preventDefault()};c.onpointermove=function(e){if(dn){mv(e);e.preventDefault()}};c.onpointerup=c.onpointercancel=function(){dn=false};
+    $('mmpz').oninput=function(){MMP.P.w=+this.value/100;mmPlaceDraw()}})}
+function mmPlaceDraw(){var c=$('mmpc');if(!c||!MMP)return;var g=c.getContext('2d');g.clearRect(0,0,MMP.pw,MMP.ph);g.drawImage(MMP.sm,0,0);var M=MMIM[MMP.j];if(!M||!M.im.naturalWidth)return;var P=MMP.P,w=P.w*MMP.pw,h=w*M.im.naturalHeight/M.im.naturalWidth;g.drawImage(M.im,P.x*MMP.pw-w/2,P.y*MMP.ph-h/2,w,h);g.strokeStyle='rgba(37,99,235,.7)';g.lineWidth=2;g.setLineDash([6,4]);g.strokeRect(P.x*MMP.pw-w/2,P.y*MMP.ph-h/2,w,h)}
+function mmPlaceDone(){if(!MMP)return;var o={};o['p'+MMP.pg]={x:+MMP.P.x.toFixed(4),y:+MMP.P.y.toFixed(4),w:+MMP.P.w.toFixed(4)};mmSigPut(MMP.j,o);err('Position saved','#2f9e5b',2000);mmShow()}
+function mmPlaceRm(){if(!MMP)return;var a=Object.assign({},mmSigs()),b=Object.assign({},a[MMP.j]);delete b['p'+MMP.pg];a[MMP.j]=b;RO.f=Object.assign({},RO.f,{mmSig:a});saveRO();mmShow()}
+function mmSigUi(){var h='<div class="lb" style="font-size:12px;margin-top:10px">Signatures (from a photo of the signature on white paper). Add a photo, then place it on page 1 and page 2.</div><input id="mmsf" type="file" accept="image/*" hidden>';
+  mmSg().forEach(function(q,j){var S=mmSigs()[j]||{};h+='<div class="rr" style="flex-wrap:wrap;gap:6px"><span style="flex:1;min-width:120px">'+esc(q[0]||('Signer '+(j+1)))+(S.img?' <b style="color:#16a34a">✔</b>':'')+'</span><button onclick="mmSgPick('+j+')">'+(S.img?'🔄':'📷 Photo')+'</button>'+(S.img?'<button onclick="mmPlace('+j+',1)">✥ P1'+(S.p1?' ✔':'')+'</button><button onclick="mmPlace('+j+',2)">✥ P2'+(S.p2?' ✔':'')+'</button><button onclick="mmSgDel('+j+')">✕</button>':'')+'</div>'});
+  return h}
 function mmDraw1(R){
   var W=1200,H=1697,FN='Tahoma, Arial, sans-serif',BK='#111',cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;
   var x=cv.getContext('2d');x.scale(2,2);x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,W,H);
@@ -1760,7 +1799,7 @@ function mmDraw1(R){
   var pen=(mmCfg().pen||'').split('\n').map(function(l){return l.trim()}).filter(Boolean);
   if(pen.length){y+=6;tx('جزاءات:',RT-8,y,22,'right');y+=36;
     pen.forEach(function(l){var ws=l.split(' '),cur='';ws.forEach(function(w){var t=cur?cur+' '+w:w;if(wd(t,20)>W-120&&cur){tx(cur,RT-30,y,20,'right',null,'normal');y+=30;cur=w}else cur=t});if(cur){tx(cur,RT-30,y,20,'right',null,'normal');y+=34}})}
-  return cv}
+  mmSigOver(x,W,H,1);return cv}
 function mmDraw2(R){
   var W=1000,H=1414,FN='Tahoma, Arial, sans-serif',BK='#111',cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;
   var x=cv.getContext('2d');x.scale(2,2);x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,W,H);
@@ -1782,7 +1821,7 @@ function mmDraw2(R){
   var ty=by+n*RH;bx(cx[2],ty,cw[0]+cw[1]+cw[2],RH+4,'#eeeeee');tx('الإجمالى',cx[2]+(cw[0]+cw[1]+cw[2])/2,ty+RH/2+3,19,'center');
   [td,tn,td+tn].forEach(function(v,j){bx(cx[3+j],ty,cw[3+j],RH+4,'#eeeeee');tx(ad(v),cx[3+j]+cw[3+j]/2,ty+RH/2+3,19,'center')});
   var y=ty+RH+4+46;tx('التوقيع /',RT-10,y,20,'right');var g0=mmSg()[0];tx(g0[0].replace(/^نقيب\s*\/\s*/,'النقيب '),RT-10,y+34,20,'right');tx(g0[1],RT-10,y+68,20,'right');
-  return cv}
+  mmSigOver(x,W,H,2);return cv}
 function mmOpen(){if(!MM.y){var D=new Date();MM.y=D.getFullYear();MM.m=D.getMonth()}mmShow()}
 function mmNav(d){MM.m+=d;if(MM.m<0){MM.m=11;MM.y--}if(MM.m>11){MM.m=0;MM.y++}mmShow()}
 function mmShow(){var c=mmCfg();
@@ -1793,14 +1832,17 @@ function mmShow(){var c=mmCfg();
    +'<div class="rr"><span>Night count is 1 before</span><input type="date" id="ml2" value="'+tmN2()+'" onchange="mmLms()"></div>'
    +'<div class="rr"><span>LMS sheet starts on</span><input type="date" id="mlf" value="'+esc(c.from||'')+'" onchange="mmFrom()"></div>'
    +'<div class="lb" style="font-size:12px;margin-top:8px">Signers (change when a manager changes; applies from this month on). The first signs the LMS sheet.</div>'+mmSg().map(function(q,j){return'<div class="rr" style="gap:6px"><input id="mn'+j+'" dir="auto" value="'+esc(q[0])+'" style="flex:1;min-width:0" onchange="mmSgSet()"><input id="mt'+j+'" dir="auto" value="'+esc(q[1])+'" style="flex:1;min-width:0" onchange="mmSgSet()"></div>'}).join('')
+   +mmSigUi()
    +'<div style="margin-top:8px;font-size:13px" dir="rtl">جزاءات (تظهر أسفل جدول LMD - اتركها فارغة إن لم توجد):</div><textarea id="mpn" rows="3" dir="auto" style="width:100%;box-sizing:border-box" oninput="mmPen()">'+esc(c.pen||'')+'</textarea>'
    +'<div class="bar"><button onclick="mmPdf()">⬇ PDF (A3 + A4)</button></div><div id="mmp" style="margin-top:8px">Loading…</div><div class="bar"><button data-a="x">Close</button></div>');
   mmRefresh()}
-function mmRefresh(){mmCalc().then(function(r){MM.res=r;var e=$('mmp');if(!e)return;e.innerHTML='<img style="width:100%;border:1px solid #888;background:#fff" src="'+mmDraw1(r).toDataURL('image/jpeg',0.8)+'"><img style="width:100%;border:1px solid #888;background:#fff;margin-top:8px" src="'+mmDraw2(r).toDataURL('image/jpeg',0.8)+'">'})}
+function mmRefresh(){mmSigPre().then(function(){return mmCalc()}).then(function(r){MM.res=r;var e=$('mmp');if(!e)return;e.innerHTML='<img style="width:100%;border:1px solid #888;background:#fff" src="'+mmDraw1(r).toDataURL('image/jpeg',0.8)+'"><img style="width:100%;border:1px solid #888;background:#fff;margin-top:8px" src="'+mmDraw2(r).toDataURL('image/jpeg',0.8)+'">'})}
 function mmLms(){RO.f=Object.assign({},RO.f,{lmsN:{d:$('mld').value,n:$('mln').value},lms2:$('ml2').value||'2026-11-11'});saveRO();mmRefresh()}
 function mmFrom(){mmSet({from:$('mlf').value});mmRefresh()}
 function mmPen(){mmSet({pen:$('mpn').value});clearTimeout(MMT);MMT=setTimeout(mmRefresh,700)}
 function mmPdf(){if(!MM.res||!DL||!window.jspdf){err('PDF is not available yet');return}
+  mmSigPre().then(function(){mmPdf2()})}
+function mmPdf2(){
   var doc=new window.jspdf.jsPDF({unit:'mm',format:'a3'});doc.addImage(mmDraw1(MM.res).toDataURL('image/jpeg',0.93),'JPEG',0,0,297,420);
   doc.addPage('a4','portrait');doc.addImage(mmDraw2(MM.res).toDataURL('image/jpeg',0.93),'JPEG',0,0,210,297);
   DL.save({filename:'lmd-monthly-'+mmK()+'.pdf',data:doc.output('blob')}).then(function(){err('PDF saved','#2f9e5b',2500)},function(e){if(!e||e.code!='declined')err('Could not save the PDF')})}
@@ -2195,7 +2237,7 @@ function sgDone(){if(SGP){var z=SGP;SGP=null;ppSetAp(z.s,z.w,true);if(z.role=='m
 $('rc').onclick=function(){if(ready)rcOpen()};
 $('fu').onclick=function(){if(ready)fuOpen()};
 $("sh").oninput=function(e){if(e.target.id=="cq")fillL(e.target.value)};
-$("sh").onchange=function(e){if(e.target.id=="cdg"){docsAdd(e.target.files);e.target.value="";return}if(e.target.id=="fxin"){fxAtLoad(e.target.files);e.target.value="";return}if(e.target.id=="atin"){atLoad(e.target.files);e.target.value="";return}if(e.target.id=="cf"||e.target.id=="cg"){scanC(e.target.files[0]);e.target.value=""}else if(e.target.id=="sgf"){sgPhoto(e.target.files[0]);e.target.value=""}else if(e.target.id=="idin"){idLoad(e.target.files[0]);e.target.value=""}};
+$("sh").onchange=function(e){if(e.target.id=="mmsf"){mmSgLoad(e.target.files[0]);e.target.value="";return}if(e.target.id=="cdg"){docsAdd(e.target.files);e.target.value="";return}if(e.target.id=="fxin"){fxAtLoad(e.target.files);e.target.value="";return}if(e.target.id=="atin"){atLoad(e.target.files);e.target.value="";return}if(e.target.id=="cf"||e.target.id=="cg"){scanC(e.target.files[0]);e.target.value=""}else if(e.target.id=="sgf"){sgPhoto(e.target.files[0]);e.target.value=""}else if(e.target.id=="idin"){idLoad(e.target.files[0]);e.target.value=""}};
 $("cb").onclick=function(){if(ready)listC("")};
 $("al").onclick=function(){if(ready)alOpen()};$("ar").onclick=function(){if(ready)arOpen()};$("xl").onclick=function(){if(ready)xlsRun()};$("tr").onclick=function(){if(ready)trOpen()};;$("py").onclick=function(){if(ready)pyOpen()};
 
