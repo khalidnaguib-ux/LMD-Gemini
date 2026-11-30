@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v58</title>
+<title>LMD Gemini v59</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -302,14 +302,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v58</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v59</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v58</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v59</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -1784,19 +1784,19 @@ function mmDraw1(R){
   var by=y0+2*hh,tot=[0,0,0,0,0,0,0,0],i;
   R.rows.forEach(function(r,ri){var yy=by+ri*RH,dv=r.has,ld=r.s.d.land,ln=r.s.n.land,vals=[ad(ri+1),PPD[r.d.getDay()],r.k.replace(/-/g,'/'),ad(1),ad(1),ad(2),ad(1),ad(1),ad(2),dv?ad(ld):'',dv?ad(ln):'',dv?ad(ld+ln):'',dv?ad(Math.max(0,10-ld)):'',dv?ad(Math.max(0,10-ln)):''];
     if(dv){tot[0]+=ld;tot[1]+=ln;tot[2]+=Math.max(0,10-ld);tot[3]+=Math.max(0,10-ln)}
-    vals.forEach(function(t,j){bx(cx[j],yy,cw[j],RH);if(t!=='')tx(t,cx[j]+cw[j]/2,yy+RH/2+1,j==2?16:17,'center',cw[j]-4,j==1?'normal':'bold')})});
+    vals.forEach(function(t,j){bx(cx[j],yy,cw[j],RH);if(t!=='')tx(t,cx[j]+cw[j]/2,yy+RH/2+1,j==2?16:17,'center',cw[j]-4,j==1?'normal':'bold',j>=3?'#1428af':null)})});
   var ty=by+n*RH,nd=R.rows.length;
   var p3=span(0,2);bx(p3[0],ty,p3[1],RH+4,'#eeeeee');tx('الإجمالى',p3[0]+p3[1]/2,ty+RH/2+3,19,'center');
   var T2=[nd,nd,nd*2,nd,nd,nd*2,tot[0],tot[1],tot[0]+tot[1],tot[2],tot[3]];
-  T2.forEach(function(v,j){var ii=3+j;bx(cx[ii],ty,cw[ii],RH+4,'#eeeeee');tx(ad(v),cx[ii]+cw[ii]/2,ty+RH/2+3,18,'center',cw[ii]-4)});
+  T2.forEach(function(v,j){var ii=3+j;bx(cx[ii],ty,cw[ii],RH+4,'#eeeeee');tx(ad(v),cx[ii]+cw[ii]/2,ty+RH/2+3,18,'center',cw[ii]-4,'bold','#1428af')});
   var EQ=['خمسة جهاز لاسلاكي صالح و يعمل طوال الشهر','دراجة بخارية واحدة صالحة و تعمل طوال الشهر','مراية عاكسة واحدة صالحة وتعمل طوال الشهر'],eh=n*RH+RH+4;
   EQ.forEach(function(t,j){var ii=14+j;bx(cx[ii],by,cw[ii],eh);x.save();x.translate(cx[ii]+cw[ii]/2,by+eh/2);x.rotate(-Math.PI/2);tx(t,0,0,22,'center',eh-30,'normal','#1565c0');x.restore()});
   y=ty+RH+4+44;
   var cxs=[RT-150,W/2,150+32];
   mmSg().forEach(function(q,j){tx(q[0],cxs[j],y,22,'center',360);tx(q[1],cxs[j],y+34,20,'center',360);tx('التوقيع',cxs[j],y+78,20,'center')});
   y+=134;
-  [['نهارية',tot[2]],['ليلية',tot[3]]].forEach(function(q){var l='اجمالي العجز في طوال شهر '+MMN[R.m]+' الورديه '+q[0],lw=wd(l,21);tx(l,RT-8,y,21,'right');ul(RT-8-lw,y+14,RT-8,1.2);bx(RT-8-lw-86,y-17,72,34);tx(ad(q[1]),RT-8-lw-50,y+1,21,'center');y+=46});
-  (function(){var l='اجمالي العجز في الورديتين',lw=wd(l,21);tx(l,RT-8,y,21,'right');ul(RT-8-lw,y+14,RT-8,1.2);bx(RT-8-lw-86,y-17,72,34);tx(ad(tot[2]+tot[3]),RT-8-lw-50,y+1,21,'center');y+=46})();
+  [['نهارية',tot[2]],['ليلية',tot[3]]].forEach(function(q){var l='اجمالي العجز في طوال شهر '+MMN[R.m]+' الورديه '+q[0],lw=wd(l,21);tx(l,RT-8,y,21,'right');ul(RT-8-lw,y+14,RT-8,1.2);bx(RT-8-lw-86,y-17,72,34);tx(ad(q[1]),RT-8-lw-50,y+1,21,'center',null,'bold','#1428af');y+=46});
+  (function(){var l='اجمالي العجز في الورديتين',lw=wd(l,21);tx(l,RT-8,y,21,'right');ul(RT-8-lw,y+14,RT-8,1.2);bx(RT-8-lw-86,y-17,72,34);tx(ad(tot[2]+tot[3]),RT-8-lw-50,y+1,21,'center',null,'bold','#1428af');y+=46})();
   var pen=(mmCfg().pen||'').split('\n').map(function(l){return l.trim()}).filter(Boolean);
   if(pen.length){y+=6;tx('ملاحظات:',RT-8,y,22,'right');y+=36;
     pen.forEach(function(l){var ws=l.split(' '),cur='';ws.forEach(function(w){var t=cur?cur+' '+w:w;if(wd(t,20)>W-120&&cur){tx(cur,RT-30,y,20,'right',null,'normal');y+=30;cur=w}else cur=t});if(cur){tx(cur,RT-30,y,20,'right',null,'normal');y+=34}})}
@@ -1804,9 +1804,9 @@ function mmDraw1(R){
 function mmDraw2(R){
   var W=1000,H=1414,FN='Tahoma, Arial, sans-serif',BK='#111',cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;
   var x=cv.getContext('2d');x.scale(2,2);x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,W,H);
-  function tx(t,cx,cy,sz,al,mw,fw){t=String(t);var z=sz;x.font=(fw||'bold')+' '+z+'px '+FN;x.direction='rtl';
+  function tx(t,cx,cy,sz,al,mw,fw,co){t=String(t);var z=sz;x.font=(fw||'bold')+' '+z+'px '+FN;x.direction='rtl';
     if(mw)while(z>9&&x.measureText(t).width>mw){z--;x.font=(fw||'bold')+' '+z+'px '+FN}
-    x.fillStyle=BK;x.textAlign=al||'center';x.textBaseline='middle';x.fillText(t,cx,cy);return z}
+    x.fillStyle=co||BK;x.textAlign=al||'center';x.textBaseline='middle';x.fillText(t,cx,cy);return z}
   function wd(t,sz){x.font='bold '+sz+'px '+FN;return x.measureText(t).width}
   function bx(a,b,w,h,f){if(f){x.fillStyle=f;x.fillRect(a,b,w,h)}x.strokeStyle=BK;x.lineWidth=1.3;x.strokeRect(a,b,w,h)}
   var HB='#9cc3e6',from=mmCfg().from||'',rows=R.rows.filter(function(r){return!from||r.k>=from});
@@ -1818,9 +1818,9 @@ function mmDraw2(R){
   hc(0,0,0,2,'م');hc(1,1,0,2,'اليوم');hc(2,2,0,2,'التاريخ');hc(3,5,0,1,'فرد أمن');['نهارى','ليلى','اجمالي'].forEach(function(t,j){hc(3+j,3+j,1,1,t)});
   var by=y0+2*hh,td=0,tn=0;
   rows.forEach(function(r,ri){var yy=by+ri*RH,d=r.has?r.s.d.st:'',nn=r.has?r.s.n.st:'';if(r.has){td+=d;tn+=nn}
-    [ad(ri+1),PPD[r.d.getDay()],r.k.replace(/-/g,'/'),r.has?ad(d):'',r.has?ad(nn):'',r.has?ad(d+nn):''].forEach(function(t,j){bx(cx[j],yy,cw[j],RH);if(t!=='')tx(t,cx[j]+cw[j]/2,yy+RH/2+1,18,'center',cw[j]-4,j==1?'normal':'bold')})});
+    [ad(ri+1),PPD[r.d.getDay()],r.k.replace(/-/g,'/'),r.has?ad(d):'',r.has?ad(nn):'',r.has?ad(d+nn):''].forEach(function(t,j){bx(cx[j],yy,cw[j],RH);if(t!=='')tx(t,cx[j]+cw[j]/2,yy+RH/2+1,18,'center',cw[j]-4,j==1?'normal':'bold',j>=3?'#1428af':null)})});
   var ty=by+n*RH;bx(cx[2],ty,cw[0]+cw[1]+cw[2],RH+4,'#eeeeee');tx('الإجمالى',cx[2]+(cw[0]+cw[1]+cw[2])/2,ty+RH/2+3,19,'center');
-  [td,tn,td+tn].forEach(function(v,j){bx(cx[3+j],ty,cw[3+j],RH+4,'#eeeeee');tx(ad(v),cx[3+j]+cw[3+j]/2,ty+RH/2+3,19,'center')});
+  [td,tn,td+tn].forEach(function(v,j){bx(cx[3+j],ty,cw[3+j],RH+4,'#eeeeee');tx(ad(v),cx[3+j]+cw[3+j]/2,ty+RH/2+3,19,'center',null,'bold','#1428af')});
   var y=ty+RH+4+30,pen2=(mmCfg().pen2||'').split('\n').map(function(l){return l.trim()}).filter(Boolean);
   if(pen2.length){tx('ملاحظات:',RT-10,y,22,'right');y+=36;
     pen2.forEach(function(l){var ws=l.split(' '),cur='';ws.forEach(function(w){var t=cur?cur+' '+w:w;if(wd(t,20)>W-120&&cur){tx(cur,RT-30,y,20,'right',null,'normal');y+=30;cur=w}else cur=t});if(cur){tx(cur,RT-30,y,20,'right',null,'normal');y+=34}})}
