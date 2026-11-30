@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v53</title>
+<title>LMD Gemini v54</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -302,14 +302,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v53</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v54</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v53</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v54</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -1820,7 +1820,10 @@ function mmDraw2(R){
     [ad(ri+1),PPD[r.d.getDay()],r.k.replace(/-/g,'/'),r.has?ad(d):'',r.has?ad(nn):'',r.has?ad(d+nn):''].forEach(function(t,j){bx(cx[j],yy,cw[j],RH);if(t!=='')tx(t,cx[j]+cw[j]/2,yy+RH/2+1,18,'center',cw[j]-4,j==1?'normal':'bold')})});
   var ty=by+n*RH;bx(cx[2],ty,cw[0]+cw[1]+cw[2],RH+4,'#eeeeee');tx('الإجمالى',cx[2]+(cw[0]+cw[1]+cw[2])/2,ty+RH/2+3,19,'center');
   [td,tn,td+tn].forEach(function(v,j){bx(cx[3+j],ty,cw[3+j],RH+4,'#eeeeee');tx(ad(v),cx[3+j]+cw[3+j]/2,ty+RH/2+3,19,'center')});
-  var y=ty+RH+4+46;tx('التوقيع /',RT-10,y,20,'right');var g0=mmSg()[0];tx(g0[0].replace(/^نقيب\s*\/\s*/,'النقيب '),RT-10,y+34,20,'right');tx(g0[1],RT-10,y+68,20,'right');
+  var y=ty+RH+4+30,pen2=(mmCfg().pen2||'').split('\n').map(function(l){return l.trim()}).filter(Boolean);
+  if(pen2.length){tx('جزاءات:',RT-10,y,22,'right');y+=36;
+    pen2.forEach(function(l){var ws=l.split(' '),cur='';ws.forEach(function(w){var t=cur?cur+' '+w:w;if(wd(t,20)>W-120&&cur){tx(cur,RT-30,y,20,'right',null,'normal');y+=30;cur=w}else cur=t});if(cur){tx(cur,RT-30,y,20,'right',null,'normal');y+=34}})}
+  y+=16;tx('التوقيع /',RT-10,y,20,'right');var g0=mmSg()[0];tx(g0[0].replace(/^نقيب\s*\/\s*/,'النقيب '),RT-10,y+34,20,'right');tx(g0[1],RT-10,y+68,20,'right');
   mmSigOver(x,W,H,2);return cv}
 function mmOpen(){if(!MM.y){var D=new Date();MM.y=D.getFullYear();MM.m=D.getMonth()}mmShow()}
 function mmNav(d){MM.m+=d;if(MM.m<0){MM.m=11;MM.y--}if(MM.m>11){MM.m=0;MM.y++}mmShow()}
@@ -1834,6 +1837,7 @@ function mmShow(){var c=mmCfg();
    +'<div class="lb" style="font-size:12px;margin-top:8px">Signers (change when a manager changes; applies from this month on). The first signs the LMS sheet.</div>'+mmSg().map(function(q,j){return'<div class="rr" style="gap:6px"><input id="mn'+j+'" dir="auto" value="'+esc(q[0])+'" style="flex:1;min-width:0" onchange="mmSgSet()"><input id="mt'+j+'" dir="auto" value="'+esc(q[1])+'" style="flex:1;min-width:0" onchange="mmSgSet()"></div>'}).join('')
    +mmSigUi()
    +'<div style="margin-top:8px;font-size:13px" dir="rtl">جزاءات (تظهر أسفل جدول LMD - اتركها فارغة إن لم توجد):</div><textarea id="mpn" rows="3" dir="auto" style="width:100%;box-sizing:border-box" oninput="mmPen()">'+esc(c.pen||'')+'</textarea>'
+   +'<div style="margin-top:8px;font-size:13px" dir="rtl">جزاءات (تظهر أسفل جدول LMS - اتركها فارغة إن لم توجد):</div><textarea id="mpn2" rows="3" dir="auto" style="width:100%;box-sizing:border-box" oninput="mmPen2()">'+esc(c.pen2||'')+'</textarea>'
    +'<div class="bar"><button onclick="mmEdit(\'ov\')">✏️ Edit guard numbers'+(Object.keys(c.ov||{}).length?' ('+Object.keys(c.ov).length+')':'')+'</button></div><div class="bar"><button onclick="mmEdit(\'sv\')">✏️ Edit LMS numbers'+(Object.keys(c.sv||{}).length?' ('+Object.keys(c.sv).length+')':'')+'</button></div><div class="bar"><button onclick="mmPdf()">⬇ PDF (A3 + A4)</button></div><div id="mmp" style="margin-top:8px">Loading…</div><div class="bar"><button data-a="x">Close</button></div>');
   mmRefresh()}
 function mmRefresh(){mmSigPre().then(function(){return mmCalc()}).then(function(r){MM.res=r;var e=$('mmp');if(!e)return;e.innerHTML='<img style="width:100%;border:1px solid #888;background:#fff" src="'+mmDraw1(r).toDataURL('image/jpeg',0.8)+'"><img style="width:100%;border:1px solid #888;background:#fff;margin-top:8px" src="'+mmDraw2(r).toDataURL('image/jpeg',0.8)+'">'})}
@@ -1849,6 +1853,7 @@ function mmEdit(w){var R=MM.res;if(!R){err('Wait for the statement to load');ret
   sheet(h)}
 function mmLms(){RO.f=Object.assign({},RO.f,{lmsN:{d:$('mld').value,n:$('mln').value},lms2:$('ml2').value||'2026-11-11'});saveRO();mmRefresh()}
 function mmFrom(){mmSet({from:$('mlf').value});mmRefresh()}
+function mmPen2(){mmSet({pen2:$('mpn2').value});clearTimeout(MMT);MMT=setTimeout(mmRefresh,700)}
 function mmPen(){mmSet({pen:$('mpn').value});clearTimeout(MMT);MMT=setTimeout(mmRefresh,700)}
 function mmPdf(){if(!MM.res||!DL||!window.jspdf){err('PDF is not available yet');return}
   mmSigPre().then(function(){mmPdf2()})}
