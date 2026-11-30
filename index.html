@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v41</title>
+<title>LMD Gemini v42</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -259,14 +259,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v41</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v42</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v41</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v42</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -816,7 +816,7 @@ function gkGet(){if(GKEY!==null)return Promise.resolve(GKEY);return DB.collectio
 function gkAsk(id){sheet('<b>Google Gemini key (مفتاح جوجل)</b><div class="lb" style="font-size:12px;margin-top:6px">Free: open aistudio.google.com/apikey, sign in, tap Create API key, copy it and paste it here once. It is saved only in your private data. Never send it in a chat.</div><input id="gki" dir="ltr" placeholder="Paste the key here" autocomplete="off"><div class="bar"><button data-a="gk_s">Save key</button><button data-a="gk_x">Cancel</button></div>');SID=id}
 function gkRest(){var sv=window._gks||{};Object.keys(sv).forEach(function(k){if($(k)&&sv[k])$(k).value=sv[k]});window._gks=null}
 function gkSave(){var k=($("gki").value||"").trim();if(!/^[^\s"']{20,}$/.test(k)){err("That does not look like a key");return}
-  DB.collection("data/users/"+UID).doc("gkey").set({k:k}).then(function(){GKEY=k;var id=SID;cardE(id);gkRest();setTimeout(function(){idRead(id,true)},300)},function(){err("Could not save the key - check your connection")})}
+  DB.collection("data/users/"+UID).doc("gkey").set({k:k}).then(function(){GKEY=k;var id=SID;if(id=="ai"){gkRest();askOpen();err("Key saved - tap Ask AI again","#2f9e5b",3500);return}cardE(id);gkRest();setTimeout(function(){idRead(id,true)},300)},function(){err("Could not save the key - check your connection")})}
 var GMODELS=["gemini-flash-latest","gemini-2.5-flash","gemini-2.5-flash-lite"];
 var GMOK=null;
 function gModels(key){if(GMOK)return GMOK;GMOK=fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{headers:{"x-goog-api-key":key}}).then(function(r){return r.ok?r.json():null}).then(function(j){var L=((j&&j.models)||[]).filter(function(m){return(m.supportedGenerationMethods||[]).indexOf("generateContent")>=0}).map(function(m){return String(m.name||"").replace("models/","")}).filter(function(n){return/^gemini-(flash-latest|[\d.]+-flash(-lite)?)$/.test(n)});
@@ -2698,8 +2698,27 @@ window.asAsk=asAnswer;
 var ASH=[];
 function askOpen(){
   var h='<b>Ask the assistant</b><div class="lb" style="font-size:12px;margin:4px 0 8px">English or Arabic. It answers from the app\'s own data. To save a note: <b>remember: …</b> · a to-do for tomorrow 11:00: <b>todo: …</b> · repeating: <b>todo monthly 20: …</b> or <b>todo daily 10:30: …</b></div><div style="display:flex;gap:8px"><input id="asq" dir="auto" enterkeyhint="send" placeholder="Ask or remember…" style="flex:1;font:inherit;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:inherit"><button data-asq="1">Ask</button></div><div class="dpw" style="margin-top:8px">'+A_HELP.map(function(x){return'<span class="dp" data-asc="'+esc(x)+'">'+esc(x)+'</span>'}).join('')+'</div>';
+  h+=((RO.f||{}).aion?'<div class="bar" style="margin-top:8px"><button data-asai="1">🤖 Ask AI</button><button data-aipv="1">What is sent</button></div>':'<div class="bar" style="margin-top:8px"><button data-aipv="1">🤖 Turn on AI (Gemini)</button></div>');
   ASH.slice(0,6).forEach(function(x){h+='<div style="margin-top:10px;padding-top:8px;border-top:.5px solid var(--bd)"><div class="lb" style="font-size:12px">'+esc(x.q)+'</div><div style="margin-top:4px;line-height:1.5">'+x.a+'</div></div>'});
   sheet(h+'<div class="bar"><button data-a="x">Close</button></div>')}
+/* ===== v42: optional AI (Gemini), text only, read-only. Sends only masked roster data; off by default ===== */
+function aiCtx(){var D=days(),map={},lines=[],n=0,rows={};try{pyRows().forEach(function(r){rows[r.id]=r})}catch(e){}
+  emps().forEach(function(e){if(RO.h[e.id])return;n++;var c='P'+n;map[c]=e.n;var role=['Manager','Supervisor','Day guard','Night guard'][e.g]||'';
+    var m=D.map(function(d){return get(e.id,key(d))||'-'}).join(','),fm=(RO.fm||[]).filter(function(x){return x.i==e.id}).map(function(x){return x.t+':'+x.s+(x.tr?':'+x.tr:'')}).join(' '),r=rows[e.id];
+    lines.push(c+' | '+role+' | '+m+(fm?' | forms: '+fm:'')+(r&&r.tot!=null?' | pay '+r.tot:''))});
+  var head='Period '+key(D[0])+' to '+key(D[D.length-1])+'. Today is '+key(bizNow())+'. Marks per person follow this day order: '+D.map(function(d){return key(d).slice(5)}).join(' ')+'.\nCodes: D day shift, N night shift, DS double shift, V leave, Z rest, C casual leave, A absent, S sick, SM sick with report, VDS leave replaced by a double shift, CG customer gift, EX excluded, R out of work, - not marked. Forms: type:signed or draft:sent or returned.\n';
+  return{text:head+lines.join('\n'),map:map}}
+function aiMask(q,map){var L=[];Object.keys(map).forEach(function(c){var f=map[c],w=String(f).split(/\s+/);[f,w.slice(0,3).join(' '),w.slice(0,2).join(' ')].forEach(function(v){if(v&&v.length>3)L.push([v,c])})});
+  L.sort(function(a,b){return b[0].length-a[0].length});L.forEach(function(x){q=q.split(x[0]).join(x[1])});return q}
+function aiUnmask(t,map){return String(t).replace(/\bP(\d+)\b/g,function(m){return map[m]?ppNm(map[m],3):m})}
+function aiToggle(){var f=Object.assign({},RO.f);f.aion=f.aion?0:1;RO.f=f;saveRO();askOpen();err(f.aion?'AI is on':'AI is off','#2f9e5b',2000)}
+function aiPreview(){var C=aiCtx(),on=(RO.f||{}).aion;sheet('<b>AI (Gemini) · what is sent</b><div class="lb" style="font-size:12px;margin:6px 0">Text only. When you tap Ask AI, your question and the table below go to Google Gemini with your own key. People appear as codes (P1, P2…); names you type are replaced by codes too. National IDs, mobiles, addresses, ID photos and your key are never sent. The AI cannot change anything. Answers can be wrong - check important numbers. Free keys may be used by Google to improve its products.</div><div style="white-space:pre-wrap;font-size:11px;direction:ltr;text-align:left;max-height:34vh;overflow:auto;padding:8px;border:1px solid var(--bd);border-radius:10px">'+esc(C.text.slice(0,1500))+(C.text.length>1500?'\n…':'')+'</div><div class="bar"><button data-aitg="1">'+(on?'Turn off AI':'Turn on AI')+'</button><button data-ask="1">Back</button></div>')}
+function aiAsk(q){q=(q||'').trim();if(!q){err('Type your question first','#8a8a82',1800);return}if(!(RO.f||{}).aion){aiPreview();return}
+  gkGet().then(function(key){if(!key){gkAsk('ai');return}
+    var C=aiCtx(),mq=aiMask(q,C.map),e={q:'🤖 '+q,a:'Thinking…'};ASH.unshift(e);if(ASH.length>12)ASH.pop();askOpen();
+    var prompt='You answer questions about a security guard roster. Use ONLY the DATA below. Reply briefly, in the same language as the question (Arabic or English). People are written as codes P1, P2… - always use the codes, never invent names. Count carefully from the data. If the data does not contain the answer, say so. You cannot change anything.\n\nDATA:\n'+C.text+'\n\nQUESTION: '+mq;
+    return gCall(key,{contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.2}},0).then(function(j){var t=(((j.candidates||[])[0]||{}).content||{}).parts;t=t&&t[0]&&t[0].text||'';e.a=t?'🤖 '+esc(aiUnmask(t,C.map)).replace(/\n/g,'<br>')+'<div class="lb" style="font-size:11px;margin-top:4px">AI answer - check important numbers</div>':'No answer came back - try again'},function(x){e.a=x&&x.st==429?'Google free limit reached - try again in a minute':x&&x.st?'Google said '+x.st:'No connection to Google'}).then(function(){askOpen()})
+  }).catch(function(){err('Could not read the Google key - check your connection','#d64545',4000)})}
 function askDo(q){q=(q||'').trim();if(!q)return;var a;try{a=asAnswer(q)}catch(e){a='Could not answer that.'}ASH.unshift({q:q,a:a});if(ASH.length>12)ASH.pop();askOpen();var i=$('asq');if(i){i.value='';try{i.focus()}catch(e){}}}
 $('sh').addEventListener('keydown',function(e){if(e.key=='Enter'&&e.target&&e.target.id=='asq'){e.preventDefault();askDo(e.target.value)}});
 
@@ -2738,6 +2757,7 @@ $('dash').addEventListener('click',function(e){
   var as=e.target.closest('[data-as]');if(as){var g=as.dataset.as;if(g.indexOf('tab:')==0)tabGo(g.slice(4));else if(g=='shift'){var sc=document.querySelector('[data-c="shift"]');if(sc)sc.scrollIntoView({block:'start'})}else if(g=='fz')fzOpen(fzDue()||undefined);else if(g=='ask')askOpen();else{var gb=$(g);if(gb)gb.click()}return}
 });
 $('sh').addEventListener('click',function(e){
+  var ai1=e.target.closest('[data-asai]');if(ai1){aiAsk(($('asq')||{}).value);return}var ai2=e.target.closest('[data-aipv]');if(ai2){aiPreview();return}var ai3=e.target.closest('[data-aitg]');if(ai3){aiToggle();return}
   var aq=e.target.closest('[data-asq]');if(aq){askDo(($('asq')||{}).value);return}
   var ac=e.target.closest('[data-asc]');if(ac){askDo(ac.dataset.asc);return}
   var ag=e.target.closest('[data-ago]');if(ag){var gid=ag.dataset.ago;$('sh').style.display='none';tabGo('roster');setTimeout(function(){var c=document.querySelector('td.n[data-id="'+gid+'"]');if(c)c.scrollIntoView({block:'center'})},40);return}
