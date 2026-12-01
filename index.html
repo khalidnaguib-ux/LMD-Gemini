@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v73</title>
+<title>LMD Gemini v74</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -308,14 +308,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v73</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v74</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v73</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v74</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -2833,6 +2833,14 @@ var SND={ctx:null};
 function sndOn(){try{return localStorage.getItem('lmd_snd')!=='0'}catch(e){return true}}
 function sndSet(v){try{localStorage.setItem('lmd_snd',v?'1':'0')}catch(e){}}
 var SQ={D:[[784,.09,'sine',.15,0]],N:[[392,.14,'sine',.18,0]],DS:[[784,.07,'sine',.14,0],[392,.1,'sine',.16,.09]],V:[[523,.08,'triangle',.13,0],[659,.1,'triangle',.13,.09]],A:[[160,.2,'square',.07,0]],C:[[587,.1,'triangle',.13,0]],Z:[[466,.1,'triangle',.13,0]],S:[[440,.14,'sine',.15,0]],SM:[[415,.1,'sine',.15,0],[415,.1,'sine',.12,.14]],R:[[300,.25,'sawtooth',.06,0,150]],VDS:[[523,.07,'triangle',.13,0],[784,.08,'triangle',.13,.08]],clear:[[250,.04,'sine',.09,0]],sent:[[523,.1,'sine',.15,0],[659,.1,'sine',.15,.11],[784,.2,'sine',.16,.22]],approve:[[659,.09,'sine',.15,0],[880,.16,'sine',.16,.1]],applied:[[587,.08,'sine',.14,0],[740,.08,'sine',.14,.09],[880,.14,'sine',.15,.18]],ok:[[660,.06,'sine',.12,0]]};
+/* iPhone haptic: a real tap must land on a hidden switch inside the button (iOS blocks scripted taps) */
+var HLT=0;
+function hlWire(){if(navigator.vibrate)return;if(!document.getElementById('hlcss')){var st=document.createElement('style');st.id='hlcss';st.textContent='.hl{position:absolute;left:0;top:0;right:0;bottom:0;z-index:3;margin:0;border-radius:inherit;cursor:pointer}.hl input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}';document.head.appendChild(st)}
+  document.querySelectorAll('button').forEach(function(b){if(b.querySelector('.hl'))return;var t=(b.textContent||'').trim(),ok=!!b.closest('#pal')||/^(💾\s*)?(✔\s*)?Save\b/.test(t)||/^Close$/.test(t)||/^Sign$/.test(t)||b.getAttribute('data-a')=='m_ok';if(!ok)return;
+    if(getComputedStyle(b).position=='static')b.style.position='relative';var l=document.createElement('label');l.className='hl';l.setAttribute('aria-hidden','true');var i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);b.appendChild(l)})}
+document.addEventListener('pointerdown',function(e){var l=e.target&&e.target.closest&&e.target.closest('.hl');if(l&&l.firstChild)l.firstChild.disabled=!sndOn()},true);
+document.addEventListener('click',function(e){var t=e.target,l=t&&t.closest&&t.closest('.hl');if(!l)return;e.stopPropagation();if(t.tagName=='INPUT')return;var b=l.parentNode;setTimeout(function(){b.click()},0)},true);
+try{new MutationObserver(function(){if(HLT)return;HLT=requestAnimationFrame(function(){HLT=0;hlWire()})}).observe(document.body,{childList:true,subtree:true});hlWire()}catch(e){}
 var HL=null;
 function hapIOS(){try{if(!HL){HL=document.createElement('label');HL.setAttribute('aria-hidden','true');HL.style.cssText='position:fixed;left:-99px;top:-99px;width:1px;height:1px;opacity:0;pointer-events:none';var x=document.createElement('input');x.type='checkbox';x.setAttribute('switch','');HL.appendChild(x);document.body.appendChild(HL)}HL.click()}catch(e){}}
 function beep(name){if(!SQ[name]||!sndOn())return;var p=(name=='approve'||name=='sent'||name=='applied')?[10,40,10]:8;try{if(navigator.vibrate){navigator.vibrate(p);return}}catch(e){}hapIOS();if(p.length)setTimeout(hapIOS,70)}
