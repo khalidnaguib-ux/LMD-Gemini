@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v65</title>
+<title>LMD Gemini v66</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -307,23 +307,20 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v65</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v66</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v65</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v66</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
-var G=[
- ["المديرين",[["عقيد خالد نجيب","مدير نهاري","D","m1"],["احمد علاء سيد عبد الخبير","مدير ليلي","N","m2"]]],
- ["المشرفين",[["محمود محمد عبد ربه صبح","مشرف نهاري","D","m3"],["محمد سعيد محمد محمود","مشرف ليلي","N","m4"]]],
- ["وردية نهارية",[["مرسي محمد كمال مرسي","","D","d1"],["عمر محمود عبد الحكيم علي","","D","d2"],["عبد الخالق أبو المجد السيد بخيت","","D","d3"],["كرم ابونوار سلام سليمان","","D","d4"],["محمود سيد عبدالله عبدالرحيم","","D","d5"],["عادل محمد يحي المتولي عوف","","D","d6"],["إبراهيم السيد فهمي بدر","","D","d7"],["احمد عبد الحميد عبد الحليم","","D","d8"],["نبيل محمد سيد احمد","","D","d9"]]],
- ["وردية ليلية",[["حسن عبد الراضى حسين","","N","n1"],["عصام عبد العيلم محمد عفيفي","","N","n2"],["رشاد نجاح عطوة ثابت","","N","n3"],["السيد عزت سليمان حجازى","","N","n4"],["محمد مجدي سيد سيد","","N","n5"],["محمد عبد الرحمن عباس حسن","","N","n6"],["سامي السيد عبد الباقي حشاد","","N","n7"],["ماهر فؤاد دياب عمار","","N","n8"],["مصطفى عبد الفضيل محمد الزغبى","","N","n9"],["مصطفى احمد محمود احمد","","N","n10"],["عماد أنور مرزوق قليني","","N","n11"]]]
-];
+var G=[["المديرين",[]],["المشرفين",[]],["وردية نهارية",[]],["وردية ليلية",[]]];
+var OWN="";
+
 function pad(n){return n<10?"0"+n:""+n}
 function bizNow(){return new Date(Date.now()-324e5)}
 var brush=null,now=bizNow(),Y=now.getFullYear(),M=now.getMonth(),cells={},ready=false,DB=null,UID=null,chain=Promise.resolve(),tk=0;
@@ -369,8 +366,12 @@ function saveRO(){
   }).then(function(){st("☁ Saved","#2f9e5b")},function(){st("⚠ Not saved - check your connection","#d64545")});
 }
 function gbSync(){if(!ROK)return;var f=RO.f||{};
-  if(f.gb&&f.gb.length){G.forEach(function(g,i){if(f.gb[i])g[1]=f.gb[i]});return}
-  if(G.some(function(g){return g[1].length})){RO.f=Object.assign({},RO.f,{gb:G.map(function(g){return g[1]})});saveRO()}}
+  if(f.gb&&f.gb.length){G.forEach(function(g,i){if(f.gb[i])g[1]=f.gb[i]})}
+  else if(G.some(function(g){return g[1].length})){RO.f=Object.assign({},RO.f,{gb:G.map(function(g){return g[1]})});saveRO()}
+  if(!f.gb&&Object.keys(RO.c||{}).length)err('⚠ Roster names were not found in your data - do not change anything, tell Claude','#d64545',12000);
+  G[0][1].forEach(function(q){if(q[3]=='m1')OWN=q[0]});
+  if(f.mms0&&f.mms0.length){MMS.forEach(function(q,i){if(f.mms0[i])MMS[i]=f.mms0[i]})}
+  else if(MMS[0]&&MMS[0][0]){RO.f=Object.assign({},RO.f,{mms0:MMS.map(function(q){return q.slice()})});saveRO()}}
 function loadRO(){
   var col=DB.collection("data/users/"+UID);
   return col.doc("roster").get().then(function(s){
@@ -397,7 +398,7 @@ function write(obj,noHist){
   var fz=(RO.f||{}).fz||{};if(Object.keys(fz).length){var fb=Object.keys(obj).filter(function(k){return fz[pidOf(new Date(k.slice(-10)+'T12:00:00'))]});if(fb.length){var o3={};Object.keys(obj).forEach(function(k){if(fb.indexOf(k)<0)o3[k]=obj[k]});obj=o3;err('This month is frozen - unfreeze it from More to change it','#d64545',3500);if(!Object.keys(obj).length)return}}
   if(!noHist){var blk=[];Object.keys(obj).forEach(function(k){var v=obj[k];if(!v)return;if(exOn(k.slice(0,-11),k.slice(-10)))blk.push(k)});
     if(blk.length){var o2={};Object.keys(obj).forEach(function(k){if(blk.indexOf(k)<0)o2[k]=obj[k]});obj=o2;err('Excluded by memo - no code is accepted','#d64545',3500);if(!Object.keys(obj).length)return}}
-  var cgb=Object.keys(obj).filter(function(k){return obj[k]=='CG'&&k.slice(0,-11)!='m1'});if(cgb.length){var o4={};Object.keys(obj).forEach(function(k){if(cgb.indexOf(k)<0)o4[k]=obj[k]});obj=o4;err('CG is only for عقيد خالد نجيب','#d64545',3500);if(!Object.keys(obj).length)return}
+  var cgb=Object.keys(obj).filter(function(k){return obj[k]=='CG'&&k.slice(0,-11)!='m1'});if(cgb.length){var o4={};Object.keys(obj).forEach(function(k){if(cgb.indexOf(k)<0)o4[k]=obj[k]});obj=o4;err('CG is only for '+OWN,'#d64545',3500);if(!Object.keys(obj).length)return}
   if(!noHist){var pv={};Object.keys(obj).forEach(function(k){pv[k]=cells[k]||""});hist.push(pv);if(hist.length>100)hist.shift()}
   try{clLog(obj)}catch(e){}
   Object.keys(obj).forEach(function(k){if(obj[k])cells[k]=obj[k];else delete cells[k]});updUndo();
@@ -460,7 +461,7 @@ $("tb").onclick=function(e){
   if(brush&&jBef(p[3],k)){err("⛔ Not allowed: this day is before his first working day ("+fd(jDay(p[3]))+")","#d64545",5000);return}
   if(get(p[3],k)=="R"&&brush){err("⛔ Not allowed: this day is blocked (OUT) — "+brush+" can’t be marked on a black square","#d64545",5000);return}
   var nv0=(get(p[3],k)==brush)?"":brush;
-  if(nv0=="CG"&&p[3]!="m1"){err("CG is only for عقيد خالد نجيب","#d64545",3500);return}
+  if(nv0=="CG"&&p[3]!="m1"){err("CG is only for "+OWN,"#d64545",3500);return}
   if(nv0=="V"&&tot(p[3]).V>=5){err("Max five V in a period");return}
   if(nv0=="V"){var jv=jVok(p[3],k);if(jv){err("⛔ Not allowed: "+jv,"#d64545",5500);return}}
   var gi0=parseInt(c.dataset.r.split("_")[0]),ng0=(gi0==3||(gi0<2&&p[2]=="N"));
@@ -2035,7 +2036,7 @@ function fmDraw(){
     if(std&&FM.st=='signed'&&FMSI&&FMSI.complete&&FMSI.naturalWidth){var hh=180,ww=FMSI.naturalWidth*hh/FMSI.naturalHeight;x.drawImage(FMSI,R-60-ww,y0-105,ww,hh)}
     else if(FM.st=='signed'&&FMSI&&FMSI.complete&&FMSI.naturalWidth){var k=Math.min(460/FMSI.naturalWidth,mh/FMSI.naturalHeight),w=FMSI.naturalWidth*k,h=FMSI.naturalHeight*k;x.drawImage(FMSI,R-ex-w,y0+cy-h/2,w,h)}}
   var CO='الشركة الأفريقية للأمن والحراسة',ED=null;
-  function fmSL(){return ['التوقيع','عقيد خالد نجيب','مدير موقع لاندمارك']}
+  function fmSL(){return ['التوقيع',OWN,'مدير موقع لاندمارك']}
   if(t=='ret'){
     T(fmDMY(td,'-'),L,110,30,'left');T(CO,R,110,32,'right',1);T('موقع لاندمارك',R,156,32,'right',1);LOGO(L,170,140);
     T('التماس عوده',W/2,420,44,'center',1,1);y=540;
@@ -2049,7 +2050,7 @@ function fmDraw(){
     P('ارجو التكرم بالموافقة على قيامي بإجازة عارضه، وهذا عن يوم '+fmDay(v.date)+' الموافق '+fmDT(v.date),36,64);
     y+=10;P('بحد أقصى ('+(v.maxd||'1')+') يوم'+(v.reason?' وذلك '+v.reason:'')+'.',36,64);
     y+=60;T('مقدمه لسيادتكم',L,y,34,'left');T(v.name,L,y+58,34,'left',1);T('توقيع',L,y+116,34,'left');
-    y+=250;P('ولسيادتكم وافر التقدير والاحترام،',36,64,0);y+=130;SIGB(y,['التوقيع','عقيد خالد نجيب','مدير موقع لاندمارك'])}
+    y+=250;P('ولسيادتكم وافر التقدير والاحترام،',36,64,0);y+=130;SIGB(y,['التوقيع',OWN,'مدير موقع لاندمارك'])}
   else if(t=='clr'){
     x.lineWidth=8;x.strokeStyle='#000';x.strokeRect(50,50,W-100,H-100);
     T(CO,R,130,34,'right',1,1);T('قطاع العمليــــات',R,180,34,'right',1,1);T('إدارة تأميـــن المنشـــأت',R,230,34,'right',1,1);LOGO(L,100,170);
@@ -2061,7 +2062,7 @@ function fmDraw(){
     P('- تلفيات تخص عهدة الشركة بالموقع مثل (اجهزة لاسلكية – هاند ميتال - سكوترات – سيارات جولف)',34,60,1,30);
     P('- خصومات مالية من الامن الادارى مثل (كسر زجاج – اجهزة اكس راى – اى اجهزة ومعدات تخص الامن الادارى بالموقع)',34,60,1,30);
     y+=20;P('حتى سعت تاريخه.',36,64,1);y+=60;T('وهذه شهادة منا بذلك ...',W/2,y,36,'center',1);y+=140;
-    SIGB(y,['التوقيـــــــع /','مدير الموقــــع / عقيد خالد نجيب'],280,0,120)}
+    SIGB(y,['التوقيـــــــع /','مدير الموقــــع / '+OWN],280,0,120)}
   else if(t=='trf'){
     T(fmMon(td),L,110,30,'left');T(CO,R,110,32,'right',1);LOGO(L,170,140);
     T('إقرار نقل موظف',W/2,420,46,'center',1,1);y=540;
@@ -2131,7 +2132,7 @@ function fmDraw(){
       T(hd[i],cx+w/2,Y0+B+hh/2,28,'center',1);
       if(tx[i]){var ls=wrap(tx[i],28,w-24,0),yy=by0+bh/2-(ls.length-1)*18;ls.forEach(function(l){T(l,cx+w/2,yy,28,'center',0);yy+=36})}
       cx+=w+B});
-    var by=846;['التوقيع','عقيد خالد نجيب','مدير موقع لاندمارك'].forEach(function(q,i){T(q,413,by+i*32,24,'right')});
+    var by=846;['التوقيع',OWN,'مدير موقع لاندمارك'].forEach(function(q,i){T(q,413,by+i*32,24,'right')});
     if(FM.st=='signed'&&FMSI&&FMSI.complete&&FMSI.naturalWidth){var h2=130,w2=FMSI.naturalWidth*h2/FMSI.naturalHeight;x.drawImage(FMSI,383-w2,by-90,w2,h2)}}
   else{
     T(fmMon(td),L,110,30,'left');T(CO,R,110,32,'right',1);T('قطاع العمليات',R,156,32,'right',1);T('موقع لاندمارك',R,202,32,'right',1);LOGO(L,170,140);
@@ -2398,7 +2399,7 @@ function pdf2(){
     rows.forEach(function(r,i){tx(i+1,530,y+rh/2,"15px sans-serif","#555","ltr");tx(r[2],450,y+rh/2,"15px sans-serif","#111","ltr");tx(r[0],250,y+rh/2,"16px sans-serif","#111","rtl","center",276);tx(r[1],55,y+rh/2,"bold 18px sans-serif","#111","ltr");y+=rh;ln(0,y,W,y,.6)});
     ln(0,th,W,th,1.5,"#111");ln(0,th+hh,W,th+hh,1.5,"#111");[110,400,500].forEach(function(c){ln(c,th,c,y,1)});ln(0,th,0,y,1.2,"#111");ln(W,th,W,y,1.2,"#111");ln(0,y,W,y,1.5,"#111");
     var ty=y+80,xr=W-30;
-    ["التوقيع","عقيد خالد نجيب","مدير موقع لاندمارك"].forEach(function(q,i){tx(q,xr,ty+i*22,(i?"":"bold ")+"15px sans-serif","#111","rtl","right")});
+    ["التوقيع",OWN,"مدير موقع لاندمارك"].forEach(function(q,i){tx(q,xr,ty+i*22,(i?"":"bold ")+"15px sans-serif","#111","rtl","right")});
     if(im.complete&&im.naturalWidth){var sh=90,sw=im.naturalWidth*sh/im.naturalHeight;x.drawImage(im,xr-30-sw,ty-62,sw,sh)}
     var J=window.jspdf.jsPDF,doc=new J({orientation:"portrait",unit:"pt",format:"a4"}),sc=Math.min(500/W,790/H);
     doc.addImage(cv.toDataURL("image/jpeg",0.95),"JPEG",(595.28-W*sc)/2,30,W*sc,H*sc);
