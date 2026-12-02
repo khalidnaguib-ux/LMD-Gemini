@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v81</title>
+<title>LMD Gemini v82</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -308,14 +308,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v81</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v82</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v81</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v82</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -603,7 +603,7 @@ $("sh").onclick=function(e){
   if(a=="m_img"){if(FMB&&DL)DL.save({filename:fmFile("png"),data:FMB}).catch(function(e){if(!e||e.code!="declined")err("Could not save the image")});else err("Image is not ready");return}
   if(a=="m_sh"){fmShare();return}
   if(a=="m_sig"){sgOpen(false);return}
-  if(a=="m_del"){if(!b.dataset.cf){b.dataset.cf="1";b.textContent="Tap again to delete";b.classList.add("armed");var b0=b,t0=b.dataset.tr?"🗑 Delete":"🗑 Delete draft";setTimeout(function(){if(b0&&b0.dataset.cf){delete b0.dataset.cf;b0.textContent=t0;b0.classList.remove("armed")}},4000);return}var dh=String(b.dataset.h),tr0=!!b.dataset.tr;RO.fm=(RO.fm||[]).filter(function(q){return String(q.h)!==dh});saveRO();if(FM&&String(FM.h)===dh)FM=null;try{render();dashRender()}catch(e){}if(tr0){trOpen();err("Deleted - its effect is removed","#2f9e5b",2500)}else{fmHome(SID);err("Draft deleted","#2f9e5b",2000)}return}
+  if(a=="m_del"){if(!b.dataset.cf){b.dataset.cf="1";b.textContent="Tap again to delete";b.classList.add("armed");var b0=b,t0=b.dataset.tr?"🗑 Delete":"🗑 Delete draft";setTimeout(function(){if(b0&&b0.dataset.cf){delete b0.dataset.cf;b0.textContent=t0;b0.classList.remove("armed")}},4000);return}var dh=String(b.dataset.h),tr0=!!b.dataset.tr;try{docWrite('fa'+dh,[]);delete DOCS['fa'+dh]}catch(e){}RO.fm=(RO.fm||[]).filter(function(q){return String(q.h)!==dh});saveRO();if(FM&&String(FM.h)===dh)FM=null;try{render();dashRender()}catch(e){}if(tr0){trOpen();err("Deleted - its effect is removed","#2f9e5b",2500)}else{fmHome(SID);err("Draft deleted","#2f9e5b",2000)}return}
   if(a=="at_add"){$("atin").click();return}
   if(a=="at_x"){var xi=+b.dataset.i;FMAT.splice(xi,1);if(FM.v.atl){FM.v.atl.splice(xi,1);atCompact()}if(ATSEL==xi){ATM=false;ATSEL=null}else if(ATSEL>xi)ATSEL--;atRec();fmEdit();return}
   if(a=="at_clr"){FMAT=[];delete FM.v.atl;ATM=false;ATSEL=null;atRec();fmEdit();return}
@@ -2047,7 +2047,11 @@ function atPageX(A,L,p){var W=1240,H=1754,cv=document.createElement('canvas');cv
 function atOverlay(x,W,H){var L=FM&&FM.v&&FM.v.atl;if(!L||L.length!=FMAT.length)return;FMAT.forEach(function(im,i){var o=L[i];if(!o||o.p!=0||!im.naturalWidth)return;atObj(x,im,o,W,H)})}
 var ATM=false,ATSEL=null;
 function atL(){if(!FM.v.atl||FM.v.atl.length!=FMAT.length)FM.v.atl=atExpl(FMAT);return FM.v.atl}
-function atRec(){if(FM&&FM.h!=null){clearTimeout(FMT);FMT=setTimeout(function(){fmRec(FM.st)},600)}}
+function atSig(){return FMAT.map(function(im){return im.uid||(im.uid=Math.random().toString(36).slice(2,9))}).join(',')}
+function atUrl(im){var k=Math.min(1,1500/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas');cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);return cv.toDataURL('image/jpeg',.75)}
+function atSave(){if(!FM||FM.h==null)return;var sg=atSig();if(sg==(FM.v.atu||''))return;var id='fa'+FM.h,a=FMAT.map(atUrl);FM.v.atu=sg;DOCS[id]=a;docWrite(id,a).then(function(){st('☁ Saved','#2f9e5b')},function(){st('⚠ Documents not saved - check your connection','#d64545')})}
+function atLoad(e){var us=(e.v.atu||'').split(',').filter(Boolean);if(!us.length)return;var h=e.h;docsGet('fa'+h).then(function(a){return Promise.all(a.map(function(u,i){return new Promise(function(ok){var im=new Image();im.onload=function(){im.uid=us[i]||Math.random().toString(36).slice(2,9);ok(im)};im.onerror=function(){ok(null)};im.src=u})}))}).then(function(r){r=r.filter(Boolean);if(!FM||FM.h!=h||FMAT.length||!r.length)return;FMAT=r;if(!FM.v.atl||FM.v.atl.length!=r.length)delete FM.v.atl;fmEdit()})}
+function atRec(){if(FM&&FM.h!=null){clearTimeout(FMT);FMT=setTimeout(function(){atSave();fmRec(FM.st)},600)}}
 function atCompact(){var L=FM.v.atl;if(!L)return;var u=[];L.forEach(function(o){if(o.p>0&&u.indexOf(o.p)<0)u.push(o.p)});u.sort(function(a,b){return a-b});L.forEach(function(o){if(o.p>0)o.p=u.indexOf(o.p)+1})}
 function atGrow(){var L=FM&&FM.v.atl;if(!L)return;while(L.length<FMAT.length){var im=FMAT[L.length],f=atFit(im,1100,1600,0),mx=0;L.forEach(function(o){if(o.p>mx)mx=o.p});L.push({p:mx+1,cx:.5,cy:.5,w:f.w/1240,r:f.r})}}
 function atSz(v){var L=atL(),o=L[ATSEL];if(!o)return;o.w=Math.max(.1,Math.min(.95,+v/100));if(o.p==0){var fi=$('fmimg');if(fi)fi.src=fmDraw().toDataURL('image/jpeg',.55)}else{var im=document.querySelector('#fmatp img[data-pg="'+o.p+'"]');if(im)im.src=atPageX(FMAT,L,o.p).toDataURL('image/jpeg',.5)}atRec()}
@@ -2236,7 +2240,7 @@ function fmNew(t){
   fmSigLoad();fmEdit()}
 function fmOpenH(h){
   var e=null;(RO.fm||[]).forEach(function(q){if(q.h==h)e=q});if(!e)return;
-  SID=e.i;FM={id:e.i,t:e.t,st:e.s,h:e.h,v:e.v};fmSigLoad();fmEdit()}
+  SID=e.i;FM={id:e.i,t:e.t,st:e.s,h:e.h,v:e.v};var L0=e.v.atl;fmSigLoad();if(L0)e.v.atl=L0;fmEdit();atLoad(e)}
 function fmF(id,l,val,type,extra,dis){return '<label class="lb" style="display:block;margin-top:8px;font-size:12px">'+l+'<input id="'+id+'" type="'+(type||'text')+'" dir="auto" '+(extra||'')+(dis?' disabled':'')+' value="'+esc(val||'')+'" oninput="fmIn()"></label>'}
 function fmS(id,l,val,opts,dis){return '<label class="lb" style="display:block;margin-top:8px;font-size:12px">'+l+'<select id="'+id+'"'+(dis?' disabled':'')+' onchange="fmIn()" style="width:100%;padding:10px;margin-top:4px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px">'+opts.map(function(o){return '<option'+(o==val?' selected':'')+'>'+o+'</option>'}).join('')+'</select></label>'}
 function fmCl(e){FM.v.cl=e.checked;fmRender();if(FM.h!=null){clearTimeout(FMT);FMT=setTimeout(function(){fmRec(FM.st)},800)}}
@@ -2270,7 +2274,7 @@ function fxRender(){
   h+='</div>';
   }
   h+='<div class="lb" style="font-size:12px;margin-top:10px">Include in each form</div><div>'+ck('fxi',FX.nid,'National ID')+ck('fxa',FX.ap,'My approval + signature')+ck('fxe',FX.es,'Employee signature')+ck('fxat',FX.atOn,'Attach document (scan / photo / file)')+ck('fxcd',FX.cd,'Attach each person\'s card scans')+ck('atid',ATID,'Real ID size (85.6 × 54 mm)')+(FX.t=='exc'?ck('fxcl',FX.cl,'بناء على رغبة العميل'):'')+'</div>';
-  if(FX.atOn)h+='<div class="bar"><button data-a="fx_at">📎 Add document</button>'+(FX.at.length?'<button data-a="fx_atx">Remove all ('+FX.at.length+')</button>':'')+'</div><input id="fxin" type="file" accept="image/*" multiple hidden><div class="lb" style="font-size:12px">'+(FX.at.length?FX.at.length+' document(s) are added after every form in the all-in-one PDF (two share a page).':'Pick scans or photos. They are not saved in the app.')+'</div>';
+  if(FX.atOn)h+='<div class="bar"><button data-a="fx_at">📎 Add document</button>'+(FX.at.length?'<button data-a="fx_atx">Remove all ('+FX.at.length+')</button>':'')+'</div><input id="fxin" type="file" accept="image/*" multiple hidden><div class="lb" style="font-size:12px">'+(FX.at.length?FX.at.length+' document(s) are added after every form in the all-in-one PDF (two share a page).':(one?'Pick scans or photos. They are saved with the form.':'Pick scans or photos. They are not saved in the app.'))+'</div>';
   if(FX.es&&!one)h+='<div class="lb" style="font-size:12px">Employee signatures are drawn per person: after creating, tap Open on each name and use “Employee signature”.</div>';
   if(FX.es&&one)h+='<div class="lb dhelp" style="font-size:12px">After Create, the signature pad opens at once so the employee can sign.</div>';
   if(FX.ap&&FX.t=='lv')h+='<div class="lb" style="font-size:12px;color:#d2691e">Leave forms stay drafts: approve each one so the balance check runs.</div>';
@@ -2289,7 +2293,7 @@ function fxGo(){var t=FX.t,ids=fxList().filter(function(q){return !FX.off[q.id]}
   ids.forEach(function(q,j){var o=fxMake(q.id,t);if(FX.ap&&t!='lv')o.st='signed';o.h=base+j;FM=o;fmRec(o.st);res.push(FM.h)});
   FM=null;FX.res=res;fxDone()}
 function fxOne(){var t=FX.t,id=FX.pid;if(!id||!fxList().some(function(q){return q.id==id})){err('Pick a name');return}
-  var o=fxMake(id,t);o.v.one=1;(FXFD[t]||[]).forEach(function(q){var x=FX.f[t+'.'+q[0]];if(x!=null)o.v[q[0]]=x});if(FX.ap&&t!='lv')o.st='signed';o.h=Date.now();FM=o;fmRec(o.st);SID=id;fmSigLoad();FMAT=FX.at.slice();fmEdit();
+  var o=fxMake(id,t);o.v.one=1;(FXFD[t]||[]).forEach(function(q){var x=FX.f[t+'.'+q[0]];if(x!=null)o.v[q[0]]=x});if(FX.ap&&t!='lv')o.st='signed';o.h=Date.now();FM=o;fmRec(o.st);SID=id;fmSigLoad();FMAT=FX.at.slice();fmEdit();if(FMAT.length)atRec();
   if(FX.es&&t!='adv'){ESR=true;sgOpen(false)}}
 function fxDone(){var es=(RO.fm||[]).filter(function(e){return FX.res.indexOf(e.h)>=0});
   var h='<b>'+esc(fmName(FX.t))+' · '+es.length+' created</b><div class="lb" style="font-size:12px;margin-top:6px">They are saved in each employee\'s Forms history. Open one to edit it'+(FX.es?', add the employee signature':'')+' or share it.</div><div style="max-height:46vh;overflow:auto;margin-top:8px">';
@@ -2329,7 +2333,7 @@ function fmEdit(){
   if(t!='adv'){h+='<div class="lb" style="font-size:12px;margin-top:12px">Attach documents (مرفقات) - scan or photo</div><div class="bar"><button data-a="at_add">📎 Add document</button>'+(FMAT.length?'<button data-a="at_clr">Remove all</button>':'')+'</div><input id="atin" type="file" accept="image/*" multiple hidden>'+'<label class="rr" style="cursor:pointer"><span><input type="checkbox" '+(ATID?'checked ':'')+'onchange="ATID=this.checked;fmRender()"> Print documents at real ID size (85.6 × 54 mm)</span></label>';
     FMAT.forEach(function(im,i){var o=FM.v.atl&&FM.v.atl.length==FMAT.length?FM.v.atl[i]:null,bt=function(a,x,dd){return'<button data-a="'+a+'" data-i="'+i+'"'+(dd?' data-d="'+dd+'"':'')+' style="padding:4px 10px">'+x+'</button>'};
       h+='<div class="rr" style="flex-wrap:wrap;gap:6px"><span style="flex:1;min-width:110px">📄 Document '+(i+1)+(o?' · page '+(o.p+1)+(o.p==0?' (the memo)':''):'')+'</span>'+bt('at_mv',ATM&&ATSEL==i?'✔ Done':'✥ Move')+bt('at_pm','◀ page','-1')+bt('at_pm','page ▶','1')+bt('at_rot','⟳')+bt('at_ord','▲','-1')+bt('at_ord','▼','1')+bt('at_x','🗑')+'</div>'+(ATM&&ATSEL==i&&o?'<div class="lb" style="font-size:12px">Drag it on the page preview · size</div><input type="range" min="10" max="95" value="'+Math.round(o.w*100)+'" oninput="atSz(this.value)">':'')});
-    h+=FMAT.length?'<div class="lb" style="font-size:12px">'+(ATID?'Printed at real ID size, front above back, two per page. Pages are added after the memo in the PDF.':(FMAT.length==1?'1 document: fills its own page.':'Two documents share one page, laid out automatically (stacked or side by side, kept upright). Pages are added after the memo in the PDF.'))+' Not saved in the app - attach them before you save the PDF.</div>':'<div class="lb" style="font-size:12px">Take a photo or pick a scan. Not saved in the app - attach them before you save the PDF.</div>'}
+    h+=FMAT.length?'<div class="lb" style="font-size:12px">'+(ATID?'Printed at real ID size, front above back, two per page. Pages are added after the memo in the PDF.':(FMAT.length==1?'1 document: fills its own page.':'Two documents share one page, laid out automatically (stacked or side by side, kept upright). Pages are added after the memo in the PDF.'))+' Saved with the form.</div>':'<div class="lb" style="font-size:12px">Take a photo or pick a scan. Saved with the form.</div>'}
   if(t=='adv'){h+=fmF('fn_period','Period (الفترة)',v.period,'text','',d)+fmF('fn_to','To (السيد رئيس ...)',v.to,'text','',d)+fmF('fn_greet','Greeting (تحية طيبة وبعد)',v.greet,'text','',d)+fmF('fn_body','Intro line (optional)',v.body,'text','',d)+fmF('fn_end','Closing (ولكم وافر ...)',v.end,'text','',d);
     var on=(v.rows||[]).filter(function(q){return !(v.off||{})[q.id]}).length;
     h+='<div class="lb" style="font-size:12px;margin-top:10px">Untick anyone who does not need an advance · '+on+' / '+(v.rows||[]).length+' selected</div>';
