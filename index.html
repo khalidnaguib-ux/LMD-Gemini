@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v76</title>
+<title>LMD Gemini v77</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -308,14 +308,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v76</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v77</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v76</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v77</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -605,13 +605,20 @@ $("sh").onclick=function(e){
   if(a=="m_sig"){sgOpen(false);return}
   if(a=="m_del"){if(!b.dataset.cf){b.dataset.cf="1";b.textContent="Tap again to delete";b.classList.add("armed");var b0=b,t0=b.dataset.tr?"🗑 Delete":"🗑 Delete draft";setTimeout(function(){if(b0&&b0.dataset.cf){delete b0.dataset.cf;b0.textContent=t0;b0.classList.remove("armed")}},4000);return}var dh=String(b.dataset.h),tr0=!!b.dataset.tr;RO.fm=(RO.fm||[]).filter(function(q){return String(q.h)!==dh});saveRO();if(FM&&String(FM.h)===dh)FM=null;try{render();dashRender()}catch(e){}if(tr0){trOpen();err("Deleted - its effect is removed","#2f9e5b",2500)}else{fmHome(SID);err("Draft deleted","#2f9e5b",2000)}return}
   if(a=="at_add"){$("atin").click();return}
-  if(a=="at_x"){FMAT.splice(+b.dataset.i,1);fmEdit();return}
-  if(a=="at_clr"){FMAT=[];fmEdit();return}
+  if(a=="at_x"){var xi=+b.dataset.i;FMAT.splice(xi,1);if(FM.v.atl){FM.v.atl.splice(xi,1);atCompact()}if(ATSEL==xi){ATM=false;ATSEL=null}else if(ATSEL>xi)ATSEL--;atRec();fmEdit();return}
+  if(a=="at_clr"){FMAT=[];delete FM.v.atl;ATM=false;ATSEL=null;atRec();fmEdit();return}
+  if(a=="at_mv"){var mi=+b.dataset.i;atL();if(ATM&&ATSEL==mi){ATM=false}else{ATM=true;ATSEL=mi;ESM=false;IDM=false}fmEdit();return}
+  if(a=="at_pm"){var L1=atL(),o1=L1[+b.dataset.i];o1.p=Math.max(0,o1.p+(+b.dataset.d));atCompact();atRec();fmEdit();return}
+  if(a=="at_rot"){var L2=atL(),o2=L2[+b.dataset.i];o2.r=o2.r?0:1;atRec();fmEdit();return}
+  if(a=="at_ord"){var i3=+b.dataset.i,j3=i3+(+b.dataset.d);if(j3<0||j3>=FMAT.length)return;var L3=atL(),t3=FMAT[i3];FMAT[i3]=FMAT[j3];FMAT[j3]=t3;t3=L3[i3];L3[i3]=L3[j3];L3[j3]=t3;if(ATSEL==i3)ATSEL=j3;else if(ATSEL==j3)ATSEL=i3;atRec();fmEdit();return}
+  if(a=="fm_create"){clearTimeout(FMT);if(FM&&FM.h!=null)fmRec(FM.st);FM=null;ESM=false;IDM=false;ATM=false;fxRender();return}
+  if(a=="tb_id"){if(!fmWho()){err('Choose the employee first (Choose employee, in the memo)');return}fmCd({checked:!FM.v.cd});fmEdit();return}
+  if(a=="tb_mv"){tbMv();return}
   if(a=="id_f"||a=="id_b"){IDS=a=="id_f"?"f":"b";$("idin").click();return}
   if(a=="id_x"){FMID={f:null,b:null};fmEdit();return}
   if(a=="e_open"){ESR=true;sgOpen(false);return}
-  if(a=="e_mv"){ESM=!ESM;if(ESM)IDM=false;fmEdit();return}
-  if(a=="id_mv"){IDM=!IDM;if(IDM)ESM=false;fmEdit();return}
+  if(a=="e_mv"){ESM=!ESM;if(ESM){IDM=false;ATM=false}fmEdit();return}
+  if(a=="id_mv"){IDM=!IDM;if(IDM){ESM=false;ATM=false}fmEdit();return}
   if(a=="e_rm"){delete FM.v.esig;FMES=null;fmRec(FM.st);fmEdit();return}
   if(a=="m_ok"){if(!mySig()){sgOpen(true);return}if(FM.t=='lv'&&lvOver()&&!FM.ov){FM.ov=1;err('Over the balance or not eligible - tap Approve again to confirm','#d2691e',4500);return}FM.st="signed";fmRec("signed");if(FM.t=='lv')lvApply();fmEdit();return}
   if(a=="fx_all"||a=="fx_none"){FX.off={};if(a=="fx_none")fxList().forEach(function(q){FX.off[q.id]=1});fxRender();return}
@@ -2009,7 +2016,7 @@ function fmEsBind(){var im=$('fmimg');if(!im)return;var mode=IDM&&FM.v.cd?'i':(E
   im.onpointerup=im.onpointercancel=function(){if(dn){dn=false;fmRender();fmRec(FM.st)}}}
 function atLoad(fl){var a=Array.prototype.slice.call(fl||[]);if(!a.length)return;
   Promise.all(a.map(function(f){return shrink(f).then(function(b){return new Promise(function(ok){var im=new Image();im.onload=function(){ok(im)};im.onerror=function(){ok(null)};im.src=URL.createObjectURL(b)})},function(){return null})})).then(function(r){
-    var g=r.filter(function(q){return q&&q.naturalWidth});if(g.length<a.length)err('Could not read '+(a.length-g.length)+' photo(s)');FMAT=FMAT.concat(g).slice(0,12);fmEdit()})}
+    var g=r.filter(function(q){return q&&q.naturalWidth});if(g.length<a.length)err('Could not read '+(a.length-g.length)+' photo(s)');FMAT=FMAT.concat(g).slice(0,12);atGrow();atRec();fmEdit()})}
 function atFit(im,w,h,nr){var iw=im.naturalWidth,ih=im.naturalHeight,k1=Math.min(w/iw,h/ih),k2=Math.min(w/ih,h/iw);return !nr&&k2>k1*1.05?{k:k2,r:1,w:ih*k2,h:iw*k2}:{k:k1,r:0,w:iw*k1,h:ih*k1}}
 function atDraw(x,im,sx,sy,sw,sh,nr){var f=atFit(im,sw,sh,nr),cx=sx+sw/2,cy=sy+sh/2;x.save();x.translate(cx,cy);if(f.r)x.rotate(Math.PI/2);x.drawImage(im,-im.naturalWidth*f.k/2,-im.naturalHeight*f.k/2,im.naturalWidth*f.k,im.naturalHeight*f.k);x.restore();x.strokeStyle='#999';x.lineWidth=2;x.strokeRect(cx-f.w/2,cy-f.h/2,f.w,f.h)}
 var ATID=true;
@@ -2021,16 +2028,49 @@ function atPage(ims){var W=1240,H=1754,m=70,g=40,cv=document.createElement('canv
     if(A>=B){atDraw(x,ims[0],m,m,sw,sh,1);atDraw(x,ims[1],m,m+sh+g,sw,sh,1)}
     else{atDraw(x,ims[0],W-m-pw,m,pw,ph,1);atDraw(x,ims[1],m,m,pw,ph,1)}}
   return cv}
-function atPagesOf(A){var p=[],i;for(i=0;i<A.length;i+=2)p.push(atPage(A.slice(i,i+2)));return p}
+function atPagesOf(A,L){var p=[],i;
+  if(L&&A.length&&L.length==A.length){var mx=-1;L.forEach(function(o){if(o.p>mx)mx=o.p});for(i=0;i<=mx;i++)if(L.some(function(o){return o.p==i}))p.push(atPageX(A,L,i));return p}
+  for(i=0;i<A.length;i+=2)p.push(atPage(A.slice(i,i+2)));return p}
+function atExpl(A){var L=[],W=1240,H=1754,m=70,g=40,i,pg=0;
+  for(i=0;i<A.length;i+=2){var ims=A.slice(i,i+2);
+    if(ATID){var IW=505,IH=319;ims.forEach(function(im,j){var f=atFit(im,IW,IH,0);L.push({p:pg,cx:.5,cy:(150+j*(IH+70)+IH/2)/H,w:f.w/W,r:f.r})})}
+    else if(ims.length==1){var f=atFit(ims[0],W-2*m,H-2*m,0);L.push({p:pg,cx:.5,cy:.5,w:f.w/W,r:f.r})}
+    else{var sw=W-2*m,sh=(H-2*m-g)/2,pw=(W-2*m-g)/2,ph=H-2*m,Aa=0,B=0,f0,f1;
+      ims.forEach(function(im){var a=atFit(im,sw,sh,1),b=atFit(im,pw,ph,1);Aa+=a.w*a.h;B+=b.w*b.h});
+      if(Aa>=B){f0=atFit(ims[0],sw,sh,1);f1=atFit(ims[1],sw,sh,1);L.push({p:pg,cx:.5,cy:(m+sh/2)/H,w:f0.w/W,r:0},{p:pg,cx:.5,cy:(m+sh+g+sh/2)/H,w:f1.w/W,r:0})}
+      else{f0=atFit(ims[0],pw,ph,1);f1=atFit(ims[1],pw,ph,1);L.push({p:pg,cx:(W-m-pw/2)/W,cy:.5,w:f0.w/W,r:0},{p:pg,cx:(m+pw/2)/W,cy:.5,w:f1.w/W,r:0})}}
+    pg++}
+  return L}
+function atPageX(A,L,p){var W=1240,H=1754,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  A.forEach(function(im,i){var o=L[i];if(!o||o.p!=p||!im.naturalWidth)return;var iw=im.naturalWidth,ih=im.naturalHeight,wp=o.w*W,k=o.r?wp/ih:wp/iw,cx=o.cx*W,cy=o.cy*H;x.save();x.translate(cx,cy);if(o.r)x.rotate(Math.PI/2);x.drawImage(im,-iw*k/2,-ih*k/2,iw*k,ih*k);x.restore();var dw=o.r?ih*k:iw*k,dh=o.r?iw*k:ih*k;x.strokeStyle='#999';x.lineWidth=2;x.strokeRect(cx-dw/2,cy-dh/2,dw,dh)});return cv}
+var ATM=false,ATSEL=null;
+function atL(){if(!FM.v.atl||FM.v.atl.length!=FMAT.length)FM.v.atl=atExpl(FMAT);return FM.v.atl}
+function atRec(){if(FM&&FM.h!=null){clearTimeout(FMT);FMT=setTimeout(function(){fmRec(FM.st)},600)}}
+function atCompact(){var L=FM.v.atl;if(!L)return;var u=[];L.forEach(function(o){if(u.indexOf(o.p)<0)u.push(o.p)});u.sort(function(a,b){return a-b});L.forEach(function(o){o.p=u.indexOf(o.p)})}
+function atGrow(){var L=FM&&FM.v.atl;if(!L)return;while(L.length<FMAT.length){var im=FMAT[L.length],f=atFit(im,1100,1600,0),mx=-1;L.forEach(function(o){if(o.p>mx)mx=o.p});L.push({p:mx+1,cx:.5,cy:.5,w:f.w/1240,r:f.r})}}
+function atSz(v){var L=atL(),o=L[ATSEL];if(!o)return;o.w=Math.max(.1,Math.min(.95,+v/100));var im=document.querySelector('#fmatp img[data-pg="'+o.p+'"]');if(im)im.src=atPageX(FMAT,L,o.p).toDataURL('image/jpeg',.5);atRec()}
+function atBind(){var p=$('fmatp');if(!p||!FM)return;var L=FM.v.atl;p.querySelectorAll('img').forEach(function(im){im.style.touchAction='';im.style.outline='';im.onpointerdown=im.onpointermove=im.onpointerup=im.onpointercancel=null;
+    if(!ATM||ATSEL==null||!L||L.length!=FMAT.length||!L[ATSEL]||String(L[ATSEL].p)!==im.dataset.pg)return;
+    im.style.touchAction='none';im.style.outline='3px solid #2563eb';var dn=false;
+    function mv(e){var r=im.getBoundingClientRect(),o=L[ATSEL];o.cx=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));o.cy=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));im.src=atPageX(FMAT,L,o.p).toDataURL('image/jpeg',.5)}
+    im.onpointerdown=function(e){dn=true;if(im.setPointerCapture)im.setPointerCapture(e.pointerId);mv(e);e.preventDefault()};
+    im.onpointermove=function(e){if(dn){mv(e);e.preventDefault()}};
+    im.onpointerup=im.onpointercancel=function(){if(dn){dn=false;atRec()}}})}
+function tbMv(){var v=FM.v,it=[];if(v.esig)it.push(['s']);if(fmWho()&&v.cd)it.push(['i']);FMAT.forEach(function(_,i){it.push(['a',i])});
+  var cur=ESM?it.findIndex(function(q){return q[0]=='s'}):IDM?it.findIndex(function(q){return q[0]=='i'}):ATM?it.findIndex(function(q){return q[0]=='a'&&q[1]==ATSEL}):-1,nx=cur+1;
+  ESM=false;IDM=false;ATM=false;if(nx<it.length){var q=it[nx];if(q[0]=='s')ESM=true;else if(q[0]=='i')IDM=true;else{atL();ATM=true;ATSEL=q[1]}}else if(!it.length)err('Nothing to move yet: add a signature, an ID card or a document');fmEdit()}
+function tbHtml(){var t=FM.t,lab=ESM?'Signature':IDM?'ID card':ATM?'Doc '+(ATSEL+1):'Move',b=function(a,x,e){return'<button data-a="'+a+'" style="padding:6px 10px;white-space:nowrap">'+x+'</button>'};
+  return'<div style="position:sticky;top:0;z-index:6;background:var(--bg);padding:6px 0;margin:0 0 6px;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--bd)">'+b('fm_create','← Create')+(t=='adv'?'':b('tb_id','🪪 ID')+b('at_add','📎 Attach')+b('e_open','✍ Sign')+b('tb_mv','✥ '+lab))+'</div>'}
+
 var FMCD=[],FMCDid=null,FMCDo=null;
-function fmAtCvs(){return atPagesOf(FMAT)}
+function fmAtCvs(){return atPagesOf(FMAT,FM&&FM.v&&FM.v.atl)}
 var FMCDB=null,IDM=false;
 function fmWho(){var v=FM.v;if(FM.t=='memo'){if(v.about!='نعم')return'';return v.pid||(FM.id!='m1'?FM.id:'')}return FM.id=='m1'?'':FM.id}
 function fmIdImg(){if(FMCDB)return FMCDB;return FM&&FM.v&&FM.v.cd&&FMCDo==fmWho()&&FMCD[0]&&FMCD[0].naturalWidth?FMCD[0]:null}
 function fmCdLoad(id){FMCDid=id;docsGet(id).then(function(a){return Promise.all(a.map(function(u){return new Promise(function(ok){var im=new Image();im.onload=function(){ok(im)};im.onerror=function(){ok(null)};im.src=u})}))}).then(function(r){if(FMCDid!=id)return;FMCD=r.filter(Boolean);FMCDo=id;if(FM&&fmWho()==id)fmRender()})}
 function fmCd(e){FM.v.cd=e.checked?1:0;if(e.checked&&fmWho())fmCdLoad(fmWho());fmRender();if(FM.h!=null){clearTimeout(FMT);FMT=setTimeout(function(){fmRec(FM.st)},800)}}
 function idLoad(f){if(!f)return;shrink(f).then(function(b){var im=new Image();im.onload=function(){FMID[IDS]=im;fmEdit()};im.onerror=function(){err("Could not read the photo")};im.src=URL.createObjectURL(b)},function(){err("Could not read the photo")})}
-function fmSigLoad(){ESM=false;IDM=false;FMID={f:null,b:null};FMAT=[];fmEsLoad();var s=mySig();if(!s){FMSI=null;return}FMSI=new Image();FMSI.onload=function(){if(FM)fmRender()};FMSI.src=s}
+function fmSigLoad(){ESM=false;IDM=false;ATM=false;ATSEL=null;if(FM&&FM.v)delete FM.v.atl;FMID={f:null,b:null};FMAT=[];fmEsLoad();var s=mySig();if(!s){FMSI=null;return}FMSI=new Image();FMSI.onload=function(){if(FM)fmRender()};FMSI.src=s}
 function fmVals(){
   var v=FM.v,t=fmISO(new Date());
   return{DATE_D:fmDMY(t,'-'),DATE_S:fmMon(t),TODAY:fmDT(t),NAME:v.name||'',CODE:v.code||'',SHIFT:v.shift||'',DAYNAME:fmDay(v.date),DT:fmDT(v.date),MAXD:v.maxd||'1',REASONP:v.reason?' وذلك '+v.reason:'',ROLE:v.role?v.role+' / ':'',CLR:fmDT(v.date),REASONB:v.reason?' بسبب '+v.reason:'',ROLEL:fmRoleL(v.role),CODEP:v.code?' - كود '+v.code:'',ROLEW:v.role?v.role+' ':'',LAST:fmDMY(v.date,'/')}}
@@ -2165,7 +2205,7 @@ function fmText(){return fmName(FM.t)+(FM.t=='memo'||FM.t=='adv'?'':' - '+FM.v.n
 function fmRender(){
   if(!FM)return;var li=$('lvi');if(li&&FM.t=='lv')li.innerHTML=lvInfo();var cv=fmDraw();cv.toBlob(function(b){FMB=b},'image/png');
   var i=$('fmimg');if(i)i.src=cv.toDataURL('image/jpeg',0.85);
-  var a=$('fmwa');if(a)a.href='https://wa.me/'+waN(fmNum())+'?text='+encodeURIComponent(fmText());var cn=$('fmcdn');if(cn)cn.textContent=FM.v&&FM.v.cd?(FMCDo==fmWho()?'('+FMCD.length+' found)':'(loading…)'):'';var ap=$('fmatp');if(ap){ap.innerHTML=FM.t!='adv'?fmAtCvs().map(function(c){return'<img alt="" style="width:100%;margin-top:8px;border:1px solid var(--bd);border-radius:6px;background:#fff" src="'+c.toDataURL('image/jpeg',0.6)+'">'}).join(''):''}return cv}
+  var a=$('fmwa');if(a)a.href='https://wa.me/'+waN(fmNum())+'?text='+encodeURIComponent(fmText());var cn=$('fmcdn');if(cn)cn.textContent=FM.v&&FM.v.cd?(FMCDo==fmWho()?'('+FMCD.length+' found)':'(loading…)'):'';var ap=$('fmatp');if(ap){ap.innerHTML=FM.t!='adv'?fmAtCvs().map(function(c,i){return'<img data-pg="'+i+'" alt="" style="width:100%;margin-top:8px;border:1px solid var(--bd);border-radius:6px;background:#fff" src="'+c.toDataURL('image/jpeg',0.6)+'">'}).join(''):''}atBind();return cv}
 function fmRec(s){
   RO.fm=RO.fm||[];var e=null;RO.fm.forEach(function(q){if(q.h==FM.h)e=q});
   if(!e){e={h:FM.h||Date.now(),i:FM.id,t:FM.t,d:fmISO(new Date()),s:s,v:FM.v};RO.fm.push(e);FM.h=e.h;if(RO.fm.length>400)RO.fm.shift()}
@@ -2258,7 +2298,7 @@ function mePick(v,d){var G2={'':[0,1,2,3],'المدير':[0],'المشرف ال�
   return'<label class="lb" style="display:block;margin-top:8px;font-size:12px">Choose employee ('+n+') - fills name and code<select id="fn_pick"'+(d?' disabled':'')+' dir="auto" onchange="mePicked(this.value)" style="width:100%;padding:10px;margin-top:4px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px">'+o+'</select></label>'}
 function mePicked(id){if(!id)return;var L=lay(),gi=-1;L.forEach(function(g,i){g[1].forEach(function(p){if(p[3]==id)gi=i})});var c=RO.c[id]||{},p=pinfo(id);FM.v.pid=id;if(FM.v.nidOn)FM.v.nid=c.i||'';if(FM.v.cd)fmCdLoad(id);FM.v.name=c.fn||(p?p[0][0]:'');FM.v.code=c.k||'';if(!FM.v.role||['المدير','المشرف العام','المشرف','الفرد','الحارسة'].indexOf(FM.v.role)<0||true){if(gi==0&&FM.v.role!='المشرف العام')FM.v.role='المدير';else if(gi==1)FM.v.role='المشرف';else if(gi>1&&FM.v.role!='الحارسة')FM.v.role='الفرد'}fmEdit();if(FM.h!=null){clearTimeout(FMT);FMT=setTimeout(function(){fmRec(FM.st)},800)}}
 function fmEdit(){
-  var v=FM.v,t=FM.t,d=FM.st=='signed',h='<b>'+esc(fmName(t))+'</b> <span class="lb">· '+(d?(t=='trf'?'Ready ✔':'Approved ✔'):'Draft')+'</span>';
+  var v=FM.v,t=FM.t,d=FM.st=='signed',h=tbHtml()+'<b>'+esc(fmName(t))+'</b> <span class="lb">· '+(d?(t=='trf'?'Ready ✔':'Approved ✔'):'Draft')+'</span>';
   if(t=='memo'&&!d){var mt=(RO.f||{}).mt||[];h+='<div class="rr"><select id="fn_tpl" style="flex:1;padding:8px" onchange="mtLoad(this.value)"><option value="">Load a saved template…</option>'+mt.map(function(q,i){return'<option value="'+i+'"'+(FM.tp===i?' selected':'')+'>'+esc(q.n)+'</option>'}).join('')+'</select>'+(FM.tp!=null?'<button data-a="mtdel">Delete</button>':'')+'</div>'}
   if(t=='memo')h+=fmF('fn_to','To (السيد رئيس ...)',v.to,'text','',d)+fmF('fn_greet','Greeting (تحية طيبة وبعد)',v.greet,'text','',d)+fmS('fn_about','About a specific employee? (مخصصة لموظف)',v.about||'لا',['لا','نعم'],d).replace('onchange="fmIn()"','onchange="fmIn();fmEdit()"');
   if(t=='memo'&&v.about=='نعم')h+=fmS('fn_role','Role (الوظيفة)',v.role,['','المدير','المشرف العام','المشرف','الفرد','الحارسة'],d).replace('onchange="fmIn()"','onchange="fmIn();fmEdit()"')+mePick(v,d);
@@ -2277,7 +2317,8 @@ function fmEdit(){
   if(t=='trf')h+=fmF('fn_nid','National ID',v.nid,'text','inputmode="numeric"',d)+fmF('fn_from','From site',v.from,'text','',d)+fmF('fn_to','To site',v.to,'text','',d)+fmF('fn_hrs','Working hours',v.hrs,'text','',d)+fmF('fn_sal','Salary',v.sal,'text','',d)+fmF('fn_date','Date',v.date,'date','',d);
   if(t=='memo')h+='<label class="lb" style="display:block;margin-top:8px;font-size:12px">Content (المحتوى)<textarea id="fn_body" dir="auto" '+(d?'disabled ':'')+'oninput="fmIn()" style="width:100%;min-height:170px;padding:10px;margin-top:4px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px;box-sizing:border-box">'+esc(v.body||'')+'</textarea></label>'+fmF('fn_end','Closing (ولكم وافر ...)',v.end,'text','',d)+(d?'':'<div class="rr"><input id="mtn" placeholder="Template name" dir="auto" style="flex:1"><button data-a="mtsave">Save as template</button></div>');
   if(t!='adv'){h+='<div class="lb" style="font-size:12px;margin-top:12px">Attach documents (مرفقات) - scan or photo</div><div class="bar"><button data-a="at_add">📎 Add document</button>'+(FMAT.length?'<button data-a="at_clr">Remove all</button>':'')+'</div><input id="atin" type="file" accept="image/*" multiple hidden>'+'<label class="rr" style="cursor:pointer"><span><input type="checkbox" '+(ATID?'checked ':'')+'onchange="ATID=this.checked;fmRender()"> Print documents at real ID size (85.6 × 54 mm)</span></label>';
-    FMAT.forEach(function(im,i){h+='<div class="rr"><span>📄 Document '+(i+1)+'</span><button data-a="at_x" data-i="'+i+'" style="padding:4px 10px">🗑</button></div>'});
+    FMAT.forEach(function(im,i){var o=FM.v.atl&&FM.v.atl.length==FMAT.length?FM.v.atl[i]:null,bt=function(a,x,dd){return'<button data-a="'+a+'" data-i="'+i+'"'+(dd?' data-d="'+dd+'"':'')+' style="padding:4px 10px">'+x+'</button>'};
+      h+='<div class="rr" style="flex-wrap:wrap;gap:6px"><span style="flex:1;min-width:110px">📄 Document '+(i+1)+(o?' · page '+(o.p+1):'')+'</span>'+bt('at_mv',ATM&&ATSEL==i?'✔ Done':'✥ Move')+bt('at_pm','◀ page','-1')+bt('at_pm','page ▶','1')+bt('at_rot','⟳')+bt('at_ord','▲','-1')+bt('at_ord','▼','1')+bt('at_x','🗑')+'</div>'+(ATM&&ATSEL==i&&o?'<div class="lb" style="font-size:12px">Drag on the page below · size</div><input type="range" min="10" max="95" value="'+Math.round(o.w*100)+'" oninput="atSz(this.value)">':'')});
     h+=FMAT.length?'<div class="lb" style="font-size:12px">'+(ATID?'Printed at real ID size, front above back, two per page. Pages are added after the memo in the PDF.':(FMAT.length==1?'1 document: fills its own page.':'Two documents share one page, laid out automatically (stacked or side by side, kept upright). Pages are added after the memo in the PDF.'))+' Not saved in the app - attach them before you save the PDF.</div>':'<div class="lb" style="font-size:12px">Take a photo or pick a scan. Not saved in the app - attach them before you save the PDF.</div>'}
   if(t=='adv'){h+=fmF('fn_period','Period (الفترة)',v.period,'text','',d)+fmF('fn_to','To (السيد رئيس ...)',v.to,'text','',d)+fmF('fn_greet','Greeting (تحية طيبة وبعد)',v.greet,'text','',d)+fmF('fn_body','Intro line (optional)',v.body,'text','',d)+fmF('fn_end','Closing (ولكم وافر ...)',v.end,'text','',d);
     var on=(v.rows||[]).filter(function(q){return !(v.off||{})[q.id]}).length;
