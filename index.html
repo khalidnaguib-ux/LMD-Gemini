@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v88</title>
+<title>LMD Gemini v89</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -308,14 +308,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v88</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v89</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v88</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v89</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -1932,6 +1932,44 @@ function slNote(){var a=Object.assign({},(RO.f||{}).sealN);a[mmK()]={d:$('sld').
 function slSeal(){var R=MM.res;if(!R)return;if(!confirm('Seal '+MMN[MM.m]+' '+MM.y+'? The numbers and notes of this month will be locked.'))return;slNote();
   var cfg=mmCfg(),a=Object.assign({},(RO.f||{}).seal);a[mmK()]={at:new Date().toISOString(),rows:slRows(R),pen:cfg.pen||'',pen2:cfg.pen2||'',add:cfg.add||[],sg:mmSg().map(function(q){return q[0]})};RO.f=Object.assign({},RO.f,{seal:a});saveRO();err('Month sealed','#2f9e5b',2500);slShow()}
 function slUnseal(){if(!confirm('Unseal '+MMN[MM.m]+' '+MM.y+'? The numbers can be changed again.'))return;var a=Object.assign({},(RO.f||{}).seal);delete a[mmK()];RO.f=Object.assign({},RO.f,{seal:a});saveRO();slShow()}
+/* ===== Archive profile (v89): year view, month page, guard history, send a copy. Read-only; changes no data. ===== */
+var AP={y:0,g:null,t:null};
+function apMon(m){return new Date(2000,m,1).toLocaleString('en-GB',{month:'long'})}
+function apOpen(){if(!AP.y){AP.y=bizNow().getFullYear()}apShow()}
+function apNav(d){AP.y+=d;apShow()}
+function apShow(){var f=RO.f||{},sl=f.seal||{},h='<b>🗄 Archive profile</b><div class="lb" style="font-size:12px;margin:6px 0">One place for finished months. The year view lists each calendar month with its sealed numbers. Tap a month to open its page (numbers as sent, sent date, notes). Guard history shows, for one person, how many days of each code he had in every pay period (26th to 25th). Send a copy shares a short text of what you are looking at through the phone share sheet. This page only reads; it never changes data.</div>'
+  +'<div class="bar"><button onclick="apNav(-1)">‹</button><b style="flex:1;text-align:center">'+AP.y+'</b><button onclick="apNav(1)">›</button></div>';
+  for(var m=0;m<12;m++){var k=AP.y+'-'+pad(m+1),S=sl[k],t=null;if(S){t=[0,0,0,0];S.rows.forEach(function(q){t[0]+=q[1];t[1]+=q[2];t[2]+=q[5];t[3]+=q[6]})}
+    h+='<div class="rr" style="cursor:pointer" onclick="apMonth('+m+')"><span>'+(S?'🔒 ':'○ ')+apMon(m)+'</span><span>'+(S?'☀️ '+t[0]+' · 🌙 '+t[1]:'not sealed')+'</span></div>'}
+  h+='<div class="bar"><button onclick="apGuards()">👤 Guard history</button><button onclick="slOpen()">📦 Month seal</button><button data-a="x">Close</button></div>';
+  sheet(h)}
+function apMonthText(m){var f=RO.f||{},k=AP.y+'-'+pad(m+1),S=(f.seal||{})[k],N=(f.sealN||{})[k]||{};if(!S)return apMon(m)+' '+AP.y+': not sealed';
+  var t=[0,0,0,0,0,0,0,0];S.rows.forEach(function(q){t[0]+=q[1];t[1]+=q[2];t[2]+=q[3];t[3]+=q[4];t[4]+=q[5];t[5]+=q[6];t[6]+=q[7];t[7]+=q[8]});
+  return apMon(m)+' '+AP.y+' (sealed '+new Date(S.at).toLocaleDateString('en-GB')+')\nLMD guards as sent: Day '+t[0]+' · Night '+t[1]+'\nLMD guards as calculated: Day '+t[2]+' · Night '+t[3]+'\nLMS: Day '+t[4]+' · Night '+t[5]+'\nASSC reports: Day '+t[6]+' · Night '+t[7]+'\nSent on: '+(N.d||'—')+(N.h?' ('+N.h+')':'')+(N.n?'\nNotes: '+N.n:'')}
+function apMonth(m){AP.t=apMonthText(m);var f=RO.f||{},k=AP.y+'-'+pad(m+1),S=(f.seal||{})[k],N=(f.sealN||{})[k]||{},h='<b>🗄 '+apMon(m)+' '+AP.y+'</b>';
+  if(!S){h+='<div class="lb" style="margin:8px 0">Not sealed yet.</div><div class="bar"><button onclick="apShow()">‹ Back</button><button onclick="MM.y='+AP.y+';MM.m='+m+';slShow()">📦 Open Month seal</button></div>';sheet(h);return}
+  var t=[0,0,0,0,0,0,0,0],days=0;S.rows.forEach(function(q){days++;for(var i=0;i<8;i++)t[i]+=q[i+1]});
+  var row=function(l,a,b){return '<div class="rr"><span>'+l+'</span><span>☀️ '+a+' · 🌙 '+b+'</span></div>'};
+  h+='<div class="di aw" style="display:block;background:#dcfce7;color:#14532d;margin-top:8px">🔒 Sealed on '+new Date(S.at).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+'</div>'
+   +row('LMD guards (as sent)',t[0],t[1])+row('LMD guards (as calculated)',t[2],t[3])+row('LMS store guards',t[4],t[5])+row('ASSC daily reports',t[6],t[7])
+   +'<div class="lb" style="margin-top:4px">'+days+' day(s) with attendance</div>'
+   +'<div class="rr"><span>Sent to LMD on</span><b>'+esc(N.d||'—')+'</b></div>'+(N.h?'<div class="rr"><span>How</span><b>'+esc(N.h)+'</b></div>':'')
+   +'<div class="rr"><span>LMD Monthly PDF saved</span><b>'+(((f.mmd||{})[k])?'✓':'○')+'</b></div>'
+   +(N.n?'<div class="lb" style="margin:6px 0;font-size:13px">📝 '+esc(N.n)+'</div>':'');
+  h+='<div class="bar"><button onclick="apShow()">‹ Back</button><button onclick="apSend()">📤 Send a copy</button></div>';sheet(h)}
+function apSend(){var t=AP.t||'';if(!t)return;if(navigator.share){navigator.share({title:'LMD archive',text:t}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){err('Copied. Paste it where you need it','#2f9e5b',2500)},function(){err('Could not copy')})}else err('Sharing is not available here')}
+function apGuards(){var h='<b>👤 Guard history</b><div class="lb" style="font-size:12px;margin:6px 0">Pick a person to see how many days of each code he had in every pay period of '+AP.y+'. A pay period runs from the 26th of the month before to the 25th and is named by the month it ends in.</div>';
+  lay().forEach(function(g){if(!g[1].length)return;h+='<div class="lb" style="margin-top:8px;font-weight:bold">'+esc(g[0])+'</div>';g[1].forEach(function(p){h+='<div class="rr" style="cursor:pointer" onclick="apG(\''+p[3]+'\')"><span>'+esc(p[0])+'</span><span>›</span></div>'})});
+  h+='<div class="bar"><button onclick="apShow()">‹ Back</button></div>';sheet(h)}
+function apG(id){AP.g=id;var i=pinfo(id),nmx=i?i[0][0]:'';sheet('<b>👤 '+esc(nmx)+' · '+AP.y+'</b><div id="apg" style="margin-top:8px">Loading…</div><div class="bar"><button onclick="apGuards()">‹ Back</button><button onclick="apSend()">📤 Send a copy</button></div>');
+  var ps=[];for(var m=1;m<=12;m++)ps.push(AP.y+'-'+pad(m));
+  Promise.all(ps.map(function(p){if(p==pid())return Promise.resolve(cells);return DB.collection('data/users/'+UID).doc('p-'+p).get().then(function(s){return s.exists?((s.data()||{}).c||{}):{}},function(){return{}})})).then(function(all){if(AP.g!=id)return;
+    var h='',tx=nmx+' · '+AP.y,tot={};all.forEach(function(c,j){var cnt={},n=0;Object.keys(c).forEach(function(q){if(q.indexOf(id+'_')!=0)return;var v=c[q];if(!v)return;cnt[v]=(cnt[v]||0)+1;n++;tot[v]=(tot[v]||0)+1});
+      if(!n)return;var s=Object.keys(cnt).sort().map(function(v){return v+' '+cnt[v]}).join(' · ');h+='<div class="rr" style="flex-wrap:wrap"><span>'+apMon(j)+'</span><span style="font-size:13px">'+s+'</span></div>';tx+='\n'+apMon(j)+': '+s});
+    var ts=Object.keys(tot).sort().map(function(v){return v+' '+tot[v]}).join(' · ');
+    if(!h)h='<div class="lb">No attendance recorded in '+AP.y+'.</div>';else{h+='<div class="rr" style="font-weight:bold;flex-wrap:wrap"><span>Year</span><span style="font-size:13px">'+ts+'</span></div>';tx+='\nYear: '+ts}
+    AP.t=tx;var e=$('apg');if(e)e.innerHTML=h})}
 function acRow(r,sd){var q=r.s[sd];var g=q.land-(q.add||0);return[q.asc,g,q.st,q.asc-g-q.st]}
 function acTot(R){var t={d:[0,0,0,0],n:[0,0,0,0]};R.rows.forEach(function(r){if(!r.has)return;['d','n'].forEach(function(sd){acRow(r,sd).forEach(function(v,i){t[sd][i]+=v})})});return t}
 function acHtml(R){var t=acTot(R),th='border-bottom:1px solid #8886;padding:4px 2px',h='<table style="width:100%;border-collapse:collapse;font-size:12px;text-align:center"><tr><th></th><th colspan="4">☀️ Day</th><th colspan="4">🌙 Night</th></tr><tr class="lb"><th style="'+th+'">Date</th>';
@@ -3120,7 +3158,7 @@ function supRemind(sh){var e=emps().filter(function(x){return x.g==1&&x.s==sh})[
 function fzCan(p){return key(bizNow())>=p+'-25'}
 function fzOpen(p){p=p||pid();var on=((RO.f||{}).fz||{})[p],e=fzCan(p);sheet('<b>Freeze month · '+p+'</b><div class="lb" style="font-size:12px;margin-top:6px">'+(on?'This month is frozen: no code can be added, changed or cleared in it. Unfreeze only if you really need to correct something.':e?'You can freeze it now (from the 25th). Review Payroll and make the archive first. If a mark needs correcting later, unfreeze, fix it and freeze again.':'You can freeze a month from its 25th.')+'</div><div class="bar">'+(on?'<button data-a="fz0" data-p="'+p+'">🔓 Unfreeze</button>':'<button data-a="fz1" data-p="'+p+'"'+(e?'':' disabled style="opacity:.4"')+'>🔒 Freeze this month</button>')+'<button data-a="x">Close</button></div>')}
 function fzDue(){var b=bizNow(),d=b.getDate(),y=b.getFullYear(),m=b.getMonth()+1;if(d>=25){}else if(d<=3){m--;if(m<1){m=12;y--}}else return null;var p=y+'-'+pad(m);return((RO.f||{}).fz||{})[p]?null:p}
-function runQ(q){if(q=='ac'){acOpen();return}if(q=='sl'){slOpen();return}if(q=='w2copy'){w2Open();return}if(q=='fz'){fzOpen();return}if(q=='cl'){clOpen();return}if(q=='cust'){custOpen();return}if(q=='restore'){if(ready)impA();return}var b=$(q);if(b)b.click()}
+function runQ(q){if(q=='ac'){acOpen();return}if(q=='sl'){slOpen();return}if(q=='ap'){apOpen();return}if(q=='w2copy'){w2Open();return}if(q=='fz'){fzOpen();return}if(q=='cl'){clOpen();return}if(q=='cust'){custOpen();return}if(q=='restore'){if(ready)impA();return}var b=$(q);if(b)b.click()}
 $('dash').addEventListener('click',function(e){
   var inf=e.target.closest('[data-info]');if(inf){inf.closest('.dcard').classList.toggle('hon');return}
   var nl=e.target.closest('[data-nl]');if(nl){nlOpen(nl.dataset.nl,nl.dataset.dk);return}
@@ -3200,7 +3238,7 @@ document.querySelector('.w').parentNode.insertBefore(gb,document.querySelector('
 gb.addEventListener('click',function(e){var t=e.target.closest('[data-m]');if(t)setRV(t.dataset.m)});
 
 /* ---------- Reports / More pages ---------- */
-var PR=[['pd','📄','Month PDF','#e11d48'],['p2','⏱','Overtime PDF','#f59e0b'],['mm','📊','LMD Monthly','#2563eb'],['ac','📒','ASSC month check','#0d9488'],['sl','📦','Month seal','#9333ea'],['xl','📗','Excel','#16a34a'],['fu','📈','Follow-up','#7c3aed'],['tr','📋','Track forms','#0891b2'],['al','🗓','Landmark archive','#4f46e5'],['ar','🔒','Archive','#64748b']];
+var PR=[['pd','📄','Month PDF','#e11d48'],['p2','⏱','Overtime PDF','#f59e0b'],['mm','📊','LMD Monthly','#2563eb'],['ac','📒','ASSC month check','#0d9488'],['sl','📦','Month seal','#9333ea'],['ap','🗄','Archive profile','#0ea5e9'],['xl','📗','Excel','#16a34a'],['fu','📈','Follow-up','#7c3aed'],['tr','📋','Track forms','#0891b2'],['al','🗓','Landmark archive','#4f46e5'],['ar','🔒','Archive','#64748b']];
 var PM=[['rp','📥','Shift report','#2563eb'],['rc','📒','Roll-call','#f59e0b'],['fx','🗂','Create form','#7c3aed'],['nm','👥','Names','#0891b2'],['cb','🪪','Contacts','#16a34a'],['bk','⬇️','Backup','#2563eb'],['restore','♻️','Restore','#e11d48'],['w2copy','🪪','Copy ID scans from LMD web2','#4f46e5'],['fz','🔒','Freeze month','#b45309'],['cl','🕘','Change log','#0891b2'],['hs','📲','Home Screen','#64748b']];
 function tiles(a){return '<div class="tiles">'+a.map(function(x){return '<button data-q="'+x[0]+'" style="--tc:'+x[3]+'"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('')+'</div>'}
 $('pgr').innerHTML='<h2>Reports</h2><p class="lb">PDFs, Excel and archives for the period shown above.</p>'+tiles(PR);
