@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v82</title>
+<title>LMD Gemini v83</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -308,14 +308,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v82</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v83</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v82</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v83</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -627,6 +627,9 @@ $("sh").onclick=function(e){
   if(a=="fx_one"){fxOne();return}
   if(a=="fx_back"){fxRender();return}
   if(a=="fx_pdf"){fxPdf();return}
+  if(a=="dc_open"){dcOpen();return}
+  if(a=="dc_pdf"){dcPdf();return}
+  if(a=="dc_free"){if(!b.dataset.cf){b.dataset.cf="1";b.textContent="Tap again to delete the stored photos";b.classList.add("armed");setTimeout(function(){if(b&&b.dataset.cf){delete b.dataset.cf;b.textContent="✔ I saved it - free the space";b.classList.remove("armed")}},4000);return}dcFree();return}
   if(a=="dc_cam"){$("cdc").click();return}
   if(a=="dc_add"){$("cdg").click();return}
   if(a=="dc_rd"){idRead(SID,true);return}
@@ -2051,6 +2054,26 @@ function atSig(){return FMAT.map(function(im){return im.uid||(im.uid=Math.random
 function atUrl(im){var k=Math.min(1,1500/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement('canvas');cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);return cv.toDataURL('image/jpeg',.75)}
 function atSave(){if(!FM||FM.h==null)return;var sg=atSig();if(sg==(FM.v.atu||''))return;var id='fa'+FM.h,a=FMAT.map(atUrl);FM.v.atu=sg;DOCS[id]=a;docWrite(id,a).then(function(){st('☁ Saved','#2f9e5b')},function(){st('⚠ Documents not saved - check your connection','#d64545')})}
 function atLoad(e){var us=(e.v.atu||'').split(',').filter(Boolean);if(!us.length)return;var h=e.h;docsGet('fa'+h).then(function(a){return Promise.all(a.map(function(u,i){return new Promise(function(ok){var im=new Image();im.onload=function(){im.uid=us[i]||Math.random().toString(36).slice(2,9);ok(im)};im.onerror=function(){ok(null)};im.src=u})}))}).then(function(r){r=r.filter(Boolean);if(!FM||FM.h!=h||FMAT.length||!r.length)return;FMAT=r;if(!FM.v.atl||FM.v.atl.length!=r.length)delete FM.v.atl;fmEdit()})}
+var DC={done:0};
+function dcList(){return(RO.fm||[]).filter(function(e){return e.v&&e.v.atu})}
+function dcAge(e){var d=new Date(String(e.d||'')+'T12:00:00');return isNaN(d)?0:Math.floor((bizNow()-d)/864e5)}
+function dcOpen(){var L=dcList(),mx=0;L.forEach(function(e){mx=Math.max(mx,dcAge(e))});
+  var h='<b>Collect documents</b><div class="lb dhelp" style="font-size:12px;margin-top:6px">Photos and scans attached to forms are kept in the app for 60 days. Make one PDF of every form that has stored documents (all types together, each form followed by its documents), save it on your computer, then free the space. Nothing is deleted until you tap the last button.</div>';
+  h+=L.length?'<div class="rr" style="margin-top:10px"><span><b>'+L.length+'</b> form'+(L.length>1?'s have':' has')+' stored documents</span><span class="lb">oldest · '+mx+' days'+(mx>=60?' ⚠':'')+'</span></div>':'<div class="lb" style="padding:10px">No stored documents.</div>';
+  h+='<div class="bar"><button data-a="dc_pdf"'+(L.length?'':' disabled')+'>⬇ All documents in one PDF</button></div>';
+  if(DC.done&&L.length)h+='<div class="bar"><button data-a="dc_free">✔ I saved it - free the space</button></div>';
+  sheet(h+'<div class="bar"><button data-a="x">Close</button></div>')}
+function dcPdf(){var L=dcList().sort(function(a,b){return a.h-b.h});if(!L.length)return;if(!DL||!window.jspdf){err('PDF is not available here');return}
+  err('Preparing PDF…','#8a8a82',3000);
+  var toI=function(a){return Promise.all(a.map(function(u){return new Promise(function(ok){var im=new Image();im.onload=function(){ok(im)};im.onerror=function(){ok(null)};im.src=u})})).then(function(r){return r.filter(Boolean)})};
+  Promise.all(L.map(function(e){return Promise.all([docsGet('fa'+e.h).then(toI),e.v.cd?docsGet(e.i).then(toI):Promise.resolve([])])})).then(function(R){setTimeout(function(){
+    var doc=null,k0=[FM,FMAT,FMCDB];
+    L.forEach(function(e,n){FM={id:e.i,t:e.t,st:e.s,h:e.h,v:e.v};fmEsLoad();FMAT=R[n][0];FMCDB=R[n][1][0]||null;var cv=fmDraw(),ls=e.t=='pen',im=cv.toDataURL('image/jpeg',0.9);
+      if(!doc)doc=new window.jspdf.jsPDF({orientation:ls?'landscape':'portrait',unit:'mm',format:'a4'});else doc.addPage('a4',ls?'landscape':'portrait');doc.addImage(im,'JPEG',0,0,ls?297:210,ls?210:297);
+      atPagesOf(FMAT,e.v.atl).forEach(function(c){doc.addPage('a4','portrait');doc.addImage(c.toDataURL('image/jpeg',0.85),'JPEG',0,0,210,297)})});
+    FM=k0[0];FMAT=k0[1];FMCDB=k0[2];
+    DL.save({filename:'forms-documents-'+fmISO(new Date())+'.pdf',data:doc.output('blob')}).then(function(){DC.done=1;dcOpen()},function(e){if(!e||e.code!='declined')err('Could not save the PDF')})},600)})}
+function dcFree(){var L=dcList(),td=fmISO(new Date());L.forEach(function(e){try{docWrite('fa'+e.h,[])}catch(x){}delete DOCS['fa'+e.h];e.v.atu='';e.v.col=td;delete e.v.atl});DC.done=0;saveRO();err('Space freed · '+L.length+' form'+(L.length>1?'s':''),'#2f9e5b',2500);dcOpen()}
 function atRec(){if(FM&&FM.h!=null){clearTimeout(FMT);FMT=setTimeout(function(){atSave();fmRec(FM.st)},600)}}
 function atCompact(){var L=FM.v.atl;if(!L)return;var u=[];L.forEach(function(o){if(o.p>0&&u.indexOf(o.p)<0)u.push(o.p)});u.sort(function(a,b){return a-b});L.forEach(function(o){if(o.p>0)o.p=u.indexOf(o.p)+1})}
 function atGrow(){var L=FM&&FM.v.atl;if(!L)return;while(L.length<FMAT.length){var im=FMAT[L.length],f=atFit(im,1100,1600,0),mx=0;L.forEach(function(o){if(o.p>mx)mx=o.p});L.push({p:mx+1,cx:.5,cy:.5,w:f.w/1240,r:f.r})}}
@@ -2281,7 +2304,7 @@ function fxRender(){
   h+='<label class="lb" style="display:block;margin-top:8px;font-size:12px">Date (empty = default)<input type="date" id="fxdt" value="'+esc(FX.date)+'" onchange="fxIn()" style="width:100%;padding:10px;margin-top:4px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px;box-sizing:border-box"></label>';
   if(one)h+=fxFields(FX.t);
   else h+='<label class="lb" style="display:block;margin-top:8px;font-size:12px">Reason / text for all (optional)<input type="text" id="fxr" dir="auto" value="'+esc(FX.reason)+'" onchange="fxIn()" style="width:100%;padding:10px;margin-top:4px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px;box-sizing:border-box"></label>';
-  h+=one?'<div class="bar"><button data-a="fx_one"'+(FX.pid?'':' disabled')+'>✔ Create and open</button><button data-a="x">Close</button></div>':'<div class="bar"><button data-a="fx_go"'+(n?'':' disabled')+'>✔ Create '+n+' form'+(n==1?'':'s')+'</button><button data-a="x">Close</button></div>';
+  h+=one?'<div class="bar"><button data-a="fx_one"'+(FX.pid?'':' disabled')+'>✔ Create and open</button><button data-a="x">Close</button></div>'+(dcList().length?'<div class="bar"><button data-a="dc_open">📦 Collect documents ('+dcList().length+')</button></div>':''):'<div class="bar"><button data-a="fx_go"'+(n?'':' disabled')+'>✔ Create '+n+' form'+(n==1?'':'s')+'</button><button data-a="x">Close</button></div>';
   sheet(h)}
 function fxMake(id,t){var i=pinfo(id),g=fmG(id),c=RO.c[id]||{},night=g&&(g[0]==3||(g[0]<2&&g[1][2]=='N')),td=fmISO(new Date());
   var o={id:id,t:t,st:'draft',h:null,v:{name:i[0][0],code:c.k||'',shift:night?'الليلية':'النهارية',role:'',nid:c.i||'',from:'لاندمارك',date:t=='res'?fmLast25():td,maxd:'1',reason:'',lt:'عارضة',body:''}};
@@ -2344,6 +2367,7 @@ function fmEdit(){
   if(t!='adv'){var who=fmWho();h+='<label class="rr" style="margin-top:8px"><span><input type="checkbox" '+(v.cd?'checked ':'')+((d||!who)?'disabled ':'')+'onchange="fmCd(this)"> Print the ID card on this page (from the contact card) <b id="fmcdn"></b></span></label>';if(!who)h+='<div class="lb dhelp" style="font-size:12px">'+(t=='memo'?'To print an ID card on a memo, set “About a specific employee” to نعم and choose the employee.':'The ID card is taken from the employee’s contact card.')+'</div>';if(v.cd&&who)fmCdLoad(who)}
   if(v.cd)h+='<div class="bar"><button data-a="id_mv">'+(IDM?'✔ Done placing (drag on the preview)':'✥ Move ID')+'</button></div>';
   if(t!='adv'&&t!='trf'&&(fmWho()||t=='memo'))h+='<label class="rr" style="margin-top:8px"><span><input type="checkbox" '+(v.nidOn?'checked ':'')+(d?'disabled ':'')+'onchange="fmNid(this)"> Include national ID (الرقم القومي)</span></label>';
+  if(v.col&&!FMAT.length)h+='<div class="lb" style="font-size:12px;margin-top:8px">Documents were collected on '+esc(v.col)+' (kept in your PDF).</div>';
   h+='<img id="fmimg" alt="" style="width:100%;margin-top:10px;border:1px solid var(--bd);border-radius:6px;background:#fff"><div id="fmatp"></div>';
   if(t=='trf')h+='<div class="bar"><button data-a="id_f">🪪 ID front '+(FMID.f?'✔':'')+'</button><button data-a="id_b">🪪 ID back '+(FMID.b?'✔':'')+'</button></div>'+((FMID.f||FMID.b)?'<div class="bar"><button data-a="id_x">Remove ID photos</button></div>':'')+'<div class="lb" style="font-size:12px">Take a photo or pick a scan. ID photos are not saved in the app - attach them before you save the PDF.</div><input id="idin" type="file" accept="image/*" hidden>';
   h+='<div class="bar">'+(t=='pen'||t=='trf'||t=='memo'||t=='adv'||t=='exc'?'':'<button data-a="m_word">📄 Word file</button>')+(t=='adv'?'':'<button data-a="e_open">✍ '+(v.esig?'Redo employee signature':(t=='trf'?'Employee signature':'Employee signature (optional)'))+'</button>')+'</div>';
@@ -2359,7 +2383,9 @@ function fmIn(){
   if(!v.date)v.date=fmISO(new Date());
   fmRender();if(FM.h!=null){clearTimeout(FMT);FMT=setTimeout(function(){fmRec(FM.st)},800)}}
 function fmNumIn(){RO.f=Object.assign({},RO.f,{w:wd($('fmn').value).replace(/[^\d+]/g,'')});clearTimeout(FMT);FMT=setTimeout(saveRO,700);fmRender()}
-function fmFile(ext){return FT.filter(function(f){return f[0]==FM.t})[0][3]+'-'+FM.id+'-'+fmISO(new Date())+'.'+ext}
+var FNT={ret:'التماس عودة',lv:'طلب إجازة عارضة',clr:'مذكرة إخلاء طرف اداري',res:'استقالة قانونية',pen:'نموذج عقوبة',trf:'إقرار نقل موظف',exc:'مذكرة استبعاد',memo:'مذكرة',adv:'كشف السلف الشهريه'};
+function fmFile(ext){var v=FM.v||{},p=[FNT[FM.t]||FM.t];if((FM.t=='clr'||FM.t=='res'||FM.t=='ret')&&v.role)p.push(v.role);if(FM.t!='adv'&&v.name&&(FM.t!='memo'||v.about=='نعم'))p.push(v.name);
+  var n=p.join(' ').replace(/[\\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim();return(n||'form')+'.'+ext}
 function fmWord(){
   if(!DL){err('Saving files is not available here');return}
   fmWordBlob().then(function(b){if(FM.h==null)fmRec(FM.st);return DL.save({filename:fmFile('docx'),data:b})}).then(function(){err('Word file saved','#2f9e5b',2500)}).catch(function(e){if(e&&e.code=='declined')return;err('Could not make the Word file')})}
@@ -2839,6 +2865,8 @@ function asList(all){
   var a4=0,ro=0;E.forEach(function(e){var run=0,mx=0,out=false,back=false;D.forEach(function(d){var k=key(d);if(k>TK||jBef(e.id,k))return;var c=get(e.id,k);if(c=='R')out=true;else if(out&&(c=='D'||c=='N'||c=='DS'))back=true;if(c=='A'){run++;if(run>mx)mx=run}else run=0});if(mx>=4&&!out&&mx<=5)a4++;if(back)ro++});
   if(a4)add('a4','i',a4+' guard'+(a4>1?'s have':' has')+' 4 or more A in a row. 6 in a row means OUT.','tab:roster');
   if(ro)add('ro','i','Someone is marked at work after being OUT. Please check.','tab:roster');
+  var dcl=dcList(),dmx=0;dcl.forEach(function(e){dmx=Math.max(dmx,dcAge(e))});
+  if(dcl.length&&dmx>=45)add('dc',dmx>=57?'i':'n',dcl.length+' form'+(dcl.length>1?'s have':' has')+' stored documents · the oldest is '+dmx+' days old (the limit is 60). Collect them into one PDF.','dcol');
   /* 5 forms not returned for 3 days or more */
   var fo=(RO.fm||[]).filter(function(e){if(e.tr=='returned'||!pinfo(e.i))return false;var d=new Date(String(e.d||'')+'T12:00:00');return!isNaN(d)&&(bizNow()-d)>=3*864e5}).length;
   if(fo)add('fo','n',fo+' form'+(fo>1?'s are':' is')+' not returned after 3 days or more.','tr');
@@ -3035,7 +3063,7 @@ $('dash').addEventListener('click',function(e){
   var d1=e.target.closest('[data-tdd]');if(d1){tdDone(d1.dataset.tdd);beep('ok');dashRender();return}
   var s1=e.target.closest('[data-tds]');if(s1){tdSet(s1.dataset.tds,function(y){y.at=Date.now()+36e5});dashRender();err('Snoozed for 1 hour','#2f9e5b',1800);return}
   var p1=e.target.closest('[data-tdp]');if(p1){tdPick(p1.dataset.tdp);return}
-  var as=e.target.closest('[data-as]');if(as){var g=as.dataset.as;if(g.indexOf('tab:')==0)tabGo(g.slice(4));else if(g=='shift'){var sc=document.querySelector('[data-c="shift"]');if(sc)sc.scrollIntoView({block:'start'})}else if(g=='fz')fzOpen(fzDue()||undefined);else if(g=='ask')askOpen();else{var gb=$(g);if(gb)gb.click()}return}
+  var as=e.target.closest('[data-as]');if(as){var g=as.dataset.as;if(g.indexOf('tab:')==0)tabGo(g.slice(4));else if(g=='shift'){var sc=document.querySelector('[data-c="shift"]');if(sc)sc.scrollIntoView({block:'start'})}else if(g=='fz')fzOpen(fzDue()||undefined);else if(g=='ask')askOpen();else if(g=='dcol')dcOpen();else{var gb=$(g);if(gb)gb.click()}return}
 });
 $('sh').addEventListener('click',function(e){
   var ai1=e.target.closest('[data-asai]');if(ai1){aiAsk(($('asq')||{}).value);return}var ai2=e.target.closest('[data-aipv]');if(ai2){aiPreview();return}var ai3=e.target.closest('[data-aitg]');if(ai3){aiToggle();return}
