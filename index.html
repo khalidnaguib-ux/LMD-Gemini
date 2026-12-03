@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v95</title>
+<title>LMD Gemini v90</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -154,7 +154,6 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .dcard{position:relative}.dcard .dhelp{display:none}.dcard.hon .dhelp{display:block}
 .dinfo{position:absolute;top:8px;right:10px;width:28px;height:28px;min-width:0;padding:0;border-radius:50%;border:1px solid #60a5fa;background:rgba(96,165,250,.18);color:#60a5fa;font-size:15px;line-height:26px;text-align:center;cursor:pointer}
 .rvsum{position:relative}.rvsum .dhelp{display:none}.rvsum.hon .dhelp{display:block}
-.dqg button,.abtn button{position:relative}.tipb{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:6px;border-radius:50%;border:1px solid #60a5fa;background:rgba(96,165,250,.18);color:#60a5fa;font:600 12px/1 system-ui,sans-serif;font-style:normal;cursor:pointer;vertical-align:middle;flex:none;text-transform:none;letter-spacing:0}#thm>.tipb,#gls>.tipb{top:-6px!important;right:-6px!important}#tab button{position:relative}#tab button i.tipb{position:absolute;top:0;right:calc(50% - 26px);width:14px;height:14px;min-width:0;font-size:10px;border-radius:50%;margin:0;transition:none}.tipb.abs{position:absolute;top:3px;right:3px;margin:0;width:16px;height:16px;font-size:11px;z-index:2}#tipbx{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;z-index:100001;display:none;padding:14px 16px;border-radius:16px;background:var(--card);color:var(--tx);border:1.5px solid #60a5fa;box-shadow:0 8px 30px rgba(0,0,0,.45);font-size:14px}
 .dcard.hon .dinfo,#sh.hon .dinfo,.rvsum.hon .dinfo{background:#3b82f6;border-color:#3b82f6;color:#fff}
 #sh .dhelp{display:none}#sh.hon .dhelp{display:block}
 .sinfo{position:sticky;top:0;height:0;text-align:right;z-index:3}.sinfo .dinfo{position:static;display:inline-block;margin:-6px -4px 0 0}
@@ -309,14 +308,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v95</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v90</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v95</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v90</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -543,187 +542,6 @@ function sheet(h){var s=$("sh"),n=0,al=h.indexOf('⛔')>=0;
   if(!al)h=h.replace(/<div class="lb"((?: style="[^"]*")?)>([^<]*)<\/div>/g,function(m,st,t){if(t.length>=70&&!/cannot be restored|frozen|Copied|Nothing to copy|Not counted|outside the period|not signed|didn’t end|EX from/.test(t)){n++;return '<div class="lb dhelp"'+st+'>'+t+'</div>'}return m});
   s.classList.remove('hon');s.innerHTML=(n?'<div class="sinfo"><button class="dinfo" data-sinfo="1" aria-label="Info">ⓘ</button></div>':'')+h;s.style.display="block"}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-sinfo]');if(b)$('sh').classList.toggle('hon');var r=e.target.closest&&e.target.closest('[data-rvi]');if(r)r.closest('.rvsum').classList.toggle('hon')});
-/* ===== Info symbols (v91+): a small blue ⓘ beside a piece of the app; tap it to read what it means. Read-only; changes no data. ===== */
-var TIPM=[],TIPI=0;
-function tipAdd(sel,txt,pos){TIPM.push([sel,txt,pos||'end'])}
-function tipScan(){TIPI=1;try{TIPM.forEach(function(m){var L;try{L=document.querySelectorAll(m[0])}catch(e){return}
-  for(var i=0;i<L.length;i++){var el=L[i];if(el._tp&&el._tp.isConnected)continue;if(typeof m[1]=='function'){var tt;try{tt=m[1](el)}catch(e){tt=''}if(!tt)continue}
-    if(m[2]=='abs'&&getComputedStyle(el).position=='static')el.style.position='relative';
-    var b=document.createElement('i');b.className='tipb'+(m[2]=='abs'?' abs':'');b.textContent='ⓘ';b.setAttribute('role','button');b.setAttribute('aria-label','Info');b._m=m;b._h=el;el._tp=b;if(m[2]=='after')el.insertAdjacentElement('afterend',b);else if(m[2]=='first'&&el.firstElementChild)el.firstElementChild.appendChild(b);else el.appendChild(b)}})}catch(e){}TIPI=0}
-function tipShow(b){var m=b._m,t;try{t=typeof m[1]=='function'?m[1](b._h):m[1]}catch(e){t=''}if(!t)return;
-  var bx=document.getElementById('tipbx');if(!bx){bx=document.createElement('div');bx.id='tipbx';document.body.appendChild(bx)}
-  bx.innerHTML='<div style="line-height:1.5;white-space:pre-line">'+esc(t)+'</div><div class="lb" style="margin-top:6px;font-size:12px;text-align:right">Tap anywhere to close</div>';bx.style.display='block'}
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.tipb');var bx=document.getElementById('tipbx');
-  if(t){e.stopPropagation();e.preventDefault();tipShow(t);return}
-  if(bx&&bx.style.display!='none')bx.style.display='none'},true);
-try{var TIPR=0;new MutationObserver(function(){if(TIPI||TIPR)return;TIPR=requestAnimationFrame(function(){TIPR=0;tipScan()})}).observe(document.body,{childList:true,subtree:true});setTimeout(tipScan,300)}catch(e){}
-var CODE_TIP={D:'Worked the day shift.',N:'Worked the night shift.',DS:'Double shift: day and night on the same date. It counts in D and in N. Paid extra at the double-shift rate (1.5 × the daily rate), except the ones cancelled by V/DS.',V:'Paid leave. It takes one day from the five leave days of the month. A V before 6 working days is flagged.',Z:'Sick day (مرضي). No deduction, and it does not use the five leave days.',C:'Casual leave (عارضة). It uses the yearly casual-leave balance, not the five monthly leave days.',A:'Absence. It deducts pay: one single day = 2 daily units; 2 to 5 days in a row = 2 per day plus 1; more than 5 in a row means OUT.',S:'Medical (طبي). Paid in full; it does not use the leave days.',SM:'Shift-swap rest (راحه تبديل ورديه). An extra rest day over the five. Paid in full.',VDS:'Rest instead of a double shift (راحه بدل تطبيق). It cancels one DS day and is an extra rest over the five.',CG:'Customer gift (منحه عميل). It affects nothing in pay, like an extra rest over the five. Only the owner has it.'};
-/* ----- Info symbols: header and Today screen (v91) ----- */
-tipAdd('#ttl','The pay period you are viewing, named by the month it ends in (it runs from the 26th of the month before to the 25th). Use ‹ › to move between periods. Everything below follows this period.');
-tipAdd('#st','Shows whether your changes are reaching the cloud. When it says connected or saved, every change is safe. If it shows a problem, wait for it to turn green again before you close the app.');
-tipAdd('#bkn','Reminder that your last backup is old or missing. Back up now saves a file with all your data. Later hides the reminder for a while.');
-tipAdd('#thm','Switches between the light and the dark look. It is remembered on this phone.','abs');
-tipAdd('#gls','Glass look switch. Tap to cycle: glass, glass with a slow drift, or off. Off is the plainest.','abs');
-tipAdd('.dc[data-nl]',function(el){var c=el.getAttribute('data-nl'),sh=c.indexOf(':')>0?c.charAt(0):'',k=c.split(':').pop();
-  if(c=='D')return 'Guards (فرد) on the ground in the day shift. Managers and supervisors are not counted. A guard marked DS counts here and in the night box. Tap the box to see the names.';
-  if(c=='N')return 'Guards (فرد) on the ground in the night shift. Managers and supervisors are not counted. A guard marked DS counts here and in the day box. Tap the box to see the names.';
-  if(c=='un')return 'People with no status yet for this day. Tap to see who, then mark them in Roster.';
-  return (sh?(sh=='D'?'Day':'Night')+' shift guards marked '+(k=='VDS'?'V/DS':k)+'. ':'Guards marked '+(k=='VDS'?'V/DS':k)+'. ')+(CODE_TIP[k]||'')+' Tap the box to see the names.'},'abs');
-tipAdd('.dcard[data-c="today"] .dh','Guards who have no status for today yet. Tap a name to open that person and mark him.');
-tipAdd('.dcard[data-c="shift"] .shh .now','This is the shift running now. The shift on top changes at 9:00 am and 9:00 pm.','after');
-tipAdd('.dcard[data-c="shift"] .shh .lb','How many of this shift\'s steps are finished. A step turns ✓ when its work is done.');
-tipAdd('.dcard[data-c="shift"] .shb .pg','Progress bar of the steps of this shift. It fills as each step turns ✓.');
-tipAdd('.dcard[data-c="shift"] .rr.ss',function(el){var n=el.getAttribute('data-ss'),sh=el.getAttribute('data-sh');return {
-
- '1':'Paste the supervisor\'s WhatsApp shift report so the app fills the roster. It turns ✓ when the report of this shift has been applied.',
- '2':'Compare the report with the original ASSC paper. You tick it yourself when you have checked it.',
- '3':'Fill the posts of the LMD daily report (التمام). It turns ✓ when at least one post is filled for this shift.',
- '4':'Approve the shift report. It turns ✓ when both approvals are recorded.',
- '5':'Send the roll-call to ASSC. It turns ✓ when you mark it as sent. From 1 Dec 2026, marking it sent also saves the LMD and LMS guard counts of this shift.',
- '6':'The follow-up message of the shift. It turns ✓ when the follow-up is done. Only the day shift has this step; it covers the night too.',
- '7':'Memos made today (exclusion memos and general memos). It turns ✓ when every memo of today is signed and sent. It also shows ✓ when there are no memos today.',
- '8':'Last day of the month: save the LMD Monthly PDF. It turns ✓ when this month\'s PDF is saved.'}[n]||''},'first');
-tipAdd('.dcard[data-c="attn"] h3','Things that need a look: leave taken too early, people who are OUT, an old backup, and forms that have not come back. When nothing is wrong it says All clear.');
-tipAdd('.dcard[data-c="attn"] .di',function(el){var t=el.textContent;
-  if(/^V before/.test(t))return 'These people have V (paid leave) on a day before they completed 6 working days. One leave day is earned for every 6 days worked, so check each V.';
-  if(/^OUT/.test(t))return 'More than 5 absences in a row. These people are out. See Payroll for the numbers.';
-  if(/backup/i.test(t))return 'A backup is advised at least once a week. Tap to back up now.';
-  if(/^Forms not/.test(t))return 'Forms (memos, penalties) that were printed or sent but whose signed copy has not come back. Tap to open Track forms.';
-  return ''});
-tipAdd('.dcard[data-c="period"] h3','Where you are in the pay period, from the 26th to the 25th.');
-tipAdd('.dcard[data-c="period"] .dbig','Days left until the 25th, the last day of the pay period. The bar shows how much of the period has passed. When the period ends, payroll is complete.');
-tipAdd('.dcard[data-c="pay"] h3','A quick look at the payroll of everyone in the period. Tap the numbers to open Payroll.');
-tipAdd('.dcard[data-c="pay"] .dbig','Total pay for everyone so far in this period: earned net + overtime + compensation − deductions. It becomes final when the period ends.');
-tipAdd('.dcard[data-c="pay"] .dgr > div',function(el){var t=el.querySelector('span').textContent;
-  if(/Overtime/.test(t))return 'Extra pay: double shifts (not cancelled by V/DS) and, after the period ends, leave days not taken. Each is paid at 1.5 × the daily rate.';
-  if(/Deductions/.test(t))return 'Money taken off: absences and signed penalty forms.';
-  return 'The bonus (500 by default) for people with no absence and no signed penalty. It is written only after the period ends, and not for late joiners. Until then it shows as Comp. at end.'});
-tipAdd('.dcard[data-c="quick"] h3','Shortcuts to the things you use most.');
-tipAdd('.dcard[data-c="quick"] .dqg button',function(el){return {pd:'Saves the month roster as a PDF.',p2:'Saves the overtime sheet as a PDF.',bk:'Saves a backup file with all your data.',fx:'Create form: memos, penalties, exclusions and the other forms.',xl:'Exports the period to Excel.',tr:'Track forms: which forms came back signed and which did not.',rc:'Roll-call: the daily roll-call paper of a shift.',fu:'Follow-up: the follow-up message of a shift.'}[el.getAttribute('data-q')]||''},'abs');
-tipAdd('.dcard[data-c="recent"] h3','Your last changes in this session: who, which day, and the old code → new code. Undo last reverses the newest one.');
-tipAdd('.dcard[data-c="asst"] h3','A text-only helper. It warns and suggests; it never changes your data. Warnings show all day. Tap one to go to it, or ✕ to hide it for today.');
-tipAdd('.dcard[data-c="asst"] [data-ask]','Type a question about shifts, absences, pay or names. It answers from the app\'s own data. Nothing is sent out.','abs');
-tipAdd('.dcard[data-c="asst"] [data-asi]','Save a short idea for the app. The notes are kept so you can bring the list to Claude.','abs');
-tipAdd('.dcard[data-c="asst"] [data-tdo]','Your to-do list with reminders. The number is how many tasks are still open.','abs');
-tipAdd('.dcard[data-c="asst"] [data-asn]','Turns the assistant\'s short alert tones on or off. They are tones only, never a voice.','abs');
-/* ----- Info symbols: Reports page and its sheets (v92) ----- */
-function tipLab(map){return function(el){var s=el.querySelector('span,b,th');var t=((s?s.textContent:el.textContent)||'').replace(/ⓘ/g,'').trim().toLowerCase();for(var k in map){if(t.indexOf(k)==0)return map[k]}return ''}}
-tipAdd('#pgr h2','Reports: PDFs, Excel files and archives for the pay period shown at the top. Nothing here changes your roster; it only reads it.');
-var RQ={pd:'Month PDF: the whole pay period (26th to 25th) as one landscape PDF page: every person, every day and the counts. Use it to print or send the roster.',
-p2:'Overtime PDF: a sheet of the extra work in this period (double shifts and similar extras) for each person, ready to print or send.',
-mm:'LMD Monthly: the statement for the client, for a calendar month (1st to last day). It uses the real attendance with the same rules as the roll-call. You set the LMS store guards and the signers inside.',
-ac:'ASSC month check: for each day and shift, compares the guards (فرد) ASSC reported with LMD + LMS. A difference (Δ) shows orange. Tap a day to open its report.',
-sl:'Month seal: at month end, keeps a copy of the numbers exactly as sent and locks the numbers and notes of that month. It also warns if days change after sealing. You can unseal.',
-ap:'Archive profile: a read-only view of the contract year (May to April). Sealed months, ASSC pay periods and each guard\'s history. It never changes data.',
-xl:'Excel: downloads the payroll of the period shown as an Excel file, with live formulas so you can check the calculation.',
-fu:'Follow-up: builds today\'s follow-up image (day and night numbers) that you can send to WhatsApp or share.',
-tr:'Track forms: the list of forms (penalty, leave and similar) with their signed or unsigned status, so you can chase the missing signatures.',
-al:'Landmark archive: the saved daily reports as sent to Landmark, kept page by page. Open a day to see it again.',
-ar:'Archive: the roll-call days signed by both the manager and the supervisor. They are locked and kept exactly as signed.'};
-Object.keys(RQ).forEach(function(k){tipAdd('#pgr [data-q="'+k+'"]',RQ[k],'abs')});
-/* sheets: Month seal, ASSC month check, LMD Monthly */
-tipAdd('#sh .rr',tipLab({
-'lms store - day':'How many LMS store guards (فرد) worked the day shift each day this month. LMS counts separately from the 10-guard LMD limit.',
-'lms store - night':'How many LMS store guards (فرد) worked the night shift each day this month.',
-'lmd guards (as sent)':'Total guards (فرد) LMD was sent in the shift reports, day and night, over the month.',
-'lmd guards (as calculated)':'Total guards (فرد) counted again from the roster and the roll-call rules. If this differs from "as sent", the month needs a note.',
-'lms store guards':'Total LMS store guards (فرد) for the month: 1 on the day shift and 2 on the night shift per day by default.',
-'asscdaily reports':'',
-'assc daily reports':'Total guards (فرد) written in the daily reports sent to ASSC for the month.',
-'↳ added by lmd':'Guards that LMD added by hand on top of the report. They are already inside "as sent".',
-'deficit (lmd)':'For each day and shift, 10 minus the guards (فرد) sent to LMD (never below 0), added up for the month. It shows how many guards short of 10 the shifts were.',
-'lmd monthly pdf saved':'A tick means the LMD Monthly PDF for this month was saved. It ticks when you open and save it.',
-'backup after the month ended':'A tick means a backup was made after the last day of this month.',
-'sent to lmd on':'The date you sent the numbers to LMD. Write it before sealing.'}));
-tipAdd('#sh .lb',function(el){var t=el.textContent;if(/day\(s\) with attendance/.test(t))return 'How many days of this month have attendance. A 🔒 number shows shifts counted from the reports as sent, not from the roster.';if(/differ from the sealed copy/.test(t))return 'After sealing, the roster changed on these days. The sealed copy stays as it was sent; this only warns you.';if(/Same as the sealed copy/.test(t))return 'Nothing has changed since you sealed this month.';if(/^Not sealed yet/.test(t))return 'This month is still open: numbers and notes can change. Seal it at the end of the month.';return ''});
-tipAdd('#sh .di.aw',function(el){return /Sealed on/.test(el.textContent)?'This month is locked. The numbers and notes are kept exactly as they were when you sealed it.':''});
-tipAdd('#acb th',function(el){var t=el.textContent.replace(/ⓘ/g,'').trim();return {'ASSC':'Guards (فرد) written in the daily report sent to ASSC.','LMD':'Guards (فرد) counted for LMD from the roster.','LMS':'Guards (فرد) counted for the LMS store.','Δ':'The difference: ASSC minus (LMD + LMS). Zero means they agree.','Date':'The business day (9:00 am to 9:00 am).'}[t]||(/Day/.test(t)?'Day shift: 9:00 am to 9:00 pm.':/Night/.test(t)?'Night shift: 9:00 pm to 9:00 am.':'')});
-tipAdd('#acb tr[onclick] td:first-child',function(){return 'Tap the row to open that day\'s roll-call report. Orange rows are days where ASSC and LMD + LMS do not agree.'});
-/* ----- Info symbols: Roster (v93) ----- */
-var CODE_ALL='Tap a code to mark the day; tap the same code again to clear it. D day shift · N night shift · DS double shift (day + night, counts in both) · V paid leave (five days a month) · Z sick (مرضي) · C casual leave (عارضة) · A absence (deducts pay) · S medical (طبي) · SM shift-swap rest · V/DS rest instead of a double shift · CG customer gift (owner only).';
-function codeOf(el){var m=(el.className||'').match(/\b(DS|VDS|SM|CG|D|N|V|Z|C|A|S|R|X)\b/);return m?m[1]:''}
-tipAdd('#rv .rvbar .seg','Day shows one day at a time as cards (easy on a phone). Month grid shows the whole pay period in one table. Both edit the same data.','after');
-tipAdd('#rv [data-u]','Takes back your last change. You can tap it several times to go back step by step.');
-tipAdd('#rv .rvsum .t','The day you are looking at. A day runs from 9:00 am to 9:00 am the next morning. Pick another day from the strip above; the highlighted one is today.');
-tipAdd('#rv .cn span[data-nl]',function(el){var c=el.getAttribute('data-nl');if(c=='un')return 'People with no status yet on this day. Tap to see the names, then mark them below.';return (CODE_TIP[c]||'')+' The number is the guards (فرد) with this code on this day. Tap to see the names.'});
-tipAdd('#rv .cn span:not([data-nl])',function(el){return /OUT/.test(el.textContent)?'OUT: absent more than five days in a row. The person is out and later days are blocked (black).':/All marked/.test(el.textContent)?'Everyone has a status for this day.':''});
-tipAdd('#rv .rvg[data-gh]','A group heading (for example a shift or supervisors). The names under it belong to that group. The group counts above only include guards (فرد) on the ground.');
-tipAdd('#rv .ech .bdg',function(el){var c=codeOf(el);return c=='e'||!c?'No status marked for this day yet. Use the buttons below to mark it.':(c=='R'?'OUT: blocked day after more than five absences in a row.':(CODE_TIP[c]||''))},'abs');
-tipAdd('#rv .pls',function(el){return el===document.querySelector('#rv .pls')?CODE_ALL:''},'abs');
-tipAdd('#rv .ec .lb[data-ex]','This person is excluded by a signed memo for this day, so no code can be marked. Tap the name for details.');
-tipAdd('#rv .ec.jb .lb','This day is before his first working day (the date he joined). Nothing is marked and nothing is paid for it.');
-tipAdd('#rv .rvmore','Tap a code to mark it, tap it again to clear it. Tap a name to open that person\'s contact card.');
-/* month grid */
-tipAdd('#pal button',function(el){var c=el.getAttribute('data-b');return c===''?'Eraser: pick it, then tap a day in the grid to clear it.':'Pick this code, then tap days in the grid to mark them. '+(CODE_TIP[c]||'')},'abs');
-tipAdd('#tb tr:first-child th:nth-child(2)','Each column is one business day (9:00 am to 9:00 am). Today is highlighted. The pay period runs from the 26th to the 25th. Tap a cell to put the selected code on it.','abs');
-tipAdd('#tb tr:first-child th:first-child','Names. Tap a name to open that person\'s contact card.','abs');
-tipAdd('#tb th.k',function(el){var c=codeOf(el);return 'Total of '+(c=='VDS'?'V/DS':c)+' days this period. '+(CODE_TIP[c]||'')},'abs');
-tipAdd('#tb th.nm2','The name again, so it stays visible after scrolling across the days.','abs');
-tipAdd('#tb th.x','Extra days: double shifts that are not cancelled by V/DS rest days. After the period ends, unused leave days are added too. Paid at 1.5 × the daily rate.','abs');
-tipAdd('#tb tr.gh td','A group heading. The rows below it belong to this group.');
-/* contact card sheet */
-tipAdd('#sh .rr',tipLab({'full name':'The name as it is written on the ID.','national id':'The 14-digit national ID. From it the card shows the birth date, age, gender and governorate. A red note means it is not a valid ID.','employee code':'The code used for this person in forms and the QR code below.','address':'Home address from the card.','date of joining':'The first working day. Pay and leave start from this date. It is set by his first D/N and can be edited on the card.','resigned':'The resignation date. He is off the list from the day after.','out (5 absences)':'Shown when he was absent more than five days in a row: the date he was put OUT and when he leaves the list. Cancel puts him back.','mobile':'His phone number, used by the Call and WhatsApp buttons.','other details':'Free notes written on the card.'}));
-tipAdd('#sh [data-a="gf"]','Opens this person\'s file: his code counts for the period, his forms and his numbers in one place.','abs');
-tipAdd('#sh [data-a="m_home"]','The forms saved for this person (penalties, leave, memos and similar) with their status.','abs');
-tipAdd('#sh [data-a="ce"]','Edit the card details (such as the phone number, ID and address).','abs');
-tipAdd('#sh [data-a="po"]','More actions for this person: move to the other shift, edit or remove.','abs');
-tipAdd('#sh [data-a="cl"]','Back to the list of all contact cards.','abs');
-tipAdd('#sh [data-a="qr_sh"]','Shares the QR picture of this person\'s code, for example to print on his card.','abs');
-/* ----- Info symbols: Payroll (v94) ----- */
-var PYT={
-cat:'Default pay for this job (مدير manager, مشرف supervisor, فرد guard). Net is the monthly net salary; Comp. is the compensation amount paid at the end of a clean period. Each person uses these unless you type a different Net on his own row.',
-name:'The person, his employee code and job. "joined late: N days counted" appears when he joined inside the period, or while the period is still open: pay counts only those days.',
-net:'His monthly net salary (you can change it for him alone). The daily unit is net ÷ 30. Example: net 3,000 gives a unit of 100. "Earned" is the part counted so far: unit × days counted (a late joiner, or a period still open).',
-lv:'Leave 3/5 means 3 leave days taken (V) of 5 allowed (late joiner: one per 6 days worked). "Left" is the unused part: it is paid at unit × 1.5 only after the period ends. Double Shifts: DS days minus V/DS rest days, each paid unit × 1.5 as it happens. Example, unit 100: 2 extra days = 2 × 150 = 300.',
-ab:'Absence. One single A = 2 units off; 2 to 5 in a row = 2 per day plus 1; more than 5 in a row = OUT. Example, unit 100: one A = −200; three in a row = −700. S and SM days are paid in full and do not count here.',
-pen:'Pen = signed penalty forms in this period. خصم يوم = 1 unit, نصف يوم = half a unit, N أيام = N units are deducted. Example, unit 100: one day = −100. A signed penalty also cancels the compensation.',
-comp:'Compensation: written only after the period ends, for a full month with no A and no signed penalty. Before then it shows what will be paid at month end if nothing goes wrong.',
-tot:'Total = earned net + extra pay (double shifts and unused leave) + compensation − absence − penalties. While the period is open it shows "pending" with the amount so far.',
-sum:'The sum of every person\'s total for this pay period.',
-pyx:'Saves the same table as an Excel file with live formulas, so you can check each figure.'};
-tipAdd('#sh .rr',function(el){if(!el.querySelector('input[onchange^="pySet("]')||el.querySelector('input[data-id]'))return '';return PYT.cat});
-tipAdd('#sh .rr[style*="flex-wrap"] > span:nth-child(1)',function(el){return el.parentNode.querySelector('input[data-id]')?PYT.name:''});
-tipAdd('#sh .rr[style*="flex-wrap"] > span:nth-child(2)',function(el){return el.querySelector('input[data-id]')?PYT.net:''});
-tipAdd('#sh .rr[style*="flex-wrap"] > span:nth-child(3)',function(el){return /Leave \d/.test(el.textContent)?[PYT.lv,PYT.ab,PYT.pen,PYT.comp].join('\n\n'):''});
-tipAdd('#sh .rr[style*="flex-wrap"] > span:nth-child(4)',function(el){return el.parentNode.querySelector('input[data-id]')?PYT.tot:''});
-tipAdd('#sh .rr',function(el){var b=el.querySelector('b');return b&&b.textContent=='Total'&&el.children.length==2?PYT.sum:''});
-tipAdd('#sh [data-a="pyx"]',PYT.pyx,'abs');
-/* ----- Info symbols: More page, tab bar and its sheets (v95) ----- */
-tipAdd('#pgm h2','More: shift tools, names, contacts, backups and month-end actions.');
-var MQ={rp:'Shift report: paste the supervisor\'s WhatsApp shift report; the app reads it and shows what it will apply to the roster before you confirm. It also holds the supervisor\'s form link.',
-rc:'Roll-call: the daily attendance sheet for any day (day, night or both). Make the picture, send it to WhatsApp, share it or save it.',
-fx:'Create form: writes forms (penalty, leave, clearance and similar) for one person or for all employees. They are saved and tracked.',
-nm:'Names: the list of removed names. You can restore a name to the roster or delete it for good.',
-cb:'Contacts: the contact card of every person (ID, code, address, phone, joining date, ID scan). You can import from a sheet or restore attendance from here.',
-bk:'Backup: saves one file with all your data to your phone or computer. Do it at month end; the app reminds you when it is old.',
-restore:'Restore: brings data back from a backup file (attendance for every month, names, contact cards, signature and saved forms). Use it only when you really need to.',
-w2copy:'Copy ID scans from LMD web2: copies the ID scans and archive pages that backups do not carry. LMD web2 is only read, nothing there changes.',
-fz:'Freeze month: locks a pay period so no code can be added, changed or cleared in it. Available from the 25th. You can unfreeze, fix and freeze again.',
-cl:'Change log: every mark added, changed or cleared, newest first (the last 80), with the old and new value.',
-hs:'Home Screen: shows how to add the app to your phone\'s home screen so it opens like an app.'};
-Object.keys(MQ).forEach(function(k){tipAdd('#pgm [data-q="'+k+'"]',MQ[k],'abs')});
-tipAdd('#tab button',function(el){var t=el.getAttribute('data-t')||el.getAttribute('data-q');return {today:'Today: the dashboard with the shift steps, warnings and quick actions.',roster:'Roster: mark attendance day by day or in the month grid.',reports:'Reports: PDFs, Excel, archives and month-end tools.',py:'Payroll: each person\'s pay for the period with all calculations.',more:'More: shift report, roll-call, forms, names, contacts, backup and settings.'}[t]||''},'abs');
-tipAdd('.dcust button','Show, hide or reorder the cards on the Today screen. It only changes how Today looks on this phone.');
-tipAdd('#sh [data-dq]',function(el){var a=el.getAttribute('data-dq');return a=='up'?'Move this card up.':a=='dn'?'Move this card down.':'Show or hide this card on the Today screen.'},'abs');
-tipAdd('#sh [data-a="fz1"]','Locks this pay period. After freezing, marks cannot change until you unfreeze.','abs');
-tipAdd('#sh [data-a="fz0"]','Unlocks this pay period so marks can be changed again. Freeze it again when you finish.','abs');
-tipAdd('#sh [data-a="ci"]','Copy rows from Excel (name, national ID, address, joining date, mobile) and paste them. Names are matched to the roster and the cards are filled.','abs');
-tipAdd('#sh [data-a="ia"]','Opens the Restore attendance sheet: bring back data from a backup file.','abs');
-tipAdd('#sh [data-a="bkp"]','Choose a backup file (backup-….json) from your phone. It is only loaded into the box; nothing is restored until you tap Restore.','abs');
-tipAdd('#sh [data-a="rs"]','Puts this person back on the roster.','abs');
-tipAdd('#sh [data-a="dl"]','Deletes this person for good: the name, the contact card and the attendance. It asks you to confirm first and cannot be undone.','abs');
-tipAdd('#sh #w2go','Copies the missing ID scans from LMD web2. It asks you to sign in with Google first.','abs');
-tipAdd('#sh [data-a="rmd"]','Show the day shift in the roll-call picture.','abs');
-tipAdd('#sh [data-a="rmn"]','Show the night shift in the roll-call picture.','abs');
-tipAdd('#sh [data-a="rmb"]','Show both shifts in the roll-call picture.','abs');
-tipAdd('#sh [data-a="rd-"]','Go to the previous day.','abs');
-tipAdd('#sh [data-a="rd+"]','Go to the next day.','abs');
-tipAdd('#sh [data-a="rh"]','Opens the share sheet of your phone with the picture, so you can send it to any app.','abs');
-tipAdd('#sh [data-a="rv"]','Saves the roll-call picture as an image file.','abs');
-tipAdd('#sh #rcwa,#sh #fuwa','Opens WhatsApp with the number above and the text ready; attach the picture there.','abs');
-tipAdd('#sh [data-a="fx_m1"]','One person: pick the form, the person and write the text.','abs');
-tipAdd('#sh [data-a="fx_m2"]','All employees: make the same form for everyone at once.','abs');
-tipAdd('#sh [data-a="cpl"]','Copies the app link so you can paste it into your browser.','abs');
 function openP(id){
   SID=id;var i=pinfo(id),g=RO.g[id]==null?i[1]:RO.g[id],h='<b>'+esc(i[0][0])+'</b><div class="bar">';
   if(g==2)h+='<button data-a="mv" data-t="3">Move to night shift</button>';
@@ -3390,7 +3208,7 @@ function rvRender(){
   var sd=new Date(SEL+'T12:00:00'),AL=attn(SEL),h='';
   var rows=document.querySelectorAll('#tb tr');
   [].forEach.call(rows,function(tr){
-    if(tr.classList.contains('gh')){h+='<div class="rvg" data-gh>'+esc(tr.textContent.replace(/ⓘ/g,''))+'</div>';return}
+    if(tr.classList.contains('gh')){h+='<div class="rvg" data-gh>'+esc(tr.textContent)+'</div>';return}
     var n=tr.querySelector('td.n');if(!n)return;
     var id=n.dataset.id,c=tr.querySelector('td[data-k="'+SEL+'"]');if(!c)return;
     var code=get(id,SEL),jb=c.classList.contains('jb'),nm=n.childNodes[0]?n.childNodes[0].textContent:'',tt=(n.querySelector('small')||{}).textContent||'';
