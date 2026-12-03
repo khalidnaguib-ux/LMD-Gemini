@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v93</title>
+<title>LMD Gemini v94</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -309,14 +309,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v93</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v94</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v93</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v94</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -552,7 +552,7 @@ function tipScan(){TIPI=1;try{TIPM.forEach(function(m){var L;try{L=document.quer
     var b=document.createElement('i');b.className='tipb'+(m[2]=='abs'?' abs':'');b.textContent='ⓘ';b.setAttribute('role','button');b.setAttribute('aria-label','Info');b._m=m;b._h=el;el._tp=b;if(m[2]=='after')el.insertAdjacentElement('afterend',b);else if(m[2]=='first'&&el.firstElementChild)el.firstElementChild.appendChild(b);else el.appendChild(b)}})}catch(e){}TIPI=0}
 function tipShow(b){var m=b._m,t;try{t=typeof m[1]=='function'?m[1](b._h):m[1]}catch(e){t=''}if(!t)return;
   var bx=document.getElementById('tipbx');if(!bx){bx=document.createElement('div');bx.id='tipbx';document.body.appendChild(bx)}
-  bx.innerHTML='<div style="line-height:1.5">'+esc(t)+'</div><div class="lb" style="margin-top:6px;font-size:12px;text-align:right">Tap anywhere to close</div>';bx.style.display='block'}
+  bx.innerHTML='<div style="line-height:1.5;white-space:pre-line">'+esc(t)+'</div><div class="lb" style="margin-top:6px;font-size:12px;text-align:right">Tap anywhere to close</div>';bx.style.display='block'}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.tipb');var bx=document.getElementById('tipbx');
   if(t){e.stopPropagation();e.preventDefault();tipShow(t);return}
   if(bx&&bx.style.display!='none')bx.style.display='none'},true);
@@ -669,6 +669,25 @@ tipAdd('#sh [data-a="ce"]','Edit the card details (such as the phone number, ID 
 tipAdd('#sh [data-a="po"]','More actions for this person: move to the other shift, edit or remove.','abs');
 tipAdd('#sh [data-a="cl"]','Back to the list of all contact cards.','abs');
 tipAdd('#sh [data-a="qr_sh"]','Shares the QR picture of this person\'s code, for example to print on his card.','abs');
+/* ----- Info symbols: Payroll (v94) ----- */
+var PYT={
+cat:'Default pay for this job (مدير manager, مشرف supervisor, فرد guard). Net is the monthly net salary; Comp. is the compensation amount paid at the end of a clean period. Each person uses these unless you type a different Net on his own row.',
+name:'The person, his employee code and job. "joined late: N days counted" appears when he joined inside the period, or while the period is still open: pay counts only those days.',
+net:'His monthly net salary (you can change it for him alone). The daily unit is net ÷ 30. Example: net 3,000 gives a unit of 100. "Earned" is the part counted so far: unit × days counted (a late joiner, or a period still open).',
+lv:'Leave 3/5 means 3 leave days taken (V) of 5 allowed (late joiner: one per 6 days worked). "Left" is the unused part: it is paid at unit × 1.5 only after the period ends. Double Shifts: DS days minus V/DS rest days, each paid unit × 1.5 as it happens. Example, unit 100: 2 extra days = 2 × 150 = 300.',
+ab:'Absence. One single A = 2 units off; 2 to 5 in a row = 2 per day plus 1; more than 5 in a row = OUT. Example, unit 100: one A = −200; three in a row = −700. S and SM days are paid in full and do not count here.',
+pen:'Pen = signed penalty forms in this period. خصم يوم = 1 unit, نصف يوم = half a unit, N أيام = N units are deducted. Example, unit 100: one day = −100. A signed penalty also cancels the compensation.',
+comp:'Compensation: written only after the period ends, for a full month with no A and no signed penalty. Before then it shows what will be paid at month end if nothing goes wrong.',
+tot:'Total = earned net + extra pay (double shifts and unused leave) + compensation − absence − penalties. While the period is open it shows "pending" with the amount so far.',
+sum:'The sum of every person\'s total for this pay period.',
+pyx:'Saves the same table as an Excel file with live formulas, so you can check each figure.'};
+tipAdd('#sh .rr',function(el){if(!el.querySelector('input[onchange^="pySet("]')||el.querySelector('input[data-id]'))return '';return PYT.cat});
+tipAdd('#sh .rr[style*="flex-wrap"] > span:nth-child(1)',function(el){return el.parentNode.querySelector('input[data-id]')?PYT.name:''});
+tipAdd('#sh .rr[style*="flex-wrap"] > span:nth-child(2)',function(el){return el.querySelector('input[data-id]')?PYT.net:''});
+tipAdd('#sh .rr[style*="flex-wrap"] > span:nth-child(3)',function(el){return /Leave \d/.test(el.textContent)?[PYT.lv,PYT.ab,PYT.pen,PYT.comp].join('\n\n'):''});
+tipAdd('#sh .rr[style*="flex-wrap"] > span:nth-child(4)',function(el){return el.parentNode.querySelector('input[data-id]')?PYT.tot:''});
+tipAdd('#sh .rr',function(el){var b=el.querySelector('b');return b&&b.textContent=='Total'&&el.children.length==2?PYT.sum:''});
+tipAdd('#sh [data-a="pyx"]',PYT.pyx,'abs');
 function openP(id){
   SID=id;var i=pinfo(id),g=RO.g[id]==null?i[1]:RO.g[id],h='<b>'+esc(i[0][0])+'</b><div class="bar">';
   if(g==2)h+='<button data-a="mv" data-t="3">Move to night shift</button>';
