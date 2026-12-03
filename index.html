@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v96</title>
+<title>LMD Gemini v97</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -308,14 +308,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v96</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v97</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v96</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v97</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -594,7 +594,7 @@ $("sh").onclick=function(e){
   if(a=="rft"||a=="rfp"){RCF=a.charAt(2);rcRender();return}
   if(a=="rmn"||a=="rmd"||a=="rmb"){RCM=a.charAt(2);rcRender();return}
   if(a=="rh"){rcShare();return}
-  if(a=="rv"){if(RCB&&DL)DL.save({filename:"roll-call-"+key(RCD)+".png",data:RCB}).catch(function(e){if(!e||e.code!="declined")err("Could not save the image")});else err("Image is not ready");return}
+  if(a=="bkl"){bkRun("lite");return}if(a=="bks"){bkRun("scans");return}if(a=="rv"){if(RCB&&DL)DL.save({filename:"roll-call-"+key(RCD)+".png",data:RCB}).catch(function(e){if(!e||e.code!="declined")err("Could not save the image")});else err("Image is not ready");return}
   if(a=="m_home"){fmHome(SID);return}   if(a=="adv_go"){advNew();return}   if(a=="sp_go"){spOpen();return}   if(a=="lb_go"){lbOpen();return}
   if(a=="m_new"){fmNew(b.dataset.t);return}
   if(a=="m_open"){fmOpenH(+b.dataset.h);return}
@@ -986,7 +986,7 @@ function bkLoad(i){var f=i.files&&i.files[0];if(!f)return;var rd=new FileReader(
 function impAA(){
   var o;try{o=JSON.parse($("cj").value)}catch(e){err("That is not a valid backup");return}
   var ms=(o&&o.months)||{},ks=Object.keys(ms),r=o&&o.roster;
-  if(!ks.length&&!r){err("The backup is empty");return}
+  if(!ks.length&&!r&&!(o&&o.docs&&Object.keys(o.docs).length)){err("The backup is empty");return}
   if(r){RO.h=r.h||{};RO.g=r.g||{};RO.a=r.a||[];RO.e=r.e||{};RO.o=r.o||{};
     if(r.c)RO.c=Object.assign({},RO.c,r.c);
     if(r.f)RO.f=Object.assign({},RO.f,r.f);
@@ -2583,20 +2583,31 @@ $("cp")&&($("cp").onclick=function(){
   var txt=rows.map(function(r){return r.map(q).join(",")}).join("\n");
   if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){alert("Copied - paste it into Excel")},function(){prompt("Copy:",txt)});else prompt("Copy:",txt);
 });
-function bkRun(){
+function bkRun(mode){
+  if(mode&&mode.target)mode=0;/* a click event means the normal full backup */
   var b=$("bk");
   if(!DL){err("Backup is not available here");return}
   b.disabled=true;st("Preparing backup…");
   var out={app:"shift-sheet",version:1,saved:new Date().toISOString(),roster:JSON.parse(JSON.stringify(RO)),months:{},docs:{}};
+  if(mode=='scans')delete out.roster;
   function fin(){
-    var f="backup-"+key(new Date())+".json";
-    return DL.save({filename:f,data:new Blob([JSON.stringify(out)],{type:"application/json"})}).then(function(){RO.f=Object.assign({},RO.f,{lastBk:new Date().toISOString()});saveRO();bkCheck();err("Backup saved: "+Object.keys(out.months).length+" month(s)","#2f9e5b",3000)},function(e){if(!e||e.code!="declined")err("Could not save the backup")});
+    if(mode=='scans')return bkScans(out);
+    var f=(mode=='lite'?"backup-web-":"backup-")+key(new Date())+".json";
+    return DL.save({filename:f,data:new Blob([JSON.stringify(out)],{type:"application/json"})}).then(function(){if(mode!='lite'){RO.f=Object.assign({},RO.f,{lastBk:new Date().toISOString()});saveRO();bkCheck()}err((mode=='lite'?"Backup for LMD web / web2 saved: ":"Backup saved: ")+Object.keys(out.months).length+" month(s)","#2f9e5b",3000)},function(e){if(!e||e.code!="declined")err("Could not save the backup")});
   }
   var p;
-  p=DB.collection("data/users/"+UID).get().then(function(s){s.docs.forEach(function(d){if(d.id.indexOf("docs-")==0){out.docs[d.id]=d.data();return}if(d.id.indexOf("p-")!=0)return;var c=JSON.parse(JSON.stringify((d.data()||{}).c||{}));Object.keys(c).forEach(function(k){if(!c[k])delete c[k]});out.months[d.id.slice(2)]=c})});
+  p=DB.collection("data/users/"+UID).get().then(function(s){s.docs.forEach(function(d){if(d.id.indexOf("docs-")==0){if(mode!='lite')out.docs[d.id]=d.data();return}if(mode=='scans')return;if(d.id.indexOf("p-")!=0)return;var c=JSON.parse(JSON.stringify((d.data()||{}).c||{}));Object.keys(c).forEach(function(k){if(!c[k])delete c[k]});out.months[d.id.slice(2)]=c})});
   p.then(fin,function(){err("Could not read all months - backup not saved")}).then(function(){b.disabled=false;st("☁ Saved","#2f9e5b")});
 }
-$("bk").onclick=bkRun;
+/* v97: scans are saved in small parts (about 1 MB each) so older apps and the phone can read them */
+function bkScans(out){
+  var ids=Object.keys(out.docs),parts=[],cur={},sz=0,i;
+  if(!ids.length){err("There are no ID scans to save");return Promise.resolve()}
+  ids.forEach(function(id){var l=JSON.stringify(out.docs[id]).length;if(sz&&sz+l>1000000){parts.push(cur);cur={};sz=0}cur[id]=out.docs[id];sz+=l});parts.push(cur);
+  var day=key(new Date()),fs=parts.map(function(d,k){return {filename:"backup-scans-"+day+"-part"+(k+1)+"of"+parts.length+".json",data:new Blob([JSON.stringify({app:"shift-sheet",version:1,kind:"scans",part:k+1,of:parts.length,saved:out.saved,docs:d})],{type:"application/json"})}});
+  return DL.saveMany(fs).then(function(){err("ID scans saved in "+parts.length+" part(s)","#2f9e5b",4000)},function(e){if(!e||e.code!="declined")err("Could not save the scans")})}
+function bkWebOpen(){sheet('<b>Backup for LMD web / web2</b><div class="lb" style="font-size:13px;margin:6px 0">Small files that the older apps can read.<br><br>• <b>Without scans</b>: attendance, names, contact cards, signature and forms (about 200 KB).<br>• <b>Scans only</b>: the ID scans and QR-related documents, saved as several small parts.<br><br>Your normal Backup is not changed.</div><div class="bar"><button data-a="bkl">Without scans</button><button data-a="bks">Scans only</button></div><div class="bar"><button data-a="x">Close</button></div>')}
+$("bk").onclick=function(){bkRun()};
 function goToday(){var t=document.querySelector("th.td"),w=document.querySelector(".w");if(!t||!w)return;var r=t.getBoundingClientRect(),q=w.getBoundingClientRect();var fw=w.querySelector("th").offsetWidth;w.scrollLeft+=(r.left-q.left)-fw}
 pal();render();
 setTimeout(goToday,50);
@@ -2621,6 +2632,9 @@ function lmdgResetLink(){try{if(!localStorage.getItem(LMDG_CFG))return}catch(e){
 DL={save:function(o){return new Promise(function(ok,no){var f=null;try{f=new File([o.data],o.filename,{type:o.data.type||"application/octet-stream"})}catch(x){}
   function dl(){var a=document.createElement("a"),u=URL.createObjectURL(o.data);a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},4000);ok()}
   if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).then(function(){ok()},function(e){if(e&&e.name=="AbortError")no({code:"declined"});else dl()});else dl()})}};
+DL.saveMany=function(a){return new Promise(function(ok,no){var fl=[];try{fl=a.map(function(o){return new File([o.data],o.filename,{type:"application/json"})})}catch(x){}
+  if(fl.length&&navigator.canShare&&navigator.canShare({files:fl}))navigator.share({files:fl}).then(function(){ok()},function(e){if(e&&e.name=="AbortError")no({code:"declined"});else dlAll()});else dlAll();
+  function dlAll(){a.forEach(function(o,i){setTimeout(function(){var q=document.createElement("a"),u=URL.createObjectURL(o.data);q.href=u;q.download=o.filename;document.body.appendChild(q);q.click();setTimeout(function(){URL.revokeObjectURL(u);q.remove()},4000)},i*700)});ok()}})};
 function lgMsg(t){$("lgm").textContent=t||""}
 function migrate(){
   return Promise.resolve(); /* LMD Gemini: separate data, nothing copied */
@@ -3173,7 +3187,7 @@ function supRemind(sh){var e=emps().filter(function(x){return x.g==1&&x.s==sh})[
 function fzCan(p){return key(bizNow())>=p+'-25'}
 function fzOpen(p){p=p||pid();var on=((RO.f||{}).fz||{})[p],e=fzCan(p);sheet('<b>Freeze month · '+p+'</b><div class="lb" style="font-size:12px;margin-top:6px">'+(on?'This month is frozen: no code can be added, changed or cleared in it. Unfreeze only if you really need to correct something.':e?'You can freeze it now (from the 25th). Review Payroll and make the archive first. If a mark needs correcting later, unfreeze, fix it and freeze again.':'You can freeze a month from its 25th.')+'</div><div class="bar">'+(on?'<button data-a="fz0" data-p="'+p+'">🔓 Unfreeze</button>':'<button data-a="fz1" data-p="'+p+'"'+(e?'':' disabled style="opacity:.4"')+'>🔒 Freeze this month</button>')+'<button data-a="x">Close</button></div>')}
 function fzDue(){var b=bizNow(),d=b.getDate(),y=b.getFullYear(),m=b.getMonth()+1;if(d>=25){}else if(d<=3){m--;if(m<1){m=12;y--}}else return null;var p=y+'-'+pad(m);return((RO.f||{}).fz||{})[p]?null:p}
-function runQ(q){if(q=='ac'){acOpen();return}if(q=='sl'){slOpen();return}if(q=='ap'){apOpen();return}if(q=='w2copy'){w2Open();return}if(q=='fz'){fzOpen();return}if(q=='cl'){clOpen();return}if(q=='cust'){custOpen();return}if(q=='restore'){if(ready)impA();return}var b=$(q);if(b)b.click()}
+function runQ(q){if(q=='ac'){acOpen();return}if(q=='sl'){slOpen();return}if(q=='ap'){apOpen();return}if(q=='w2copy'){w2Open();return}if(q=='fz'){fzOpen();return}if(q=='cl'){clOpen();return}if(q=='cust'){custOpen();return}if(q=='restore'){if(ready)impA();return}if(q=='bk2'){bkWebOpen();return}var b=$(q);if(b)b.click()}
 $('dash').addEventListener('click',function(e){
   var inf=e.target.closest('[data-info]');if(inf){inf.closest('.dcard').classList.toggle('hon');return}
   var nl=e.target.closest('[data-nl]');if(nl){nlOpen(nl.dataset.nl,nl.dataset.dk);return}
@@ -3254,7 +3268,7 @@ gb.addEventListener('click',function(e){var t=e.target.closest('[data-m]');if(t)
 
 /* ---------- Reports / More pages ---------- */
 var PR=[['pd','📄','Month PDF','#e11d48'],['p2','⏱','Overtime PDF','#f59e0b'],['mm','📊','LMD Monthly','#2563eb'],['ac','📒','ASSC month check','#0d9488'],['sl','📦','Month seal','#9333ea'],['ap','🗄','Archive profile','#0ea5e9'],['xl','📗','Excel','#16a34a'],['fu','📈','Follow-up','#7c3aed'],['tr','📋','Track forms','#0891b2'],['al','🗓','Landmark archive','#4f46e5'],['ar','🔒','Archive','#64748b']];
-var PM=[['rp','📥','Shift report','#2563eb'],['rc','📒','Roll-call','#f59e0b'],['fx','🗂','Create form','#7c3aed'],['nm','👥','Names','#0891b2'],['cb','🪪','Contacts','#16a34a'],['bk','⬇️','Backup','#2563eb'],['restore','♻️','Restore','#e11d48'],['w2copy','🪪','Copy ID scans from LMD web2','#4f46e5'],['fz','🔒','Freeze month','#b45309'],['cl','🕘','Change log','#0891b2'],['hs','📲','Home Screen','#64748b']];
+var PM=[['rp','📥','Shift report','#2563eb'],['rc','📒','Roll-call','#f59e0b'],['fx','🗂','Create form','#7c3aed'],['nm','👥','Names','#0891b2'],['cb','🪪','Contacts','#16a34a'],['bk','⬇️','Backup','#2563eb'],['bk2','📦','Backup for LMD web / web2','#0ea5e9'],['restore','♻️','Restore','#e11d48'],['w2copy','🪪','Copy ID scans from LMD web2','#4f46e5'],['fz','🔒','Freeze month','#b45309'],['cl','🕘','Change log','#0891b2'],['hs','📲','Home Screen','#64748b']];
 function tiles(a){return '<div class="tiles">'+a.map(function(x){return '<button data-q="'+x[0]+'" style="--tc:'+x[3]+'"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('')+'</div>'}
 $('pgr').innerHTML='<h2>Reports</h2><p class="lb">PDFs, Excel and archives for the period shown above.</p>'+tiles(PR);
 $('pgm').innerHTML='<h2>More</h2><p class="lb">Shift tools, names, contacts and your backups.</p>'+tiles(PM);
