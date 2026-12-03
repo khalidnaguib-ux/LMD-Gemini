@@ -8,7 +8,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v103</title>
+<title>LMD Gemini v104</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -134,7 +134,7 @@ tr.gh td{font-weight:700;letter-spacing:.01em}
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 #er{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 #tab{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--gl);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-top:1px solid var(--bd)}
-#tab button{background:none;border:none;box-shadow:none;border-radius:16px;padding:4px 0 2px;color:var(--mu);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+#tab button{background:none;border:none;box-shadow:none;border-radius:16px;padding:4px 0 2px;color:var(--mu);font-size:12.1px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
 #tab button i{width:34px;height:30px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-style:normal;transition:background-color .15s}
 #tab button svg{width:20px;height:20px}
 #tab button.on{color:var(--tx)}
@@ -217,7 +217,7 @@ button.armed{background:#e11d48!important;color:#fff!important;border-color:#e11
 .pgx h2{margin:16px 14px 4px;font-size:22px;letter-spacing:-.02em}
 .pgx p.lb{margin:0 14px 6px;font-size:13px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px}
-.tiles button{border:none;background:var(--card);box-shadow:var(--sh1);border-radius:20px;padding:16px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;line-height:1.2;min-width:0}
+.tiles button{border:none;background:var(--card);box-shadow:var(--sh1);border-radius:20px;padding:16px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13.2px;line-height:1.2;min-width:0}
 .tiles button i{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;font-style:normal;background:color-mix(in srgb,var(--tc,#2563eb) 14%,transparent)}
 
 .shb{border-top:1px solid var(--bd);padding-top:12px;margin-top:12px}.shb.cur{border-top:none;padding-top:0;margin-top:0}
@@ -313,14 +313,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v103</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v104</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v103</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v104</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -901,7 +901,7 @@ function gModels(key){if(GMOK)return GMOK;GMOK=fetch("https://generativelanguage
 function gCall(key,body,i){return gModels(key).then(function(){return gCall0(key,body,i)})}
 function gCall0(key,body,i){var n=i%GMODELS.length,tr=Math.floor(i/GMODELS.length);
   return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+GMODELS[n]+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error((j.error&&j.error.message)||"api");e.st=r.status;throw e}return j})}).catch(function(e){
-    if(e&&e.st&&[429,500,502,503,504,404].indexOf(e.st)>=0&&i<GMODELS.length*2-1){if(i%GMODELS.length==GMODELS.length-1)err("Google is busy - trying again…","#8a8a82",8000);return new Promise(function(ok){setTimeout(ok,i%GMODELS.length==GMODELS.length-1?4000:600)}).then(function(){return gCall(key,body,i+1)})}
+    if(e&&e.st&&[429,500,502,503,504,404].indexOf(e.st)>=0&&i<GMODELS.length*3-1){if(i%GMODELS.length==GMODELS.length-1)err("Google is busy - trying again…","#8a8a82",8000);return new Promise(function(ok){setTimeout(ok,i%GMODELS.length==GMODELS.length-1?4000:600)}).then(function(){return gCall(key,body,i+1)})}
     throw e})}
 function idRead(id,manual){
   if(OCRB||!$("fi"))return;var f=$("fi"),fa=$("fa");if(!manual&&f&&f.value&&fa&&fa.value)return;
@@ -918,7 +918,7 @@ function idRead(id,manual){
         var inf=idInfo(fi.value);
         if(fx&&!fx.value&&(R.name||inf)){fx.value=[R.name?"Name on ID: "+R.name:"",inf?"Born "+fd(inf.dob)+" · "+(inf.male?"Male":"Female")+(inf.gov?" · "+inf.gov:""):""].filter(Boolean).join(" · ");got.push("details")}
         err(got.length?"Read: "+got.join(", ")+(!ad&&fa2&&!fa2.value?" · address not readable, type it":"")+" - check, then Save":"Could not read the card - try a clearer photo","#2f9e5b",6000)})})
-  }).catch(function(e){if(e&&(e.st==400||e.st==403)&&/key|API/i.test(e.message||"")){GKEY=null;DB.collection("data/users/"+UID).doc("gkey").delete().catch(function(){});err("The Google key was refused - tap Read ID to enter a new one")}else if(e&&e.st==429)err("Google free limit reached - try again in a minute");else if(e&&e.st)err("Google said "+e.st+": "+String(e.message||"").slice(0,110),"#d64545",9000);else err("No connection to Google ("+String(e&&e.message||e).slice(0,60)+")","#d64545",7000)}).then(function(){OCRB=false;var b2=$("dcrd");if(b2){b2.disabled=false;b2.textContent="🔎 Read ID"}})
+  }).catch(function(e){if(e&&(e.st==400||e.st==403)&&/key|API/i.test(e.message||"")){GKEY=null;DB.collection("data/users/"+UID).doc("gkey").delete().catch(function(){});err("The Google key was refused - tap Read ID to enter a new one")}else if(e&&e.st==429)err("Google free limit reached - try again in a minute");else if(e&&[500,502,503,504].indexOf(e.st)>=0)err("Google is busy right now - tap Read ID again in a minute","#d64545",9000);else if(e&&e.st)err("Google said "+e.st+": "+String(e.message||"").slice(0,110),"#d64545",9000);else err("No connection to Google ("+String(e&&e.message||e).slice(0,60)+")","#d64545",7000)}).then(function(){OCRB=false;var b2=$("dcrd");if(b2){b2.disabled=false;b2.textContent="🔎 Read ID"}})
 }
 
 function docsView(id,j){docsGet(id).then(function(a){if(!a[j])return;var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:12px";o.innerHTML='<img src="'+a[j]+'" alt="" style="max-width:100%;max-height:100%;border-radius:8px;background:#fff">';o.onclick=function(){o.remove()};document.body.appendChild(o)})}
@@ -1109,11 +1109,11 @@ function ppForm(F,s,site,per){
   var x=cv.getContext('2d');x.scale(PSC,PSC);x.fillStyle='#fff';x.fillRect(0,0,W,H);
   function ln(a,b,c,d,w,dash){x.strokeStyle=BK;x.lineWidth=w||1.3;x.setLineDash(dash||[]);x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.setLineDash([])}
   function bx(a,b,w,h,lw){x.strokeStyle=BK;x.lineWidth=lw||1.3;x.strokeRect(a,b,w,h)}
-  function tx(t,cx,cy,sz,al,mw,fw){t=String(t);var z=Math.round(sz*(FL?1.25:1.1));/* v95: black printed text 10% larger, blue filled-in text 25% larger and shrunk to fit its box */x.font=(fw||'bold')+' '+z+'px '+FN;x.direction='rtl';
+  function tx(t,cx,cy,sz,al,mw,fw){t=String(t);var z=sz;/* v104: text back to its size before v92 */x.font=(fw||'bold')+' '+z+'px '+FN;x.direction='rtl';
     if(mw)while(z>11&&x.measureText(t).width>mw){z--;x.font=(fw||'bold')+' '+z+'px '+FN}
     x.fillStyle=FL?BL:BK;x.textAlign=al||'center';x.textBaseline='middle';x.fillText(t,cx,cy)}
   function tf(){FL=1;tx.apply(null,arguments);FL=0}
-  function wd2(t,sz){x.font='bold '+Math.round(sz*1.1)+'px '+FN;return x.measureText(t).width}
+  function wd2(t,sz){x.font='bold '+sz+'px '+FN;return x.measureText(t).width}
   bx(12,12,W-24,H-24,3);
   tx('الشركة الأفريقية للأمن والحراسة',955,50,30,'right');ln(955-wd2('الشركة الأفريقية للأمن والحراسة',30),68,955,68,2);
   tx('قطاع العمليــــــات',955,96,26,'right');ln(655,111,955,111,1.5);
@@ -1139,7 +1139,7 @@ function ppForm(F,s,site,per){
   var y=y0+64+150+14;
   function tn(e,cx,cy){var fdy=e&&e.i&&jDay(e.i)==key(d);
     if(!fdy){tf(e.n,cx,cy,21,'center',400);return}
-    var lab='(اول يوم عمل)',z=26,gp=8,wn,wl;x.direction='rtl';x.font='bold '+z+'px '+FN;wn=x.measureText(e.n).width;wl=x.measureText(lab).width;
+    var lab='(اول يوم عمل)',z=21,gp=8,wn,wl;x.direction='rtl';x.font='bold '+z+'px '+FN;wn=x.measureText(e.n).width;wl=x.measureText(lab).width;
     while(z>11&&wn+gp+wl>400){z--;x.font='bold '+z+'px '+FN;wn=x.measureText(e.n).width;wl=x.measureText(lab).width}
     var rx=cx+(wn+gp+wl)/2;x.textAlign='right';x.textBaseline='middle';x.fillStyle=BL;x.fillText(e.n,rx,cy);x.fillStyle=BL;x.fillText(lab,rx-wn-gp,cy)}
   SC.forEach(function(q){var k=q[3],l=q[1],r;
