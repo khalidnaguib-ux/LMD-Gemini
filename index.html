@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v94</title>
+<title>LMD Gemini v95</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -154,7 +154,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .dcard{position:relative}.dcard .dhelp{display:none}.dcard.hon .dhelp{display:block}
 .dinfo{position:absolute;top:8px;right:10px;width:28px;height:28px;min-width:0;padding:0;border-radius:50%;border:1px solid #60a5fa;background:rgba(96,165,250,.18);color:#60a5fa;font-size:15px;line-height:26px;text-align:center;cursor:pointer}
 .rvsum{position:relative}.rvsum .dhelp{display:none}.rvsum.hon .dhelp{display:block}
-.dqg button,.abtn button{position:relative}.tipb{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:6px;border-radius:50%;border:1px solid #60a5fa;background:rgba(96,165,250,.18);color:#60a5fa;font:600 12px/1 system-ui,sans-serif;font-style:normal;cursor:pointer;vertical-align:middle;flex:none;text-transform:none;letter-spacing:0}#thm>.tipb,#gls>.tipb{top:-6px!important;right:-6px!important}.tipb.abs{position:absolute;top:3px;right:3px;margin:0;width:16px;height:16px;font-size:11px;z-index:2}#tipbx{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;z-index:100001;display:none;padding:14px 16px;border-radius:16px;background:var(--card);color:var(--tx);border:1.5px solid #60a5fa;box-shadow:0 8px 30px rgba(0,0,0,.45);font-size:14px}
+.dqg button,.abtn button{position:relative}.tipb{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:6px;border-radius:50%;border:1px solid #60a5fa;background:rgba(96,165,250,.18);color:#60a5fa;font:600 12px/1 system-ui,sans-serif;font-style:normal;cursor:pointer;vertical-align:middle;flex:none;text-transform:none;letter-spacing:0}#thm>.tipb,#gls>.tipb{top:-6px!important;right:-6px!important}#tab button{position:relative}#tab button i.tipb{position:absolute;top:0;right:calc(50% - 26px);width:14px;height:14px;min-width:0;font-size:10px;border-radius:50%;margin:0;transition:none}.tipb.abs{position:absolute;top:3px;right:3px;margin:0;width:16px;height:16px;font-size:11px;z-index:2}#tipbx{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;z-index:100001;display:none;padding:14px 16px;border-radius:16px;background:var(--card);color:var(--tx);border:1.5px solid #60a5fa;box-shadow:0 8px 30px rgba(0,0,0,.45);font-size:14px}
 .dcard.hon .dinfo,#sh.hon .dinfo,.rvsum.hon .dinfo{background:#3b82f6;border-color:#3b82f6;color:#fff}
 #sh .dhelp{display:none}#sh.hon .dhelp{display:block}
 .sinfo{position:sticky;top:0;height:0;text-align:right;z-index:3}.sinfo .dinfo{position:static;display:inline-block;margin:-6px -4px 0 0}
@@ -309,14 +309,14 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v94</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v95</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="py"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5V8M12 16v1.5"/></svg></i>Payroll</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v94</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v95</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -688,6 +688,42 @@ tipAdd('#sh .rr[style*="flex-wrap"] > span:nth-child(3)',function(el){return /Le
 tipAdd('#sh .rr[style*="flex-wrap"] > span:nth-child(4)',function(el){return el.parentNode.querySelector('input[data-id]')?PYT.tot:''});
 tipAdd('#sh .rr',function(el){var b=el.querySelector('b');return b&&b.textContent=='Total'&&el.children.length==2?PYT.sum:''});
 tipAdd('#sh [data-a="pyx"]',PYT.pyx,'abs');
+/* ----- Info symbols: More page, tab bar and its sheets (v95) ----- */
+tipAdd('#pgm h2','More: shift tools, names, contacts, backups and month-end actions.');
+var MQ={rp:'Shift report: paste the supervisor\'s WhatsApp shift report; the app reads it and shows what it will apply to the roster before you confirm. It also holds the supervisor\'s form link.',
+rc:'Roll-call: the daily attendance sheet for any day (day, night or both). Make the picture, send it to WhatsApp, share it or save it.',
+fx:'Create form: writes forms (penalty, leave, clearance and similar) for one person or for all employees. They are saved and tracked.',
+nm:'Names: the list of removed names. You can restore a name to the roster or delete it for good.',
+cb:'Contacts: the contact card of every person (ID, code, address, phone, joining date, ID scan). You can import from a sheet or restore attendance from here.',
+bk:'Backup: saves one file with all your data to your phone or computer. Do it at month end; the app reminds you when it is old.',
+restore:'Restore: brings data back from a backup file (attendance for every month, names, contact cards, signature and saved forms). Use it only when you really need to.',
+w2copy:'Copy ID scans from LMD web2: copies the ID scans and archive pages that backups do not carry. LMD web2 is only read, nothing there changes.',
+fz:'Freeze month: locks a pay period so no code can be added, changed or cleared in it. Available from the 25th. You can unfreeze, fix and freeze again.',
+cl:'Change log: every mark added, changed or cleared, newest first (the last 80), with the old and new value.',
+hs:'Home Screen: shows how to add the app to your phone\'s home screen so it opens like an app.'};
+Object.keys(MQ).forEach(function(k){tipAdd('#pgm [data-q="'+k+'"]',MQ[k],'abs')});
+tipAdd('#tab button',function(el){var t=el.getAttribute('data-t')||el.getAttribute('data-q');return {today:'Today: the dashboard with the shift steps, warnings and quick actions.',roster:'Roster: mark attendance day by day or in the month grid.',reports:'Reports: PDFs, Excel, archives and month-end tools.',py:'Payroll: each person\'s pay for the period with all calculations.',more:'More: shift report, roll-call, forms, names, contacts, backup and settings.'}[t]||''},'abs');
+tipAdd('.dcust button','Show, hide or reorder the cards on the Today screen. It only changes how Today looks on this phone.');
+tipAdd('#sh [data-dq]',function(el){var a=el.getAttribute('data-dq');return a=='up'?'Move this card up.':a=='dn'?'Move this card down.':'Show or hide this card on the Today screen.'},'abs');
+tipAdd('#sh [data-a="fz1"]','Locks this pay period. After freezing, marks cannot change until you unfreeze.','abs');
+tipAdd('#sh [data-a="fz0"]','Unlocks this pay period so marks can be changed again. Freeze it again when you finish.','abs');
+tipAdd('#sh [data-a="ci"]','Copy rows from Excel (name, national ID, address, joining date, mobile) and paste them. Names are matched to the roster and the cards are filled.','abs');
+tipAdd('#sh [data-a="ia"]','Opens the Restore attendance sheet: bring back data from a backup file.','abs');
+tipAdd('#sh [data-a="bkp"]','Choose a backup file (backup-….json) from your phone. It is only loaded into the box; nothing is restored until you tap Restore.','abs');
+tipAdd('#sh [data-a="rs"]','Puts this person back on the roster.','abs');
+tipAdd('#sh [data-a="dl"]','Deletes this person for good: the name, the contact card and the attendance. It asks you to confirm first and cannot be undone.','abs');
+tipAdd('#sh #w2go','Copies the missing ID scans from LMD web2. It asks you to sign in with Google first.','abs');
+tipAdd('#sh [data-a="rmd"]','Show the day shift in the roll-call picture.','abs');
+tipAdd('#sh [data-a="rmn"]','Show the night shift in the roll-call picture.','abs');
+tipAdd('#sh [data-a="rmb"]','Show both shifts in the roll-call picture.','abs');
+tipAdd('#sh [data-a="rd-"]','Go to the previous day.','abs');
+tipAdd('#sh [data-a="rd+"]','Go to the next day.','abs');
+tipAdd('#sh [data-a="rh"]','Opens the share sheet of your phone with the picture, so you can send it to any app.','abs');
+tipAdd('#sh [data-a="rv"]','Saves the roll-call picture as an image file.','abs');
+tipAdd('#sh #rcwa,#sh #fuwa','Opens WhatsApp with the number above and the text ready; attach the picture there.','abs');
+tipAdd('#sh [data-a="fx_m1"]','One person: pick the form, the person and write the text.','abs');
+tipAdd('#sh [data-a="fx_m2"]','All employees: make the same form for everyone at once.','abs');
+tipAdd('#sh [data-a="cpl"]','Copies the app link so you can paste it into your browser.','abs');
 function openP(id){
   SID=id;var i=pinfo(id),g=RO.g[id]==null?i[1]:RO.g[id],h='<b>'+esc(i[0][0])+'</b><div class="bar">';
   if(g==2)h+='<button data-a="mv" data-t="3">Move to night shift</button>';
