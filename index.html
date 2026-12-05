@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v118</title>
+<title>LMD Gemini v119</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -360,14 +360,14 @@ html.glass[data-theme="light"] #tab::before{background:linear-gradient(180deg,rg
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v118</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v119</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v118</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v119</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -1408,6 +1408,7 @@ function tmUi(z){var s=z[0],C=ppCalc(RC[s],s),sp=tmSplit(C,s),pts=tmPts(),P=tmGe
   op=function(v,l,sl){return'<option value="'+esc(v)+'"'+(sl?' selected':'')+'>'+esc(l)+'</option>'};
   h+='<div style="margin-top:14px;font-weight:700;font-size:14px" dir="rtl">'+z[1]+'</div><div style="margin-top:6px;font-size:13px" dir="rtl">مخزن LMS ('+nS+' فرد):</div>';
   for(j=0;j<nS;j++)h+='<select dir="auto" style="width:100%;padding:10px;font-size:15px;margin-top:4px" data-s="'+s+'" data-x="'+j+'" onchange="tmLms(this)">'+op('','— بدون —',!sp.sel[j])+C.ind.map(function(e){return op(e.i,e.n,sp.sel[j]==e.i)}).join('')+'</select>';
+  var sgi=(((RO.f||{}).sg||{})[key(RCD)+'_'+s]);if(sgi){var sgc=(rpCands().filter(function(c){return c.id==sgi})[0]||{}).name||'';h+='<div style="margin-top:8px;font-size:13px;color:#2f9e5b" dir="rtl">🚪 المشرف على البوابة الرئيسية'+(sgc?' : '+esc(sgc):'')+'</div>'}
   h+='<div style="margin-top:8px;font-size:13px" dir="rtl">نقطة التامين (لاندمارك):</div>';
   sp.land.forEach(function(e){var cur=P[e.i]||'',ps=cur&&pts.indexOf(cur)<0?pts.concat([cur]):pts;
     h+='<div class="rr" style="gap:8px"><span style="flex:1" dir="auto">'+esc(ppNm(e.n,3))+'</span><select dir="auto" style="width:55%;padding:8px;font-size:14px" data-s="'+s+'" data-i="'+e.i+'" onchange="tmPt(this)">'+op('','—',!cur)+ps.map(function(p){return op(p,p,p==cur)}).join('')+'</select></div>'});
@@ -1562,6 +1563,7 @@ function rpParse(txt){
     if(/عدد\s*(ال)?افراد/.test(n)){var cm=s.match(/\d+/);if(cm)o.fCount=+cm[0];mode='after';continue}
     if(/^(ال)?(غياب|غايب)/.test(n)){mode='leave';lvT='A';continue}
     if(/^ا?جا+ز/.test(n)){mode='leave';lvT='V';continue}
+    if(/(^|\s)(ال)?مشرف\s*عل[يى]\s*(ال)?بواب/.test(n)){o.supGate=true;continue}/* supervisor covers the Main gate */
     if((m=s.match(/^(مشرف|[اإأ]داري|مدير)\s*[\/:\-]\s*(.*)$/))){
       var rl=rpNorm(m[1]),rest=m[2].trim();
       if(rl=='مشرف'){if(rest){var pp=mkP(rest,'مشرف',i);if(pp.raw)o.sup=pp.raw}}
@@ -1647,6 +1649,7 @@ function rpApply(){
   if(R.posts){var lmsIds=[];all.forEach(function(r){if(r.k=='p'&&r.id&&(r.st||r.ex)&&/lms/i.test(pp[r.id]||''))lmsIds.push(r.id)});tm[dk+'_'+sk]=Object.assign({},tm[dk+'_'+sk],{p:pp,l:lmsIds.slice(0,tmN(sk,dk))});var tk0=Object.keys(tm);if(tk0.length>80){tk0.sort();delete tm[tk0[0]]}f.tm=tm;f.pts=pts.slice(-40)}
   var sr=R.rows.filter(function(r){return r.k=='s'})[0];
   if(R.act&&sr&&sr.id){var ac=Object.assign({},f.act);ac[dk+'_'+sk]=sr.id;f.act=ac}
+  var sg=Object.assign({},f.sg);if(R.P.supGate&&sr&&sr.id)sg[dk+'_'+sk]=sr.id;else delete sg[dk+'_'+sk];f.sg=sg;/* supervisor on the Main gate */
   var rp=Object.assign({},f.rpt);rp[dk+'_'+sh]={t:R.txt.slice(0,6000),at:Date.now()};var rk=Object.keys(rp).sort();while(rk.length>40){delete rp[rk.shift()]}f.rpt=rp;
   if(R.P.code){var rn2=(f.rpn||[]).slice();rn2.push((R.P.rn||'')+'|'+R.P.code);f.rpn=rn2.slice(-100)}
   RO.f=f;saveRO();
@@ -1688,6 +1691,7 @@ function rpHtml(){
   var dsf=pr.filter(function(r){return r.ds}).length,dsm=P.dsCount==null?'':(P.dsCount==dsf?' · تطبيق '+dsf+' ✓':' · ⚠ تطبيق: found '+dsf+', message says '+P.dsCount);
   h+=rpVerHtml();
   (R.pw||[]).forEach(function(t){h+='<div style="color:#d64545;font-weight:600">⚠ '+esc(t)+'</div>'});
+  if(R.P.supGate){var gsr=R.rows.filter(function(r){return r.k=='s'})[0];h+='<div dir="rtl" style="color:#2f9e5b;font-weight:600;margin:6px 0">🚪 المشرف على البوابة الرئيسية'+(gsr&&gsr.id&&R.C.filter(function(c){return c.id==gsr.id})[0]?' : '+esc(R.C.filter(function(c){return c.id==gsr.id})[0].name):'')+'</div>'}
   var okc=P.count==null?'':(P.count==pr.length?' ✓ matches the '+P.count+' in the message':' ⚠ the message says '+P.count);
   h+='<div style="font-size:13px;color:var(--mu,#888);margin-bottom:6px">'+pr.length+' present found'+okc+dsm+' · '+lv.length+' on leave'+(P.empty.length?' · '+P.empty.length+' empty post'+(P.empty.length>1?'s':'')+' ('+esc(P.empty.join('، '))+')':'')+(!P.shift?' · ⚠ shift not found in the message':'')+(!P.date?' · ⚠ date not found in the message':'')+'</div>';
   if(sr){h+='<div style="font-weight:700;margin-top:10px">Supervisor (مشرف)</div>'+rpRow(sr,R.rows.indexOf(sr),'r');
