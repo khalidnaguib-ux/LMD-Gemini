@@ -1,4 +1,4 @@
-# LMD Gemini: rules and effects (stable snapshot, v124)
+# LMD Gemini: rules and effects (stable snapshot, v125)
 
 Read this before changing anything. Anything here that the owner has not asked to change must stay exactly as it is.
 
@@ -43,6 +43,7 @@ Read this before changing anything. Anything here that the owner has not asked t
 - Day shift Follow-up step does not exist on Friday and Saturday (business-day date). Night shift unchanged.
 - Supervisor link: the Main gate is a normal post. The form (LMD form) asks "هل أنت المكلّف بالبوابة الرئيسية؟"; a yes adds the line "المشرف على البوابة الرئيسية" which the Shift report reader shows and stores (`RO.f.sg`).
 - Forms: the memo is the first and default type. Memo has a "General (no employee)" mode. Exclusion memos mark the person EX and turn the name red from the exclusion date.
+- Motorcycle maintenance memo (مذكرة صيانه الدراجه الناريه): a general memo with `v.bk=1`, preset text and a رقم العداد box printed as "رقم العداد: N كم". Approved ones are listed in ملف الدراجه الناريه (date, رقم العداد, رقم العداد منذ آخر صيانه = this reading minus the previous one) with an all-in-one PDF.
 - Deleted forms (memos and drafts) go to "Recently deleted" in Forms for 30 days (kept in `RO.f.fdel`, last 30 entries) and can be restored with their documents. After 30 days they and their documents are gone for good.
 - Read ID uses the owner's own Google Gemini key. Add ID from PDF is in LMD web and LMD web2, not here.
 - The assistant card only warns and suggests. It never changes data.

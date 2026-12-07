@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v124</title>
+<title>LMD Gemini v125</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -360,14 +360,14 @@ html.glass[data-theme="light"] #tab::before{background:linear-gradient(180deg,rg
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v124</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v125</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v124</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v125</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -698,6 +698,7 @@ if(a=="mtsave"){fmIn();var nn=($('mtn').value||'').trim();if(!nn){err('Type a te
   if(a=="fx_at"){$("fxin").click();return}
   if(a=="fx_atx"){FX.at=[];fxRender();return}
   if(a=="fx_open"){fmOpenH(+b.dataset.h);return}
+if(a=="bk_new"){bkNew();return}if(a=="bk_file"){bkFile();return}if(a=="bk_pdf"){bkPdf();return}if(a=="bk_back"){fxOpen();return}
   if(a=="adv_rf"){FM.v.rows=advRows();fmRender();fmEdit();return}
   if(a=="m_un"){FM.st="draft";fmRec("draft");fmEdit();return}
   if(a=="cs_pad"){CSR=SID;sgOpen(false,true);return}
@@ -2293,10 +2294,11 @@ function fmDraw(){
     var tt=(v.to||'').trim(),en=(v.end||'').trim(),gr=(v.greet||'').trim();if(tt=='السيد رئيس')tt+=' ..........';if(tt)P(tt,36,64,1);if(gr)P(gr,36,64,0);
     if(v.about=='نعم'){y+=6;P('بخصوص '+(v.role?v.role+' ':'')+(v.name||'')+(v.code?' - كود '+v.code:''),36,64,1)}y+=14;
     var PFC=(v.pf&&FMPF&&FMPF.h==v.pf)?FMPF.cv:null,PW=W-200,PH=PFC?Math.round(PW*PFC.height/PFC.width):0;
-    var ps=(v.body||'').split('\n'),sz=36,av=PFC?H-y-(PH+40+110+160):H-y-440,cn=function(z){var n=0;ps.forEach(function(q){n+=q.trim()?wrap(q,z,R-L).length:.6});if(en)n+=1.6;return n*z*1.75};
+    var ps=(v.body||'').split('\n'),sz=36,av=PFC?H-y-(PH+40+110+160):H-y-440,cn=function(z){var n=0;ps.forEach(function(q){n+=q.trim()?wrap(q,z,R-L).length:.6});if(en)n+=1.6;if(v.bk)n+=1.6;return n*z*1.75};
     while(sz>22&&cn(sz)>av)sz-=2;
     var lh=Math.round(sz*1.75);
     ps.forEach(function(q){if(!q.trim()){y+=Math.round(lh*.6);return}P(q,sz,lh,0)});
+    if(v.bk){y+=Math.round(lh*.6);P('رقم العداد: '+(String(v.km||'').trim()||'..........')+' كم',sz,lh,1)}
     if(en){y+=Math.round(lh*.6);P(en,sz,lh,0)}
     y+=PFC?110:130;SIGB(y,fmSL());if(PFC)x.drawImage(PFC,(W-PW)/2,H-40-PH,PW,PH)}
   else if(t=='exc'){
@@ -2451,8 +2453,36 @@ function fxRender(){
   if(one)h+=fxFields(FX.t);
   else h+='<label class="lb" style="display:block;margin-top:8px;font-size:12px">Reason / text for all (optional)<input type="text" id="fxr" dir="auto" value="'+esc(FX.reason)+'" onchange="fxIn()" style="width:100%;padding:10px;margin-top:4px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px;box-sizing:border-box"></label>';
   h+=one?'<div class="bar"><button data-a="fx_one"'+(FX.pid?'':' disabled')+'>✔ Create and open</button><button data-a="x">Close</button></div>'+(dcList().length?'<div class="bar"><button data-a="dc_open">📦 Collect documents ('+dcList().length+')</button></div>':''):'<div class="bar"><button data-a="fx_go"'+(n?'':' disabled')+'>✔ Create '+n+' form'+(n==1?'':'s')+'</button><button data-a="x">Close</button></div>';
+  h+='<div class="bar"><button data-a="bk_new">🏍 مذكرة صيانه الدراجه الناريه</button><button data-a="bk_file">📁 ملف الدراجه الناريه ('+bkList().length+')</button></div>';
   var nd=fdLive(RO.f).length;h+='<div class="bar"><button data-a="fd_open">🗑 Recently deleted'+(nd?' ('+nd+')':'')+'</button></div>';
   sheet(h)}
+var BKT='برجاء مخاطبة السادة الشؤون الإدارية لدفع طاقم صيانة للدراجة النارية.';
+function bkList(){return(RO.fm||[]).filter(function(e){return e.t=='memo'&&e.v&&e.v.bk&&e.s=='signed'}).sort(function(a,b){var x=(a.v.date||a.d||'')+'|'+a.h,y=(b.v.date||b.d||'')+'|'+b.h;return x<y?-1:x>y?1:0})}
+function bkNum(k){var q=String(wd(k||'')).replace(/[^\d.]/g,'');return q?+q:null}
+function bkRows(){var L=bkList(),prev=null;return L.map(function(e){var k=bkNum(e.v.km),d=(k!=null&&prev!=null)?k-prev:null;if(k!=null)prev=k;return{e:e,k:k,d:d}})}
+function bkNew(){var L=lay(),id=FX.pid&&RO.c[FX.pid]?FX.pid:'';if(!id)L.forEach(function(g){g[1].forEach(function(p){if(!id)id=p[3]})});if(!id){err('Add a name to the roster first');return}
+  var o=fxMake(id,'memo');o.v.about='لا';o.v.role='';o.v.name='';o.v.code='';delete o.v.nidOn;delete o.v.cd;delete o.v.needEs;o.v.one=1;o.v.bk=1;o.v.body=BKT;o.v.km='';o.st='draft';o.h=Date.now();
+  FM=o;fmRec('draft');SID=id;fmSigLoad();FMAT=[];fmEdit();setTimeout(function(){var k=$('fn_km');if(k){k.scrollIntoView({block:'center'});k.focus()}},250)}
+function bkFile(){var R=bkRows(),fmt=function(n){return n==null?'—':String(n)};
+  var h='<b>ملف الدراجه الناريه</b><div class="lb" style="font-size:12px;margin-top:4px">Approved motorcycle maintenance memos ('+R.length+'). Tap one to open it.</div>';
+  if(!R.length)h+='<div class="lb" style="padding:12px 0">No approved motorcycle memo yet. Make one with 🏍 مذكرة صيانه الدراجه الناريه, type رقم العداد, then approve it.</div>';
+  else{h+='<div style="max-height:52vh;overflow:auto;margin-top:8px;border:1px solid var(--bd);border-radius:10px"><table dir="rtl" style="width:100%;border-collapse:collapse;font-size:13px"><tr style="background:var(--bg)"><th style="padding:8px 6px;text-align:right">التاريخ</th><th style="padding:8px 6px;text-align:center">رقم العداد</th><th style="padding:8px 6px;text-align:center">رقم العداد منذ آخر صيانه</th></tr>';
+    R.slice().reverse().forEach(function(r){h+='<tr data-a="fx_open" data-h="'+r.e.h+'" style="cursor:pointer;border-top:1px solid var(--bd)"><td style="padding:9px 6px">'+fmDMY(r.e.v.date||r.e.d,'/')+'</td><td style="padding:9px 6px;text-align:center"><b>'+esc(r.k==null?(r.e.v.km||'—'):String(r.k))+'</b></td><td style="padding:9px 6px;text-align:center">'+fmt(r.d)+'</td></tr>'});
+    h+='</table></div>'}
+  sheet(h+'<div class="bar">'+(R.length?'<button data-a="bk_pdf">⬇ All in one PDF</button>':'')+'<button data-a="bk_back">← Forms</button><button data-a="x">Close</button></div>')}
+function bkPdf(){if(!DL||!window.jspdf){err('PDF is not available here');return}var R=bkRows();if(!R.length)return;
+  var W=1240,H=1754,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#111';x.direction='rtl';
+  var T=function(t,X,Y,z,al,b){x.font=(b?'bold ':'')+z+'px Arial,Tahoma,sans-serif';x.textAlign=al;x.direction=/^[\d\-\/\s—]+$/.test(t)?'ltr':'rtl';x.fillText(t,X,Y)};
+  T('الشركة الأفريقية للأمن والحراسة',W-90,110,32,'right',1);T('موقع لاندمارك',W-90,156,32,'right',1);T('ملف الدراجه الناريه',W/2,300,46,'center',1);
+  var c=[W-90,W-430,W-760,90],y=400,rh=64;x.lineWidth=3;x.strokeStyle='#555';
+  var hd=['التاريخ','رقم العداد','رقم العداد منذ آخر صيانه'];
+  x.strokeRect(90,y,W-180,rh);hd.forEach(function(t,i){T(t,(c[i]+c[i+1])/2,y+42,28,'center',1)});
+  R.forEach(function(r,j){var yy=y+rh*(j+1);if(yy+rh>H-60)return;x.strokeRect(90,yy,W-180,rh);[fmDMY(r.e.v.date||r.e.d,'/'),r.k==null?String(r.e.v.km||'—'):String(r.k),r.d==null?'—':String(r.d)].forEach(function(t,i){x.fillStyle=i?'#1a3a9c':'#111';T(t,(c[i]+c[i+1])/2,yy+42,28,'center',i==1);x.fillStyle='#111'})});
+  for(var i=1;i<3;i++){x.beginPath();x.moveTo(c[i],y);x.lineTo(c[i],y+rh*(Math.min(R.length,Math.floor((H-60-y)/rh)-1)+1));x.stroke()}
+  var doc=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4'});doc.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297);
+  var k=[FM,FMES,FMAT,FMCDB];err('Preparing PDF…','#8a8a82',2500);FM={id:R[0].e.i,t:'memo',st:'signed',h:R[0].e.h,v:R[0].e.v};fmSigLoad();
+  setTimeout(function(){try{R.forEach(function(r){var e=r.e;FM={id:e.i,t:e.t,st:e.s,h:e.h,v:e.v};FMAT=[];FMCDB=null;fmEsLoad();doc.addPage('a4','portrait');doc.addImage(fmDraw().toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297)})}finally{FM=k[0];FMES=k[1];FMAT=k[2];FMCDB=k[3]}
+    DL.save({filename:'ملف الدراجه الناريه.pdf',data:doc.output('blob')}).catch(function(e){if(!e||e.code!='declined')err('Could not save the PDF')})},600)}
 function fxMake(id,t){var i=pinfo(id),g=fmG(id),c=RO.c[id]||{},night=g&&(g[0]==3||(g[0]<2&&g[1][2]=='N')),td=fmISO(new Date());
   var o={id:id,t:t,st:'draft',h:null,v:{name:i[0][0],code:c.k||'',shift:night?'الليلية':'النهارية',role:'',nid:c.i||'',from:'لاندمارك',date:t=='res'?fmLast25():td,maxd:'1',reason:'',lt:'عارضة',body:''}};
   if(t=='memo'){o.v.to='السيد رئيس قطاع العمليات';o.v.greet='تحية طيبة وبعد،';o.v.end='ولكم وافر التقدير والاحترام،';o.v.about='نعم';o.v.role=g?(g[0]==0?'المدير':g[0]==1?'المشرف':'الفرد'):''}
@@ -2500,7 +2530,7 @@ function fmEdit(){
     +fmF('fn_end','Closing (ولكم وافر ...)',v.end,'text','',d)}
   if(t=='pen')h+=fmF('fn_vio','Violation (المخالفة)',v.vio,'text','',d)+fmF('fn_pun','Penalty per regulation (الجزاء)',v.pun,'text','',d)+fmF('fn_date','Date',v.date,'date','',d);
   if(t=='trf')h+=fmF('fn_nid','National ID',v.nid,'text','inputmode="numeric"',d)+fmF('fn_from','From site',v.from,'text','',d)+fmF('fn_to','To site',v.to,'text','',d)+fmF('fn_hrs','Working hours',v.hrs,'text','',d)+fmF('fn_sal','Salary',v.sal,'text','',d)+fmF('fn_date','Date',v.date,'date','',d);
-  if(t=='memo')h+='<label class="lb" style="display:block;margin-top:8px;font-size:12px">Content (المحتوى)<textarea id="fn_body" dir="auto" '+(d?'disabled ':'')+'oninput="fmIn()" style="width:100%;min-height:170px;padding:10px;margin-top:4px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px;box-sizing:border-box">'+esc(v.body||'')+'</textarea></label>'+fmF('fn_end','Closing (ولكم وافر ...)',v.end,'text','',d)+mpPick(v,d)+(d?'':'<div class="rr"><input id="mtn" placeholder="Template name" dir="auto" style="flex:1"><button data-a="mtsave">Save as template</button></div>');
+  if(t=='memo')h+='<label class="lb" style="display:block;margin-top:8px;font-size:12px">Content (المحتوى)<textarea id="fn_body" dir="auto" '+(d?'disabled ':'')+'oninput="fmIn()" style="width:100%;min-height:170px;padding:10px;margin-top:4px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px;box-sizing:border-box">'+esc(v.body||'')+'</textarea></label>'+fmF('fn_end','Closing (ولكم وافر ...)',v.end,'text','',d)+(v.bk?fmF('fn_km','رقم العداد',v.km,'text','inputmode="numeric" placeholder="اكتب رقم العداد"',d):mpPick(v,d))+(d?'':'<div class="rr"><input id="mtn" placeholder="Template name" dir="auto" style="flex:1"><button data-a="mtsave">Save as template</button></div>');
   if(t!='adv'){h+='<div class="lb" style="font-size:12px;margin-top:12px">Attach documents (مرفقات) - scan or photo</div><div class="bar"><button data-a="at_add">📎 Add document</button>'+(FMAT.length?'<button data-a="at_clr">Remove all</button>':'')+'</div><input id="atin" type="file" accept="image/*" multiple hidden>'+'<label class="rr" style="cursor:pointer"><span><input type="checkbox" '+(ATID?'checked ':'')+'onchange="ATID=this.checked;fmRender()"> Print documents at real ID size (85.6 × 54 mm)</span></label>';
     FMAT.forEach(function(im,i){var o=FM.v.atl&&FM.v.atl.length==FMAT.length?FM.v.atl[i]:null,bt=function(a,x,dd){return'<button data-a="'+a+'" data-i="'+i+'"'+(dd?' data-d="'+dd+'"':'')+' style="padding:4px 10px">'+x+'</button>'};
       h+='<div class="rr" style="flex-wrap:wrap;gap:6px"><span style="flex:1;min-width:110px">📄 Document '+(i+1)+(o?' · page '+(o.p+1)+(o.p==0?' (the memo)':''):'')+'</span>'+bt('at_mv',ATM&&ATSEL==i?'✔ Done':'✥ Move')+bt('at_pm','◀ page','-1')+bt('at_pm','page ▶','1')+bt('at_rot','⟳')+bt('at_ord','▲','-1')+bt('at_ord','▼','1')+bt('at_x','🗑')+'</div>'+(ATM&&ATSEL==i&&o?'<div class="lb" style="font-size:12px">Drag it on the page preview · size</div><input type="range" min="10" max="95" value="'+Math.round(o.w*100)+'" oninput="atSz(this.value)">':'')});
@@ -2531,12 +2561,13 @@ function mpPick(v,d){var L=mpList();
   return '<label class="lb" style="display:block;margin-top:8px;font-size:12px">Penalty form under the memo (نموذج عقوبة)<select '+(d?'disabled ':'')+'onchange="mpSet(this.value)" style="width:100%;box-sizing:border-box;padding:10px;margin-top:4px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px"><option value="">None</option>'+L.map(function(e){return'<option value="'+e.h+'"'+(v.pf==e.h?' selected':'')+'>'+fmDMY(e.v.date||e.d,'/')+' · '+esc((e.v.vio||'').slice(0,40))+(e.s=='signed'?' ✔':' (draft)')+'</option>'}).join('')+'</select></label>'+(v.pf&&!d?(mpN(v.pf)?'<div class="bar"><button data-a="mp_at">📎 Add the penalty form\'s documents ('+mpN(v.pf)+')</button></div>':'<div class="lb" style="font-size:12px">The chosen penalty form has no documents - use 📎 Add document below.</div>'):'');}
 function fmIn(){
   var v=FM.v,g=function(k){var e=$(k);return e?e.value:null};
-  ['name','code','shift','role','date','maxd','reason','vio','pun','nid','from','to','hrs','sal','lt','body','end','greet','about','period'].forEach(function(k){var q=g('fn_'+k);if(q!==null)v[k]=k=='name'||k=='reason'?q.trim():q});
+  ['name','code','shift','role','date','maxd','reason','vio','pun','nid','from','to','hrs','sal','lt','body','end','greet','about','period','km'].forEach(function(k){var q=g('fn_'+k);if(q!==null)v[k]=k=='name'||k=='reason'?q.trim():q});
   if(!v.date)v.date=fmISO(new Date());
   fmRender();if(FM.h!=null){clearTimeout(FMT);FMT=setTimeout(function(){fmRec(FM.st)},800)}}
 function fmNumIn(){RO.f=Object.assign({},RO.f,{w:wd($('fmn').value).replace(/[^\d+]/g,'')});clearTimeout(FMT);FMT=setTimeout(saveRO,700);fmRender()}
 var FNT={ret:'التماس عودة',lv:'طلب إجازة عارضة',clr:'مذكرة إخلاء طرف اداري',res:'استقالة قانونية',pen:'نموذج عقوبة',trf:'إقرار نقل موظف',exc:'مذكرة استبعاد',memo:'مذكرة',adv:'كشف السلف الشهريه'};
 function fmFile(ext){var v=FM.v||{},p=[FNT[FM.t]||FM.t];if((FM.t=='clr'||FM.t=='res'||FM.t=='ret')&&v.role)p.push(v.role);if(FM.t!='adv'&&v.name&&(FM.t!='memo'||v.about=='نعم'))p.push(v.name);
+  if(FM.t=='memo'&&v.bk)p=['مذكرة صيانه الدراجه الناريه',fmDMY(v.date||fmISO(new Date()),'-')];
   var n=p.join(' ').replace(/[\\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim();return(n||'form')+'.'+ext}
 function fmWord(){
   if(!DL){err('Saving files is not available here');return}
