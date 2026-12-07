@@ -1,0 +1,53 @@
+# LMD Gemini: rules and effects (stable snapshot, v123)
+
+Read this before changing anything. Anything here that the owner has not asked to change must stay exactly as it is.
+
+## Standing rules (from the owner, Khalid Naguib)
+- Build or push only after he says "go". One change at a time, verified on his phone.
+- Each update raises the version in THREE places: the page `<title>`, the header line under the month name, the login title (`LMD Gemini vNN`). After raising it, check that the file contains the new number exactly 3 times and the old one 0 times.
+- No voice, no speech. The in-app assistant is text only; sounds are short tones only.
+- The blue (i) explanation symbol stays sparse, never on every element, and its text shows only when tapped.
+- Numbers in the LMD Monthly and LMS Monthly PDFs are in blue ink.
+- Never connect Gemini to the `lmd-web2` or `lmd-roster` Firebase projects. Keep its own `firebaseConfig` untouched.
+- One self-contained `index.html`. No build tools.
+
+## Business day and pay
+- Business day: 9:00 am to 9:00 am next day. Use `bizNow()` (now minus 9 hours) for "today". Example: an exclusion dated today turns the person's name red only when the business day reaches that date, at 9:00 am.
+- Pay period: 26th to 25th (`days()`, `pid()`).
+- Status codes: D, N, DS, V, Z, C, A, S, SM, VDS (shown V/DS), R (OUT), EX (excluded).
+- unit = net / 30. Open period: earned net counts from the joining day (or period start) to the last marked day. After the period ends, all days from joining count.
+- Leave: 5 days per full month; late joiner earns floor(days attended / 6). Unused leave pay and extra double shifts (DS minus V/DS) = unit x 1.5. Unused leave counts only after the period ends; DS counts as it happens.
+- Absence: single A = 2 units; 2-5 consecutive = 2 per day + 1; more than 5 = OUT.
+- S and SM are paid 100% and do not use the leave balance.
+- Signed penalty forms deduct: one day = 1 unit, half day = 0.5, N days = N units.
+- Compensation (500 default): only after the period ends, with no A, no signed penalty, not a late joiner.
+- Counts on the dashboard are guards only. A DS counts in both D and N.
+
+## Data
+- Roster is stored sharded in Firestore (manifest `roster` plus `r-<name>-<i>` chunks). Never store it as one document.
+- Backups: "Without scans" and "Scans only" parts. The LMD web / web2 backup route is the way to move ID scans.
+
+## Technical rules that fixed real bugs
+- The file starts with a stray short HTML document. Icon and meta tags go in the FIRST `<head>`; real CSS rules come after it. New CSS goes before the LAST `</style>`, and uses `!important` to beat the glass rules.
+- Sheets must scroll up and down only. A sheet's `scrollWidth` must equal its `clientWidth`. Hidden checkboxes inside `.hl` buttons stay 1px wide (they once made sheets slide sideways on iPhone). Never put `min-width:0` on `.bar` children (it squashes buttons).
+- Sheets (`#sh`) are solid, with the dim layer `#shd` behind them.
+
+## Look and effects to keep
+- Glass theme, light and dark. Bottom bar: Today, Roster, Reports, Roll-call, More. Payroll lives in More and in the Today card.
+- The bottom bar is fully transparent (no fill, no blur, no shadow), with a thin glass rim that fades (bright on top, soft on the sides and bottom), a halo on icons and labels, and the selected pill kept.
+- Selected day in the day strip: soft blue-violet tint in light mode (not dark).
+- Menu text is 10% larger than the original; the ASSC form text is at its original size.
+- "Roll-call" report is named LMD Daily report.
+
+## Behaviour to keep
+- Day shift Follow-up step does not exist on Friday and Saturday (business-day date). Night shift unchanged.
+- Supervisor link: the Main gate is a normal post. The form (LMD form) asks "هل أنت المكلّف بالبوابة الرئيسية؟"; a yes adds the line "المشرف على البوابة الرئيسية" which the Shift report reader shows and stores (`RO.f.sg`).
+- Forms: the memo is the first and default type. Memo has a "General (no employee)" mode. Exclusion memos mark the person EX and turn the name red from the exclusion date.
+- Read ID uses the owner's own Google Gemini key. Add ID from PDF is in LMD web and LMD web2, not here.
+- The assistant card only warns and suggests. It never changes data.
+
+## Before every update
+1. `node --check` every inline script.
+2. Open it in the test harness at 390 x 844, light and dark; check sheets do not slide sideways.
+3. Raise the version in 3 places and verify the count.
+4. Branch, pull request, merge. Then tag a release if the owner calls it stable.
