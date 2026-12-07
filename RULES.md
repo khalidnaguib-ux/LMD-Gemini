@@ -1,4 +1,4 @@
-# LMD Gemini: rules and effects (stable snapshot, v128)
+# LMD Gemini: rules and effects (stable snapshot, v129)
 
 Read this before changing anything. Anything here that the owner has not asked to change must stay exactly as it is.
 
@@ -43,7 +43,7 @@ Read this before changing anything. Anything here that the owner has not asked t
 - Day shift Follow-up step does not exist on Friday and Saturday (business-day date). Night shift unchanged.
 - Supervisor link: the Main gate is a normal post. The form (LMD form) asks "هل أنت المكلّف بالبوابة الرئيسية؟"; a yes adds the line "المشرف على البوابة الرئيسية" which the Shift report reader shows and stores (`RO.f.sg`).
 - Forms: the memo is the first and default type. Memo has a "General (no employee)" mode. Exclusion memos mark the person EX and turn the name red from the exclusion date.
-- Motorcycle maintenance memo (مذكرة صيانه الدراجه الناريه): a general memo with `v.bk=1`, kept under the pseudo-id `_bike` (never in an employee's records, tracker or warnings; old ones are migrated). New memos take the previous reading automatically (`v.kp` from the last approved memo, else the starting reading `RO.f.bk0`); the owner types only رقم العداد. Printed: رقم العداد, then رقم العداد في آخر صيانه · منذ آخر صيانه. ملف الدراجه الناريه lists approved ones (date, reading, distance since the previous reading), has the starting-reading box, '➕ Add an older memo' (date, optional reading, optional photos; stored approved+returned, `v.old`) and an all-in-one PDF (summary table, then each memo or its photo). Memo headers print the memo's own date.
+- Motorcycle maintenance memo (مذكرة صيانه الدراجه الناريه): a general memo with `v.bk=1`, kept under the pseudo-id `_bike` (never in an employee's records, tracker or warnings; old ones are migrated). New memos take the previous reading automatically (`v.kp` from the last approved memo, else the starting reading `RO.f.bk0`); the owner types only رقم العداد. Printed: رقم العداد, then رقم العداد في آخر صيانه · منذ آخر صيانه. ملف الدراجه الناريه lists approved ones (date, reading, distance since the previous reading), has the starting-reading box, '➕ Add an older memo' (date, optional reading, optional photos; stored approved+returned, `v.old`) and an all-in-one PDF (summary table, then each memo or its photo). Memo headers print the memo's own date, set in the memo's Date (التاريخ) field. A red warning shows under رقم العداد when the new reading is lower than the last maintenance reading.
 - Deleted forms (memos and drafts) go to "Recently deleted" in Forms for 30 days (kept in `RO.f.fdel`, last 30 entries) and can be restored with their documents. After 30 days they and their documents are gone for good.
 - Read ID uses the owner's own Google Gemini key. Add ID from PDF is in LMD web and LMD web2, not here.
 - The assistant card only warns and suggests. It never changes data.
