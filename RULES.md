@@ -1,4 +1,4 @@
-# LMD Gemini: rules and effects (stable snapshot, v126)
+# LMD Gemini: rules and effects (stable snapshot, v127)
 
 Read this before changing anything. Anything here that the owner has not asked to change must stay exactly as it is.
 
