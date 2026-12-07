@@ -1,4 +1,4 @@
-# LMD Gemini: rules and effects (stable snapshot, v125)
+# LMD Gemini: rules and effects (stable snapshot, v126)
 
 Read this before changing anything. Anything here that the owner has not asked to change must stay exactly as it is.
 
@@ -17,7 +17,7 @@ Read this before changing anything. Anything here that the owner has not asked t
 - Status codes: D, N, DS, V, Z, C, A, S, SM, VDS (shown V/DS), R (OUT), EX (excluded).
 - unit = net / 30. Open period: earned net counts from the joining day (or period start) to the last marked day. After the period ends, all days from joining count.
 - Leave: 5 days per full month; late joiner earns floor(days attended / 6). Unused leave pay and extra double shifts (DS minus V/DS) = unit x 1.5. Unused leave counts only after the period ends; DS counts as it happens.
-- Absence: single A = 2 units; 2-5 consecutive = 2 per day + 1; more than 5 = OUT.
+- Absence: single A = 2 units; 2-5 consecutive = 2 per day + 1; 5 A in a row = OUT from the 6th day (the app fills OUT from the 6th day on).
 - S and SM are paid 100% and do not use the leave balance.
 - Signed penalty forms deduct: one day = 1 unit, half day = 0.5, N days = N units.
 - Compensation (500 default): only after the period ends, with no A, no signed penalty, not a late joiner.
