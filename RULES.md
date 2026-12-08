@@ -58,3 +58,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v131 (counted as a guard in the message totals from v132, so the reader compares the message count with guards + second supervisor): Shift report reader recognises the form line "مشرف ثانٍ/ name": shown under "Second supervisor", matched like the supervisor and marked D/N as a supervisor. It is not a guard in the Present list or its count, and the verification code is unchanged (the form leaves him out of it).
 
 - v133: Guard card with a mobile number has "👤 Save to contacts": builds a vCard (name, mobile as +20..., company LMD) and opens the iPhone share / Add contact screen. Nothing else is saved; no data leaves the phone.
+- v134: Save to contacts opens the contact card as a page (iPhone shows "Add to Contacts") instead of the share sheet, which only offered Save to Files.
