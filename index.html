@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v130</title>
+<title>LMD Gemini v131</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -360,14 +360,14 @@ html.glass[data-theme="light"] #tab::before{background:linear-gradient(180deg,rg
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v130</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v131</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v130</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v131</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -1557,7 +1557,7 @@ function rpMatch(name,shift,C){
   if(b&&b.v>=.6)return{id:b.c.id,conf:'maybe',alts:alts};
   return{id:'',conf:'none',alts:alts}}
 function rpParse(txt){
-  var L=String(txt||'').replace(/\r/g,'').split('\n').map(rpStrip),o={date:null,shift:null,sup:'',count:null,people:[],leave:[],empty:[]},i,all=L.join('\n');
+  var L=String(txt||'').replace(/\r/g,'').split('\n').map(rpStrip),o={date:null,shift:null,sup:'',sup2:[],count:null,people:[],leave:[],empty:[]},i,all=L.join('\n');
   var dm=all.match(/(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{4})/);
   if(dm){var d=new Date(+dm[3],+dm[2]-1,+dm[1]);if(d.getFullYear()==+dm[3]&&d.getMonth()==+dm[2]-1)o.date=d}
   var si=-1;
@@ -1578,6 +1578,7 @@ function rpParse(txt){
     if(/^(ال)?(غياب|غايب)/.test(n)){mode='leave';lvT='A';continue}
     if(/^ا?جا+ز/.test(n)){mode='leave';lvT='V';continue}
     if(/(^|\s)(ال)?مشرف\s*عل[يى]\s*(ال)?بواب/.test(n)){o.supGate=true;continue}/* supervisor covers the Main gate */
+    if((m=n.match(/^(?:ال)?مشرف\s*ثان[يى]?\s*[\/:\-]\s*(.*)$/))){var p2=mkP(s.replace(/^[^\/:\-]*[\/:\-]/,'').trim(),'مشرف ثان',i);if(p2.raw)o.sup2.push(p2);continue}/* second supervisor */
     if((m=s.match(/^(مشرف|[اإأ]داري|مدير)\s*[\/:\-]\s*(.*)$/))){
       var rl=rpNorm(m[1]),rest=m[2].trim();
       if(rl=='مشرف'){if(rest){var pp=mkP(rest,'مشرف',i);if(pp.raw)o.sup=pp.raw}}
@@ -1612,7 +1613,7 @@ function rpCheck(r,c,pend){
 function rpDef(r,c,ex){
   var sh=RPM.shift,tg='',w='';
   if(r.k=='l')tg=r.type;
-  else if(r.k=='s')tg=sh;
+  else if(r.k=='s'||r.k=='s2')tg=sh;
   else if(r.k=='p'){
     if(sh=='N'&&r.ds){if(ex=='D'||ex=='DS')tg='DS';else w='(تطبيق) but not marked D on this date'}
     else if(sh=='D'&&r.ds)tg='D';
@@ -1643,6 +1644,7 @@ function rpBuild(){
   R.dk=key(R.date);R.C=rpCands();var rows=[];
   var add=function(k,raw,x){var r=Object.assign({k:k,raw:raw,post:'',ds:false,type:'V',mid:null,mst:null,mpo:null},x||{}),o2=mem[k+':'+raw];if(o2){r.mid=o2.mid;r.mst=o2.mst;r.mpo=o2.mpo}rows.push(r)};
   if(P.sup)add('s',P.sup,{post:'مشرف'});
+  (P.sup2||[]).forEach(function(p){add('s2',p.raw,{post:'مشرف ثان'})});
   P.people.forEach(function(p){add('p',p.raw,{post:p.post,ds:p.ds})});
   P.leave.forEach(function(l){add('l',l.raw,{type:l.type})});
   rows.forEach(function(r){var m=rpMatch(r.raw,sh,R.C);r.auto=m.id;r.conf=m.conf;r.alts=m.alts});
@@ -1710,6 +1712,7 @@ function rpHtml(){
   h+='<div style="font-size:13px;color:var(--mu,#888);margin-bottom:6px">'+pr.length+' present found'+okc+dsm+' · '+lv.length+' on leave'+(P.empty.length?' · '+P.empty.length+' empty post'+(P.empty.length>1?'s':'')+' ('+esc(P.empty.join('، '))+')':'')+(!P.shift?' · ⚠ shift not found in the message':'')+(!P.date?' · ⚠ date not found in the message':'')+'</div>';
   if(sr){h+='<div style="font-weight:700;margin-top:10px">Supervisor (مشرف)</div>'+rpRow(sr,R.rows.indexOf(sr),'r');
     if(R.actOK)h+='<label style="display:flex;gap:8px;align-items:center;margin:4px 0;font-size:14px"><input type="checkbox" '+(R.act?'checked ':'')+'onchange="rpAct(this.checked)"> Set as acting supervisor (قائم بالعمل) in place of '+esc(R.reg.name)+'</label>'}
+  R.rows.filter(function(r){return r.k=='s2'}).forEach(function(r,j){if(!j)h+='<div style="font-weight:700;margin-top:10px">Second supervisor (مشرف ثانٍ)</div>';h+=rpRow(r,R.rows.indexOf(r),'r')});
   h+='<div style="font-weight:700;margin-top:10px">Present ('+pr.length+')</div>';
   pr.forEach(function(r){h+=rpRow(r,R.rows.indexOf(r),'r')});
   if(!pr.length)h+='<div style="color:var(--mu,#888)">No names found in the message.</div>';

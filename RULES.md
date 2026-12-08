@@ -54,3 +54,5 @@ Read this before changing anything. Anything here that the owner has not asked t
 3. Raise the version in 3 places and verify the count.
 4. Branch, pull request, merge. Then tag a release if the owner calls it stable.
 - Resignation memo (استقالة): approving it writes its Last working day onto the card as the resignation date (`c.rs`, linked by `c.rsm` = memo id), which turns on the blue name, مستقيل in payroll and off-the-list from the next 26th. Edit again (back to draft) or deleting that memo clears it; a date typed by hand on the card is never cleared by a memo.
+
+- v131: Shift report reader recognises the form line "مشرف ثانٍ/ name": shown under "Second supervisor", matched like the supervisor and marked D/N as a supervisor. It is not a guard in the Present list or its count, and the verification code is unchanged (the form leaves him out of it).
