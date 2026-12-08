@@ -59,3 +59,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 
 - v133: Guard card with a mobile number has "👤 Save to contacts": builds a vCard (name, mobile as +20..., company LMD) and opens the iPhone share / Add contact screen. Nothing else is saved; no data leaves the phone.
 - v134: Save to contacts opens the contact card as a page (iPhone shows "Add to Contacts") instead of the share sheet, which only offered Save to Files.
+- v135: Save to contacts also writes the job title (Guard / Supervisor / Manager) and, if the card has one, the employee code as a note.
