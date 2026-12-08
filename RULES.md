@@ -1,4 +1,4 @@
-# LMD Gemini: rules and effects (stable snapshot, v129)
+# LMD Gemini: rules and effects (stable snapshot, v130)
 
 Read this before changing anything. Anything here that the owner has not asked to change must stay exactly as it is.
 
@@ -53,3 +53,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 2. Open it in the test harness at 390 x 844, light and dark; check sheets do not slide sideways.
 3. Raise the version in 3 places and verify the count.
 4. Branch, pull request, merge. Then tag a release if the owner calls it stable.
+- Resignation memo (استقالة): approving it writes its Last working day onto the card as the resignation date (`c.rs`, linked by `c.rsm` = memo id), which turns on the blue name, مستقيل in payroll and off-the-list from the next 26th. Edit again (back to draft) or deleting that memo clears it; a date typed by hand on the card is never cleared by a memo.

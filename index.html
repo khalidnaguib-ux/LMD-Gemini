@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v129</title>
+<title>LMD Gemini v130</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -360,14 +360,14 @@ html.glass[data-theme="light"] #tab::before{background:linear-gradient(180deg,rg
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v129</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v130</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v129</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v130</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -624,7 +624,7 @@ $("sh").onclick=function(e){
   if(a=="rzc"){var cz=Object.assign({},RO.c[SID]);cz.rzx=cz.rz;delete cz.rz;RO.c[SID]=cz;saveRO();render();cardV(SID);err("Cancelled","#2f9e5b",2000);return}
   if(a=="fz1"||a=="fz0"){RO.f=RO.f||{};var z=Object.assign({},RO.f.fz||{});var fp=b.dataset.p||pid();if(a=="fz1"){if(!fzCan(fp)){err("A month can be frozen from its 25th");return}z[fp]=1}else delete z[fp];RO.f.fz=z;saveRO();fzOpen(fp);err(a=="fz1"?"Month frozen":"Month unfrozen","#2f9e5b",2500);return}
   if(a=="rsx"){$("frs").value="";err("Resignation date cleared - tap Save","#2f9e5b",3000);return}
-  if(a=="rsc"){var cc=Object.assign({},RO.c[SID]);delete cc.rs;RO.c[SID]=cc;saveRO();render();cardV(SID);err("Resignation cancelled","#2f9e5b",2500);return}
+  if(a=="rsc"){var cc=Object.assign({},RO.c[SID]);delete cc.rs;delete cc.rsm;RO.c[SID]=cc;saveRO();render();cardV(SID);err("Resignation cancelled","#2f9e5b",2500);return}
   if(a=="pyx"){pyXls();return}
   if(a=="spq"){var v0=b.dataset.v;SPSEL={};spList().forEach(function(e){if(v0=='all'||(v0=='d'&&!e.night)||(v0=='n'&&e.night))SPSEL[e.id]=1});spOpen();return}
   if(a=="spap"){var nn2=($('spnp').value||'').trim();if(nn2){var pc2=spS().pcs.slice();pc2.push({n:nn2,on:1});spSave({pcs:pc2})}spOpen();return}
@@ -658,7 +658,7 @@ if(a=="mtsave"){fmIn();var nn=($('mtn').value||'').trim();if(!nn){err('Type a te
   if(a=="m_sig"){sgOpen(false);return}
   if(a=="fd_open"){fdOpen();return}
   if(a=="fd_res"){fdRestore(b.dataset.t);return}
-  if(a=="m_del"){if(!b.dataset.cf){b.dataset.cf="1";b.textContent="Tap again to delete";b.classList.add("armed");var b0=b,t0=b.dataset.tr?"🗑 Delete":"🗑 Delete draft";setTimeout(function(){if(b0&&b0.dataset.cf){delete b0.dataset.cf;b0.textContent=t0;b0.classList.remove("armed")}},4000);return}var dh=String(b.dataset.h),tr0=!!b.dataset.tr;fdTrash(dh);RO.fm=(RO.fm||[]).filter(function(q){return String(q.h)!==dh});saveRO();if(FM&&String(FM.h)===dh)FM=null;try{render();dashRender()}catch(e){}if(tr0){trOpen();err("Deleted - its effect is removed","#2f9e5b",2500)}else{fmHome(SID);err("Draft deleted","#2f9e5b",2000)}return}
+  if(a=="m_del"){if(!b.dataset.cf){b.dataset.cf="1";b.textContent="Tap again to delete";b.classList.add("armed");var b0=b,t0=b.dataset.tr?"🗑 Delete":"🗑 Delete draft";setTimeout(function(){if(b0&&b0.dataset.cf){delete b0.dataset.cf;b0.textContent=t0;b0.classList.remove("armed")}},4000);return}var dh=String(b.dataset.h),tr0=!!b.dataset.tr;(RO.fm||[]).forEach(function(q){if(String(q.h)===dh&&q.t=='res')resSync(Object.assign({},q,{s:'draft'}))});fdTrash(dh);RO.fm=(RO.fm||[]).filter(function(q){return String(q.h)!==dh});saveRO();if(FM&&String(FM.h)===dh)FM=null;try{render();dashRender()}catch(e){}if(tr0){trOpen();err("Deleted - its effect is removed","#2f9e5b",2500)}else{fmHome(SID);err("Draft deleted","#2f9e5b",2000)}return}
   if(a=="at_add"){$("atin").click();return}
   if(a=="at_x"){var xi=+b.dataset.i;FMAT.splice(xi,1);if(FM.v.atl){FM.v.atl.splice(xi,1);atCompact()}if(ATSEL==xi){ATM=false;ATSEL=null}else if(ATSEL>xi)ATSEL--;atRec();fmEdit();return}
   if(a=="at_clr"){FMAT=[];delete FM.v.atl;ATM=false;ATSEL=null;atRec();fmEdit();return}
@@ -2383,7 +2383,11 @@ function fmRender(){
 function fmRec(s){
   RO.fm=RO.fm||[];var e=null;RO.fm.forEach(function(q){if(q.h==FM.h)e=q});
   if(!e){e={h:FM.h||Date.now(),i:FM.id,t:FM.t,d:fmISO(new Date()),s:s,v:FM.v};RO.fm.push(e);FM.h=e.h;if(RO.fm.length>400)RO.fm.shift()}
-  e.s=s;e.v=FM.v;RO.fm.forEach(function(q,i){if(i<RO.fm.length-8&&q.v&&q.v.esig)delete q.v.esig});saveRO()}
+  e.s=s;e.v=FM.v;resSync(e);RO.fm.forEach(function(q,i){if(i<RO.fm.length-8&&q.v&&q.v.esig)delete q.v.esig});saveRO()}
+/* an approved resignation memo writes its Last working day onto the card (blue name, off the list from the next 26th); un-approving clears it, but only if the date came from that memo */
+function resSync(e){if(!e||e.t!='res'||!RO.c||!RO.c[e.i])return;var c=RO.c[e.i],d=e.v&&e.v.date,on=e.s=='signed'&&d;
+  if(on){if(c.rs!=d||c.rsm!=e.h){RO.c[e.i]=Object.assign({},c,{rs:d,rsm:e.h});try{render()}catch(x){}}}
+  else if(c.rsm==e.h){var cc=Object.assign({},c);delete cc.rs;delete cc.rsm;RO.c[e.i]=cc;try{render()}catch(x){}}}
 function fmHome(id){
   if(id=='_bike'){SID=id;FM=null;bkFile();return}
   SID=id;FM=null;var i=pinfo(id);if(!i)return;
@@ -2423,7 +2427,7 @@ function fxAtLoad(fl){var a=Array.prototype.slice.call(fl||[]);if(!a.length)retu
 /* Recently deleted forms: kept 30 days, can be restored */
 function fdLive(f){var lim=Date.now()-30*864e5,a=(f&&f.fdel)||[];a.forEach(function(x){if(x.t<lim){try{docWrite('fa'+x.e.h,[]);delete DOCS['fa'+x.e.h]}catch(e){}}});return a.filter(function(x){return x.t>=lim})}
 function fdTrash(h){var q=(RO.fm||[]).filter(function(x){return String(x.h)===String(h)})[0];if(!q)return;var c=JSON.parse(JSON.stringify(q));if(c.v){delete c.v.atl;if(c.v.esig&&String(c.v.esig).length>30000)delete c.v.esig}var f=Object.assign({},RO.f);f.fdel=fdLive(f).concat([{t:Date.now(),e:c}]).slice(-30);RO.f=f}
-function fdRestore(t){var f=Object.assign({},RO.f),a=fdLive(f),x=a.filter(function(q){return String(q.t)===String(t)})[0];if(!x)return;RO.fm=RO.fm||[];if(!RO.fm.some(function(q){return q.h==x.e.h}))RO.fm.push(x.e);f.fdel=a.filter(function(q){return q!==x});RO.f=f;saveRO();try{render();dashRender()}catch(e){}fdOpen();err('Restored','#2f9e5b',2200)}
+function fdRestore(t){var f=Object.assign({},RO.f),a=fdLive(f),x=a.filter(function(q){return String(q.t)===String(t)})[0];if(!x)return;RO.fm=RO.fm||[];if(!RO.fm.some(function(q){return q.h==x.e.h})){RO.fm.push(x.e);resSync(x.e)}f.fdel=a.filter(function(q){return q!==x});RO.f=f;saveRO();try{render();dashRender()}catch(e){}fdOpen();err('Restored','#2f9e5b',2200)}
 function fdOpen(){var a=fdLive(RO.f).slice().reverse(),h='<b>🗑 Recently deleted</b><div class="lb dhelp" style="font-size:12px;margin-top:6px">Memos and drafts you deleted stay here for 30 days. Tap Restore to bring one back with its text, date and documents.</div>';
   if(!a.length)h+='<div class="lb" style="padding:12px 0">Nothing deleted in the last 30 days.</div>';
   a.forEach(function(x){var e=x.e,left=Math.max(1,30-Math.floor((Date.now()-x.t)/864e5)),nm=(e.v&&e.v.bk)?'ملف الدراجه الناريه':(e.v&&e.v.name)||'General (no employee)';h+='<div class="rr"><span style="flex:1">'+esc(fmName(e.t))+' · '+esc(nm)+'<span class="lb" style="display:block;font-size:12px">'+(e.s=='signed'?'Approved':'Draft')+' · deleted '+new Date(x.t).toLocaleDateString('en-GB')+' · '+left+' day'+(left==1?'':'s')+' left</span></span><button data-a="fd_res" data-t="'+x.t+'" style="padding:6px 12px">Restore</button></div>'});
