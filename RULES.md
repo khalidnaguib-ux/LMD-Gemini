@@ -62,3 +62,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v135: Save to contacts also writes the job title (Guard / Supervisor / Manager) and, if the card has one, the employee code as a note.
 - v135: the saved contact also has the job title (Manager / Supervisor / Guard) and a note with the employee code. v136: the contact uses the Full name from the card when one is saved.
 - v137: Save to contacts rolled back to the v134 behaviour (name from roster, title and code lines removed). v135/v136 additions are not active.
+- v138: Save to contacts uses the share sheet again (file always arrives) with a hint "Save to Files, then open the file and tap Add to Contacts". Contact has full name from the card, title (Manager/Supervisor/Guard), company LMD, number, note with employee code. iPhone web apps cannot add a contact in one tap.
