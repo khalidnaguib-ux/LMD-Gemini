@@ -80,3 +80,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v153: in each group the order is active employees, then resigned (by resignation date), then EX / 5-absence out people at the very bottom.
 - v154: on the contact card the 'Out (5 absences)' row is fully red; its Cancel button is green.
 - v155: on the contact card the 'Resigned' row is blue (the 5-absence row stays red); Cancel resignation is green.
+- v156: Roll-call signatures: Manager - Night has a 'Sign as me' button that uses the day-manager signature for that date (RO.f.mn); the normal Sign button for another night manager is unchanged.
