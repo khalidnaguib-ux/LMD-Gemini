@@ -68,3 +68,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v141: Month grid cells are rounded squares (8px corners, thin gap around each cell); look only. Today column keeps an orange outline.
 - v142: Month grid opens on today's column each time it is shown (goToday on show) and horizontal swiping snaps so a day column always rests next to the name column (scroll-snap, glide then snap; no vibration tick on iPhone web).
 - v143: month grid swipe stops one day at a time (scroll-snap-stop: always). To go back to the glide, remove "scroll-snap-stop:always" (that was v142).
+- v144: month grid ticks: a very short click sound (tone only, follows the app sound switch) plus a haptic tap attempt each time the swipe passes a day column. iPhone may block the haptic during scrolling; the sound works after the first touch.
