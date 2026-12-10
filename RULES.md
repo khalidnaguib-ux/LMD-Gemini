@@ -79,3 +79,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v152: employees with an exclusion (EX) are sorted to the bottom of their group with the other out people, away from active employees.
 - v153: in each group the order is active employees, then resigned (by resignation date), then EX / 5-absence out people at the very bottom.
 - v154: on the contact card the 'Out (5 absences)' row is fully red; its Cancel button is green.
+- v155: on the contact card the 'Resigned' row is blue (the 5-absence row stays red); Cancel resignation is green.
