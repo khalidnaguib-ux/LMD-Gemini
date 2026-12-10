@@ -77,3 +77,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v150: the out circles also show after 5 consecutive absences (the out day is the 5th A, so the first blank cell AFTER it gets them, like an exclusion).
 - v151: guard card has "Copy name & rank" (full name - rank, e.g. "name - فرد") to paste into a new contact; the iPhone long-press on Call only carries the number.
 - v152: employees with an exclusion (EX) are sorted to the bottom of their group with the other out people, away from active employees.
+- v153: in each group the order is active employees, then resigned (by resignation date), then EX / 5-absence out people at the very bottom.
