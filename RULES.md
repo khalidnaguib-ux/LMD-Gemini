@@ -75,3 +75,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v148: the out marker is three thin red circles side by side in the first blank cell after the out day (replaces the v147 line). Same tap behaviour.
 - v149: tick strength fixed at about 2 of 10 of v145 (gain .01). The phone volume still scales it; a web app cannot read or ignore it. Only the sound on/off switch controls it.
 - v150: the out circles also show after 5 consecutive absences (the out day is the 5th A, so the first blank cell AFTER it gets them, like an exclusion).
+- v151: guard card has "Copy name & rank" (full name - rank, e.g. "name - فرد") to paste into a new contact; the iPhone long-press on Call only carries the number.
