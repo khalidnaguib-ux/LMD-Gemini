@@ -76,3 +76,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v149: tick strength fixed at about 2 of 10 of v145 (gain .01). The phone volume still scales it; a web app cannot read or ignore it. Only the sound on/off switch controls it.
 - v150: the out circles also show after 5 consecutive absences (the out day is the 5th A, so the first blank cell AFTER it gets them, like an exclusion).
 - v151: guard card has "Copy name & rank" (full name - rank, e.g. "name - فرد") to paste into a new contact; the iPhone long-press on Call only carries the number.
+- v152: employees with an exclusion (EX) are sorted to the bottom of their group with the other out people, away from active employees.
