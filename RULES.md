@@ -70,3 +70,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v143: month grid swipe stops one day at a time (scroll-snap-stop: always). To go back to the glide, remove "scroll-snap-stop:always" (that was v142).
 - v144: month grid ticks: a very short click sound (tone only, follows the app sound switch) plus a haptic tap attempt each time the swipe passes a day column. iPhone may block the haptic during scrolling; the sound works after the first touch.
 - v145: tick on taps (buttons, tabs, cells, rows, toggles; not text boxes) and while the month grid or the day strip passes a day. Status marks keep their own sound (no double tick). One tick per 60 ms; the app sound switch turns it off.
+- v146: iPad sound fix. The tick audio is now unlocked after a finished tap (touchend/click: resume + one silent sample) and only plays when the audio is running. iPad has no haptic motor, so the tap feel there is sound only.
