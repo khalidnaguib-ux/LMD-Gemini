@@ -82,3 +82,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v155: on the contact card the 'Resigned' row is blue (the 5-absence row stays red); Cancel resignation is green.
 - v156: Roll-call signatures: Manager - Night has a 'Sign as me' button that uses the day-manager signature for that date (RO.f.mn); the normal Sign button for another night manager is unchanged.
 - v157: when a shift has two supervisors, the second one counts as a guard (فرد) in the ASSC and LMD daily reports: listed first among the guards (number 1), job column stays مشرف in the LMD report; the first supervisor stays alone under المشرفين.
+- v158: planned rule extended: future D, N, DS, SM, VDS and CG are planned (dimmed, dashed, not counted) like V until the day arrives; A, Z, S, C, EX and OUT cannot be planned.

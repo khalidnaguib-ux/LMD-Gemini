@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v157</title>
+<title>LMD Gemini v158</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -368,14 +368,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v157</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v158</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v157</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v158</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -394,10 +394,11 @@ function st(t,c){var e=$("st");e.textContent=t;e.style.color=c||"var(--mu)"}
 var EXC={fm:null,n:-1,v:-1,m:{}},EXV=0;
 function exMap(){var fm=RO.fm||[];if(EXC.fm===fm&&EXC.n===fm.length&&EXC.v===EXV)return EXC.m;var m={};fm.forEach(function(e){if(e.t!='exc'||e.s!='signed'||!e.i)return;var d=(e.v&&e.v.date)||e.d||'';if(d&&(!m[e.i]||d<m[e.i]))m[e.i]=d});EXC={fm:fm,n:fm.length,v:EXV,m:m};return m}
 function exOn(id,k){var x=exMap()[id];return!!x&&k>=x&&k<resEnd(x)}
-var PLI=0;/* PLI=1: planned (future) V counts, used while marking */
-function get(id,k){var v=cells[id+"_"+k]||"";if(v!="R"&&exOn(id,k))return k==exMap()[id]?"EX":"";if(v=="V"&&!PLI&&k>key(bizNow()))return"";return v}
+var PLI=0;/* PLI=1: planned (future) statuses count, used while marking */
+var PLS={V:1,D:1,N:1,DS:1,SM:1,VDS:1,CG:1};/* v158: statuses that can be planned ahead; A, Z, S, C, EX, R cannot */
+function get(id,k){var v=cells[id+"_"+k]||"";if(v!="R"&&exOn(id,k))return k==exMap()[id]?"EX":"";if(PLS[v]&&!PLI&&k>key(bizNow()))return"";return v}
 function getA(id,k){PLI=1;try{return get(id,k)}finally{PLI=0}}
-function isPlan(id,k){return cells[id+"_"+k]=="V"&&k>key(bizNow())}
+function isPlan(id,k){return!!PLS[cells[id+"_"+k]]&&k>key(bizNow())}
 function ref(){return DB.collection("data/users/"+UID).doc("p-"+pid())}
 var hist=[],RO={h:{},g:{},a:[],e:{},o:{},c:{},f:{},fm:[]},LY=[],DL=null,erT=null;
 function plist(){var a=[];G.forEach(function(g,gi){g[1].forEach(function(p){a.push([p,gi])})});(RO.a||[]).forEach(function(x){a.push([[x.n,x.r,x.s||"",x.id],x.g])});return a}
@@ -506,7 +507,7 @@ function render(){
     g[1].forEach(function(p,pi){
       var t=tot(p[3]),vn=0,ou=outAt(p[3]),jd0=jDay(p[3]),ve=(jd0&&jd0>key(D[0]))?Math.min(5,Math.floor(jAtt(t)/6)):5,ar=aMap(p[3],D),rf=((raisedOf(p[3],D)||(RO.c[p[3]]||{}).rz)?" rf":"")+shMark(p,gi)+resMark(p,gi)+(exInfo(p[3])?" exr":"");
       h+='<tr><td class="n'+rf+'" data-id="'+p[3]+'">'+esc(p[0].split(/\s+/).slice(0,3).join(" "))+(p[1]?'<small>'+p[1]+'</small>':'')+'</td>';
-      D.forEach(function(d,di){var k=key(d),c=getA(p[3],k),pl0=c=="V"&&k>TK,jb=!!jd0&&k<jd0,jf=!jb&&!!jd0&&k==jd0&&(c=="D"||c=="N"||c=="DS");if(jb)c="";var oc=!c&&!jb&&ou&&k>=ou.k;h+='<td data-r="'+gi+"_"+pi+'" data-k="'+k+'" class="'+(c?"c "+c+" ":"")+(oc?"out o"+ou.t+" "+((ou.t!='rs'?(k>ou.k&&(di==0||key(D[di-1])<=ou.k)):(k>=ou.k&&(di==0||key(D[di-1])<ou.k)))?"out1 ":""):"")+(pl0?"pl ":"")+(jb?"jb ":"")+(jf?"jf ":"")+(d.getDate()==1?"ms ":"")+(k==TK?"td":"")+'">'+(c=="R"?(di>0&&get(p[3],key(D[di-1]))=="A"&&parseInt(ar[key(D[di-1])])>=5?'<small class=vc>OUT</small>':""):c=="V"?(pl0?'V':'V<small class=vc>'+(++vn)+'/'+ve+'</small>'):c=="A"&&ar[k]?'A<small class=vc>'+ar[k]+'</small>':kd(c))+'</td>'});
+      D.forEach(function(d,di){var k=key(d),c=getA(p[3],k),pl0=!!PLS[c]&&k>TK,jb=!!jd0&&k<jd0,jf=!jb&&!!jd0&&k==jd0&&(c=="D"||c=="N"||c=="DS");if(jb)c="";var oc=!c&&!jb&&ou&&k>=ou.k;h+='<td data-r="'+gi+"_"+pi+'" data-k="'+k+'" class="'+(c?"c "+c+" ":"")+(oc?"out o"+ou.t+" "+((ou.t!='rs'?(k>ou.k&&(di==0||key(D[di-1])<=ou.k)):(k>=ou.k&&(di==0||key(D[di-1])<ou.k)))?"out1 ":""):"")+(pl0?"pl ":"")+(jb?"jb ":"")+(jf?"jf ":"")+(d.getDate()==1?"ms ":"")+(k==TK?"td":"")+'">'+(c=="R"?(di>0&&get(p[3],key(D[di-1]))=="A"&&parseInt(ar[key(D[di-1])])>=5?'<small class=vc>OUT</small>':""):c=="V"?(pl0?'V':'V<small class=vc>'+(++vn)+'/'+ve+'</small>'):c=="A"&&ar[k]?'A<small class=vc>'+ar[k]+'</small>':kd(c))+'</td>'});
       h+=K.map(function(k){return '<td class="t '+(t[k[0]]?"c ":"")+k[0]+'">'+(t[k[0]]||"")+'</td>'}).join("")+'<td class="nm2'+rf+'">'+esc(p[0].split(/\s+/).slice(0,3).join(" "))+'</td><td class="t x">'+extra(t,p[3])+'</td></tr>';
     });
   });
@@ -549,8 +550,8 @@ $("tb").onclick=function(e){
     if(nx){jSet(id0,nx,1);jmsg="📅 Joining date moved to "+fd(nx)}
     else{jSet(id0,"",0);DD.forEach(function(q){if(get(id0,q)=="R")o[id0+"_"+q]=""});jmsg="↺ Joining date and rules reset - the next D or N starts over"}
     full=true}
-  var wasV=get(p[3],k)=="V",wasA=get(p[3],k)=="A";PLI=0;write(o);if(nv0=="V"&&k>key(bizNow())){RO.f=Object.assign({},RO.f,{pl:Object.assign({},(RO.f||{}).pl,(function(){var q={};q[p[3]+"_"+k]=1;return q})())});saveRO()}
-  if(full||nv0=="V"||wasV||nv0=="A"||wasA){render();if(msg)err(msg,"#d64545",6000);else if(jmsg)err(jmsg,"#2f9e5b",4500);return}
+  var wasV=get(p[3],k)=="V",wasA=get(p[3],k)=="A";PLI=0;write(o);if(PLS[nv0]&&k>key(bizNow())){RO.f=Object.assign({},RO.f,{pl:Object.assign({},(RO.f||{}).pl,(function(){var q={};q[p[3]+"_"+k]=1;return q})())});saveRO()}
+  if(full||nv0=="V"||wasV||nv0=="A"||wasA||k>key(bizNow())){render();if(msg)err(msg,"#d64545",6000);else if(jmsg)err(jmsg,"#2f9e5b",4500);return}
   var nv=o[p[3]+"_"+k],ms=(c.classList.contains("ms")?"ms ":"")+(c.classList.contains("td")?"td":"");
   c.className=(nv?"c "+nv+" ":"")+ms;c.textContent=nv=="R"?"":kd(nv);
   var t=tot(p[3]),cl=c.parentNode.querySelectorAll("td.t");
