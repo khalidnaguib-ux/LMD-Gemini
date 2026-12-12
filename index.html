@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v163</title>
+<title>LMD Gemini v164</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -368,14 +368,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v163</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v164</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v163</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v164</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -2130,7 +2130,7 @@ function rcShare(){
   if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});
   else err('Sharing is not available here - use Send to WhatsApp or Save image','#d2691e',4500)}
 function rcOpen(){
-  var n=bizNow();RCD=new Date(n.getFullYear(),n.getMonth(),n.getDate());RCM=(window.RCPRE||{}).m||(ssNow().sh=='D'?'d':'n');RCF=(window.RCPRE||{}).f||'p';window.RCPRE={};RC=null;
+  var n=bizNow();RCD=new Date(n.getFullYear(),n.getMonth(),n.getDate());RCM=(window.RCPRE||{}).m||((new Date().getHours()>=9&&new Date().getHours()<21)?'d':'n');RCF=(window.RCPRE||{}).f||'p';window.RCPRE={};RC=null;
   rcSheet()}
 function rcSheet(){
   sheet('<b>Daily roll-call</b><div class="bar"><button data-a="rd-">‹</button><div style="flex:3;position:relative;display:flex"><button id="rcd" style="flex:1;pointer-events:none"></button><input type="date" id="rcdp" aria-label="Pick a date" onchange="rcPick(this.value)" style="position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:.02;border-radius:12px;font-size:16px;-webkit-appearance:none;appearance:none"></div><button data-a="rd+">›</button></div><div class="bar"><button id="rmd" data-a="rmd">Day</button><button id="rmn" data-a="rmn">Night</button><button id="rmb" data-a="rmb">Both</button></div><div class="bar"><button id="rfp" data-a="rfp">ASSC daily report</button><button id="rft" data-a="rft">LMD Daily report</button></div><div id="ppx"></div><div id="ppg"></div><input id="pps" placeholder="Site name (موقع)" dir="auto" oninput="ppSite()" value="'+esc((RO.f||{}).site==null?'لاندمارك':RO.f.site)+'"><div id="rcnote" style="color:#d64545;font-size:13px;margin-top:6px"></div><img id="rcimg" alt="" style="width:100%;margin-top:8px;border:1px solid var(--bd);border-radius:8px;background:#fff"><input id="rcn" type="tel" placeholder="WhatsApp number, e.g. 01012345678" value="'+esc(rcNum())+'" oninput="rcSet()"><div class="bar"><a id="rcwa" href="#" target="_blank" rel="noopener" onclick="return rcGo()">Send to WhatsApp</a><button data-a="rh">Share image</button></div><div class="bar"><button data-a="rv">Save image</button><button data-a="x">Close</button></div>');
