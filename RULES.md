@@ -84,3 +84,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v157: when a shift has two supervisors, the second one counts as a guard (فرد) in the ASSC and LMD daily reports: listed first among the guards (number 1), job column stays مشرف in the LMD report; the first supervisor stays alone under المشرفين.
 - v158: planned rule extended: future D, N, DS, SM, VDS and CG are planned (dimmed, dashed, not counted) like V until the day arrives; A, Z, S, C, EX and OUT cannot be planned.
 - v159: C (عارضة) can also be planned ahead; only A, Z, S, EX and OUT cannot.
+- v160: general memos (no employee) are filed in their own 'General memos' folder (id _gen, button in the Forms sheet), titled by the start of the memo text; old general memos move there automatically.
