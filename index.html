@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v165</title>
+<title>LMD Gemini v166</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -368,14 +368,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v165</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v166</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v165</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v166</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -3001,9 +3001,9 @@ window.arDays=window.arOpen;window.arOpen=P.home;window.alOpen=L.home;
 (function(){
 var TAB='today',RVM='day',SEL=null;
 /* ---------- Today dashboard (LMD web v59) ---------- */
-var DQ=['shift','asst','today','attn','period','pay','quick','recent'],
-DN={shift:'Shift start',asst:'Assistant',today:'Today',attn:'Needs attention',period:'Pay period',pay:'Payroll snapshot',quick:'Quick actions',recent:'Last changes'};
-function dq(){var d=(RO.f||{}).dash||{},o=(d.o||[]).filter(function(x){return DQ.indexOf(x)>=0});DQ.forEach(function(x){if(o.indexOf(x)<0){if(x=='shift')o.unshift(x);else if(x=='asst')o.splice(1,0,x);else o.push(x)}});return{o:o,h:(d.h||[]).filter(function(x){return DQ.indexOf(x)>=0})}}
+var DQ=['shift','asst','today','bot','attn','period','pay','quick','recent'],
+DN={shift:'Shift start',asst:'Assistant',today:'Today',bot:'Bot report',attn:'Needs attention',period:'Pay period',pay:'Payroll snapshot',quick:'Quick actions',recent:'Last changes'};
+function dq(){var d=(RO.f||{}).dash||{},o=(d.o||[]).filter(function(x){return DQ.indexOf(x)>=0});DQ.forEach(function(x){if(o.indexOf(x)<0){if(x=='shift')o.unshift(x);else if(x=='asst')o.splice(1,0,x);else if(x=='bot'){var ti=o.indexOf('today');if(ti<0)o.push(x);else o.splice(ti+1,0,x)}else o.push(x)}});return{o:o,h:(d.h||[]).filter(function(x){return DQ.indexOf(x)>=0})}}
 function dsave(d){RO.f=Object.assign({},RO.f,{dash:d});saveRO()}
 function sn(n){return esc(ppNm(n,2))}
 function pill(e){return '<span class="dp'+(exInfo(e.id)?' exr':'')+'" data-go="'+esc(e.id)+'">'+sn(e.n)+'</span>'}
@@ -3360,7 +3360,25 @@ $('sh').addEventListener('click',function(e){
 });
 SQ.remind=[[880,.12,'sine',.18,0],[880,.12,'sine',.18,.2],[1175,.22,'sine',.2,.4]];
 
-var F={shift:cShift,asst:cAsst,today:cToday,attn:cAttn,period:cPeriod,pay:cPay,quick:cQuick,recent:cRecent};
+/* v166: Bot report card (read only): what the supervisors sent through the Telegram bot for this shift, compared with the roster. Nothing is changed. */
+var BOTC={};
+function botLoad(dk){var b=BOTC[dk];if(b&&(b.loading||Date.now()-b.t<60000))return;BOTC[dk]=Object.assign({},b,{loading:1});if(!DB||!UID){BOTC[dk]={t:Date.now(),d:null,err:1};return}
+  DB.collection('data/users/'+UID).doc('bot-'+dk).get().then(function(q){BOTC[dk]={t:Date.now(),d:q.exists?((q.data()||{}).i||{}):null}},function(){BOTC[dk]={t:Date.now(),d:null,err:1}}).then(function(){try{dashRender()}catch(e){}})}
+function cBot(){var N=ssNow(),dk=N.dk,sh=N.sh,t='Bot report · '+(sh=='D'?'Day':'Night');botLoad(dk);var b=BOTC[dk];
+  if(!b||(b.loading&&!b.d))return card('bot',t,'<div class="lb">Reading…</div>');
+  var d=b.d||{},R=Object.keys(d).map(function(k){return d[k]}).filter(function(p){return p&&p.sh==sh});
+  if(!R.length)return card('bot',t,'<div class="lb">'+(b.err?'Could not read the bot report.':'No report from the bot yet for this shift.')+'</div>');
+  var map={};Object.keys(RO.c||{}).forEach(function(id){var k=String((RO.c[id]||{}).k||'').replace(/\D/g,'');if(k)map[k]=id});
+  R.sort(function(a,c){return(a.at||0)-(c.at||0)});var sup=R[0].by||'';
+  var pr=R.filter(function(p){return!p.st&&!p.ds}).length,ds=R.filter(function(p){return p.ds}).length,lv=R.filter(function(p){return p.st}).length,df=[];
+  R.forEach(function(p){var id=map[String(p.code)],bl=p.st?p.st:p.ds?'DS':sh;if(!id){df.push([p.n||p.code,bl,'not in roster']);return}
+    var v=get(id,dk),ok=p.st?v==p.st:p.ds?v=='DS':(v==sh||v=='DS');if(!ok)df.push([p.n||p.code,bl,v||'not marked'])});
+  var h='<div class="rr"><span>Supervisor</span><b>'+esc(sup)+'</b></div><div class="rr"><span>Present</span><b>'+pr+(ds?' · DS '+ds:'')+'</b></div>'+(lv?'<div class="rr"><span>Leave / absent</span><b>'+lv+'</b></div>':'');
+  if(df.length){h+='<div class="lb" style="margin-top:8px;color:#e5322d">Differences · '+df.length+'</div>';df.slice(0,8).forEach(function(x){h+='<div class="rr"><span>'+esc(x[0])+'</span><span class="lb">bot '+esc(x[1])+' · roster '+esc(x[2])+'</span></div>'});if(df.length>8)h+='<div class="lb">+'+(df.length-8)+' more</div>'}
+  else h+='<div class="lb" style="margin-top:8px;color:#1f9d55">✓ Matches your roster</div>';
+  h+='<div class="lb dsm dhelp">Read only. This card shows what the supervisors sent through the bot and compares it with your roster. It never changes the roster.</div>';
+  return card('bot',t,h)}
+var F={shift:cShift,asst:cAsst,today:cToday,bot:cBot,attn:cAttn,period:cPeriod,pay:cPay,quick:cQuick,recent:cRecent};
 window.dashRender=function(){
   var el=$('dash');if(!el||TAB!='today')return;
   if(!ready){el.innerHTML='<div class="dcard"><div class="lb">Loading…</div></div>';return}
