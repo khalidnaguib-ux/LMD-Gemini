@@ -12,7 +12,7 @@ Read this before changing anything. Anything here that the owner has not asked t
 - One self-contained `index.html`. No build tools.
 
 ## Business day and pay
-- Business day: 9:00 am to 9:00 am next day. Use `bizNow()` (now minus 9 hours) for "today". Example: an exclusion dated today turns the person's name red only when the business day reaches that date, at 9:00 am.
+- Business day: 8:00 am to 8:00 am next day (changed in v165, from 9:00). Use `bizNow()` (now minus 8 hours) for "today". Example: an exclusion dated today turns the person's name red only when the business day reaches that date, at 8:00 am.
 - Pay period: 26th to 25th (`days()`, `pid()`).
 - Status codes: D, N, DS, V, Z, C, A, S, SM, VDS (shown V/DS), R (OUT), EX (excluded).
 - unit = net / 30. Open period: earned net counts from the joining day (or period start) to the last marked day. After the period ends, all days from joining count.
@@ -89,3 +89,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v162: General memo mode no longer asks for an employee; a general memo has a 'Memo name' field (a word or two for the cause) used as its title everywhere (fallback: first two words of the text).
 - v163: the daily roll-call (ASSC and LMD reports) opens on the active shift: Day from 9:00 to 21:00, Night from 21:00 to 9:00; Both is still a button.
 - v164: fixed the Roll-call tab not opening (v163 used a helper that the roll-call code cannot see); it now picks Day (9:00-21:00) or Night by the clock directly.
+- v165: shifts start at 8:00 (was 9:00): Day 8:00 am to 8:00 pm, Night 8:00 pm to 8:00 am; the business day also starts at 8:00 (`bizNow()` now minus 8 hours). Applies to Today, Shift start, Roll-call default, assistant timing and General memos. Past saved records are unchanged.
