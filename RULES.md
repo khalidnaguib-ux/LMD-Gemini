@@ -88,3 +88,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v161: general memos are tracked again: they show in the Forms tracker (titled by their text) and count in the Today memo/forms reminders and assistant lists.
 - v162: General memo mode no longer asks for an employee; a general memo has a 'Memo name' field (a word or two for the cause) used as its title everywhere (fallback: first two words of the text).
 - v163: the daily roll-call (ASSC and LMD reports) opens on the active shift: Day from 9:00 to 21:00, Night from 21:00 to 9:00; Both is still a button.
+- v164: fixed the Roll-call tab not opening (v163 used a helper that the roll-call code cannot see); it now picks Day (9:00-21:00) or Night by the clock directly.
