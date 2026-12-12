@@ -86,3 +86,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v159: C (عارضة) can also be planned ahead; only A, Z, S, EX and OUT cannot.
 - v160: general memos (no employee) are filed in their own 'General memos' folder (id _gen, button in the Forms sheet), titled by the start of the memo text; old general memos move there automatically.
 - v161: general memos are tracked again: they show in the Forms tracker (titled by their text) and count in the Today memo/forms reminders and assistant lists.
+- v162: General memo mode no longer asks for an employee; a general memo has a 'Memo name' field (a word or two for the cause) used as its title everywhere (fallback: first two words of the text).
