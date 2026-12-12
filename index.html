@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v160</title>
+<title>LMD Gemini v161</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -368,14 +368,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v160</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v161</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v160</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v161</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -1312,9 +1312,9 @@ function xlsRun(){if(!DL){err('Excel export is not available here');return}
 function mtLoad(i){if(i==='')return;var t=((RO.f||{}).mt||[])[+i];if(!t)return;fmIn();['to','greet','body','end'].forEach(function(k){FM.v[k]=t[k]});FM.tp=+i;fmEdit()}
 var TRQ='';
 function trList(){var all=(RO.fm||[]).slice().reverse(),n=0,q=normN(TRQ),h='';
-  all.forEach(function(e){if(TRF=='open'&&e.tr=='returned')return;var i=pinfo(e.i);if(!i)return;if(q&&normN(i[0][0]).indexOf(q)<0&&normN(fmName(e.t)).indexOf(q)<0)return;n++;
+  all.forEach(function(e){if(TRF=='open'&&e.tr=='returned')return;var i=pinfoG(e);if(!i)return;if(q&&normN(i[0][0]).indexOf(q)<0&&normN(fmName(e.t)).indexOf(q)<0)return;n++;
     var stt=e.tr=='returned'?'Returned':e.tr=='sent'?'Sent':e.s=='signed'?'Approved':'Draft';
-    h+='<div class="rr" style="flex-wrap:wrap"><span data-a="m_open" data-h="'+e.h+'" style="cursor:pointer;flex:1">'+esc(fmName(e.t))+' · '+esc(ppNm(i[0][0],3))+'<br><span class="lb" style="font-size:12px">'+fmDMY(e.d,'/')+' · <b>'+stt+'</b></span></span>'+(e.s=='signed'?'<span><button data-a="trs" data-h="'+e.h+'" data-v="sent">Sent</button> <button data-a="trs" data-h="'+e.h+'" data-v="returned">Returned</button>'+(e.tr?' <button data-a="trs" data-h="'+e.h+'" data-v="">↺</button>':'')+'</span>':'')+'<div style="width:100%;text-align:end;margin-top:4px"><button data-a="m_del" data-h="'+e.h+'" data-tr="1" style="padding:5px 12px;font-size:13px">🗑 Delete</button></div></div>'});
+    h+='<div class="rr" style="flex-wrap:wrap"><span data-a="m_open" data-h="'+e.h+'" style="cursor:pointer;flex:1">'+esc(fmName(e.t))+' · '+esc(e.i=='_gen'?gmTitle(e):ppNm(i[0][0],3))+'<br><span class="lb" style="font-size:12px">'+fmDMY(e.d,'/')+' · <b>'+stt+'</b></span></span>'+(e.s=='signed'?'<span><button data-a="trs" data-h="'+e.h+'" data-v="sent">Sent</button> <button data-a="trs" data-h="'+e.h+'" data-v="returned">Returned</button>'+(e.tr?' <button data-a="trs" data-h="'+e.h+'" data-v="">↺</button>':'')+'</span>':'')+'<div style="width:100%;text-align:end;margin-top:4px"><button data-a="m_del" data-h="'+e.h+'" data-tr="1" style="padding:5px 12px;font-size:13px">🗑 Delete</button></div></div>'});
   return n?h:'<div class="rr">None</div>'}
 function trQ(v){TRQ=v;var l=$('trl');if(l)l.innerHTML=trList()}
 function trOpen(){var bs=function(v){return TRF==v?'font-weight:700;border-color:#2f6fed':''},
@@ -2414,6 +2414,7 @@ function resSync(e){if(!e||e.t!='res'||!RO.c||!RO.c[e.i])return;var c=RO.c[e.i],
 function gmList(){(RO.fm||[]).forEach(function(e){if(e.t=='memo'&&e.i!='_gen'&&e.v&&e.v.about=='لا'&&!e.v.bk&&e.v.one&&!e.v.name&&!e.v.code){e.i='_gen';gmCh=1}});if(gmCh){gmCh=0;setTimeout(saveRO,50)}return(RO.fm||[]).filter(function(e){return e.t=='memo'&&e.i=='_gen'})}
 var gmCh=0;
 function gmTitle(e){var b=String((e.v&&(e.v.body||e.v.to))||'').replace(/\s+/g,' ').trim();return b?(b.length>38?b.slice(0,38)+'…':b):fmName('memo')}
+function pinfoG(e){return e&&e.i=='_gen'?[[gmTitle(e),'','','_gen']]:pinfo(e.i)}
 function gmHome(){SID='_gen';FM=null;var hs=gmList().slice().reverse();
   var h='<b>📁 General memos (مذكرات عامة)</b><div class="lb" style="font-size:12px;margin-top:6px">Memos that are not about one employee. Newest first. New ones are made from 🗂 Create form, mode General memo.</div>';
   if(!hs.length)h+='<div class="rr"><span class="lb">No general memos yet</span></div>';
@@ -3025,7 +3026,7 @@ function cAttn(){
   if(o.length)it.push('<div class="di"><span style="color:#ff453a">OUT · '+o.length+'</span></div><div class="dpw">'+o.map(pill).join('')+'</div>');
   var t=(RO.f||{}).lastBk,bd=t?Math.floor((Date.now()-new Date(t).getTime())/864e5):999;
   if(bd>=7)it.push('<div class="di" data-q="bk"><span>'+(t?'Last backup '+bd+' days ago':'No backup saved yet')+'</span><i>Back up ›</i></div>');
-  var fo=(RO.fm||[]).filter(function(e){return e.tr!='returned'&&pinfo(e.i)}).length;
+  var fo=(RO.fm||[]).filter(function(e){return e.tr!='returned'&&pinfoG(e)}).length;
   if(fo)it.push('<div class="di" data-q="tr"><span>Forms not returned yet · '+fo+'</span><i>Open ›</i></div>');
   return card('attn','Needs attention',it.length?it.join(''):'<div class="dok">✓ All clear</div>')}
 function cPeriod(){
@@ -3074,7 +3075,7 @@ function frzDo(dk,sk){var p=dk.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);
     ind=Math.max(0,ids.length-(miss&&ids.length?1:0)),avail=ids.filter(function(q){return q!=act}),T=tm[dk+'_'+sk],
     st=T&&T.l?Math.min(T.l.filter(function(q){return q&&avail.indexOf(q)>=0}).length,ind):Math.min(tmN(sk,dk),ind),a=Object.assign({},(RO.f||{}).frz);
     a[dk+'_'+sk]=[Math.min(10,ind-st),st];frzSave(a);try{dashRender()}catch(e){}}).catch(function(){})}
-function memoStat(dk){var rd=new Date().getHours()<9?key(new Date()):dk,M=(RO.fm||[]).filter(function(e){return(e.t=='exc'||e.t=='memo')&&(e.d==dk||e.d==rd)&&pinfo(e.i)!==undefined}),ok=M.filter(function(e){return e.s=='signed'&&(e.tr=='sent'||e.tr=='returned')}).length;return{n:M.length,c:ok,ok:M.length==ok,t:M.length?' · '+ok+'/'+M.length:' · none today'}}
+function memoStat(dk){var rd=new Date().getHours()<9?key(new Date()):dk,M=(RO.fm||[]).filter(function(e){return(e.t=='exc'||e.t=='memo')&&(e.d==dk||e.d==rd)&&pinfoG(e)!==undefined}),ok=M.filter(function(e){return e.s=='signed'&&(e.tr=='sent'||e.tr=='returned')}).length;return{n:M.length,c:ok,ok:M.length==ok,t:M.length?' · '+ok+'/'+M.length:' · none today'}}
 function shBlock(sh,cur){
   var N=shOf(sh),f=RO.f||{},ss=(f.ss||{})[N.k]||{},tm=((f.tm||{})[N.dk+'_'+N.sk]||{}).p||{},ap=(f.ap||{})[N.dk+'_'+N.sk]||{};
   var mm7=memoStat(key(bizNow())),st=[[1,'📥','Shift report from WhatsApp',!!(f.rpt||{})[N.k]],[2,'📒','Check ASSC daily\'s report',!!ss.c],[3,'🕘','LMD Daily reports',Object.keys(tm).length>0],[4,'✅','Approve',!!(ap.m&&ap.s)],[5,'📤','Send to ASSC',!!ss.s],[6,'📊','Follow-up',!!ss.u],[7,'📝','Today\'s Memos approved & sent'+mm7.t,mm7.ok]];
@@ -3144,7 +3145,7 @@ function asList(all){
   var dcl=dcList(),dmx=0;dcl.forEach(function(e){dmx=Math.max(dmx,dcAge(e))});
   if(dcl.length&&dmx>=45)add('dc',dmx>=57?'i':'n',dcl.length+' form'+(dcl.length>1?'s have':' has')+' stored documents · the oldest is '+dmx+' days old (the limit is 60). Collect them into one PDF.','dcol');
   /* 5 forms not returned for 3 days or more */
-  var fo=(RO.fm||[]).filter(function(e){if(e.tr=='returned'||!pinfo(e.i))return false;var d=new Date(String(e.d||'')+'T12:00:00');return!isNaN(d)&&(bizNow()-d)>=3*864e5}).length;
+  var fo=(RO.fm||[]).filter(function(e){if(e.tr=='returned'||!pinfoG(e))return false;var d=new Date(String(e.d||'')+'T12:00:00');return!isNaN(d)&&(bizNow()-d)>=3*864e5}).length;
   if(fo)add('fo','n',fo+' form'+(fo>1?'s are':' is')+' not returned after 3 days or more.','tr');
   /* 6 and 7 earlier shift not approved / not sent */
   var P=asPrev(),pap=(f.ap||{})[P.dk+'_'+P.sk]||{},pss=(f.ss||{})[P.dk+'_'+P.sh]||{},pdn=pap.m&&pap.s;
@@ -3152,7 +3153,7 @@ function asList(all){
   else if(!pss.s)add('ps','n','The '+(P.sh=='D'?'day':'night')+' shift is approved but not sent to ASSC yet.','rc');
   var cap=(f.ap||{})[N.dk+'_'+N.sk]||{};if(cap.m&&cap.s&&!((f.ss||{})[N.k]||{}).s)add('cs','n','This shift is approved but not sent yet.','shift');
   /* memo watch */
-  var mA=0,mD=0;(RO.fm||[]).forEach(function(e){if((e.t!='exc'&&e.t!='memo')||!pinfo(e.i))return;if(e.s=='signed'&&!e.tr)mA++;else if(e.s!='signed'){var dd2=new Date(String(e.d||'')+'T12:00:00');if(!isNaN(dd2)&&(bizNow()-dd2)>=864e5)mD++}});
+  var mA=0,mD=0;(RO.fm||[]).forEach(function(e){if((e.t!='exc'&&e.t!='memo')||!pinfoG(e))return;if(e.s=='signed'&&!e.tr)mA++;else if(e.s!='signed'){var dd2=new Date(String(e.d||'')+'T12:00:00');if(!isNaN(dd2)&&(bizNow()-dd2)>=864e5)mD++}});
   if(mA)add('mw','n',mA+' memo'+(mA>1?'s are':' is')+' approved but not sent yet.','tr');
   if(mD)add('md','n',mD+' memo'+(mD>1?'s are':' is')+' not approved after a day or more.','tr');
   /* mistake catcher */
@@ -3256,9 +3257,9 @@ function asAnswer(raw){
   var TK=key(bizNow()),E=emps(),P=aPeople(q,E),dl=aDs(k),dw=/yesterday|today|tomorrow|امس|اليوم|بكره|بكرا|\d/.test(q);
   var wantPay=/payroll|salary|salaries|net pay|مرتب|مرتبات|رواتب|راتب|مكافا/.test(q),wantForm=/form|forms|نموذج|نماذج|استمار/.test(q),wantAbs=/absent|absence|absences|غياب|غايب|غائب/.test(q),wantLv=/leave|vacation|اجاز|راحه/.test(q),wantOut=/\bout\b|خارج|مفصول|ترك العمل/.test(q),wantUn=/not marked|no status|unmarked|not entered|missing|لم يسجل|مش مسجل|غير مسجل|ماسجل|مش متسجل/.test(q),wantDS=/double|\bds\b|دبل/.test(q),wantN=/night|ليل/.test(q),wantD=/\bday\b|day shift|نهار|صباح/.test(q),wantCnt=/how many|count|summary|total shifts|كام|عدد/.test(q);
   var h=[],L;
-  if(/memo|memos|مذكر/.test(q)&&!P.length){var ms=(RO.fm||[]).filter(function(e){return(e.t=='exc'||e.t=='memo')&&pinfo(e.i)&&!(e.s=='signed'&&(e.tr=='sent'||e.tr=='returned'))});return ms.length?ms.map(function(e){return'• '+esc(fmName(e.t))+' · '+esc(ppNm(pinfo(e.i)[0][0],2))+' · '+fmDMY(e.d,'/')+' · '+(e.s=='signed'?T('approved, not sent','معتمدة ولم ترسل'):T('not approved','غير معتمدة'))}).join('<br>'):T('All memos are approved and sent ✓','كل المذكرات معتمدة ومرسلة ✓')}
+  if(/memo|memos|مذكر/.test(q)&&!P.length){var ms=(RO.fm||[]).filter(function(e){return(e.t=='exc'||e.t=='memo')&&pinfoG(e)&&!(e.s=='signed'&&(e.tr=='sent'||e.tr=='returned'))});return ms.length?ms.map(function(e){return'• '+esc(fmName(e.t))+' · '+esc(ppNm(pinfoG(e)[0][0],2))+' · '+fmDMY(e.d,'/')+' · '+(e.s=='signed'?T('approved, not sent','معتمدة ولم ترسل'):T('not approved','غير معتمدة'))}).join('<br>'):T('All memos are approved and sent ✓','كل المذكرات معتمدة ومرسلة ✓')}
   if(P.length&&P.length<=3&&/\bid\b|national|code|phone|mobile|number|address|كود|رقم|قومي|تليفون|موبايل|عنوان/.test(q)){return P.map(function(e){var c=RO.c[e.id]||{},j=jDay(e.id);return'<b>'+esc(ppNm(e.n,3))+'</b><br>'+T('National ID: ','الرقم القومي: ')+(c.i?esc(c.i):'—')+'<br>'+T('Code: ','الكود: ')+(c.k?esc(c.k):'—')+'<br>'+T('Mobile: ','الموبايل: ')+(c.m?esc(c.m):'—')+(c.a?'<br>'+T('Address: ','العنوان: ')+esc(c.a):'')+(j?'<br>'+T('Joined: ','التحاق: ')+fd(j):'')}).join('<br><br>')}
-  if(wantForm){var fo=(RO.fm||[]).filter(function(e){return e.tr!='returned'&&pinfo(e.i)});return fo.length?fo.map(function(e){var i=pinfo(e.i);return'• '+esc(fmName(e.t))+' · '+esc(ppNm(i[0][0],2))+' · '+fmDMY(e.d,'/')+(e.tr=='sent'?' ('+T('sent','اتبعت')+')':'')}).join('<br>'):T('All forms are returned ✓','كل النماذج رجعت ✓')}
+  if(wantForm){var fo=(RO.fm||[]).filter(function(e){return e.tr!='returned'&&pinfoG(e)});return fo.length?fo.map(function(e){var i=pinfoG(e);return'• '+esc(fmName(e.t))+' · '+esc(ppNm(i[0][0],2))+' · '+fmDMY(e.d,'/')+(e.tr=='sent'?' ('+T('sent','اتبعت')+')':'')}).join('<br>'):T('All forms are returned ✓','كل النماذج رجعت ✓')}
   if(wantPay){var R;try{R=pyRows()}catch(x){return T('Open Payroll first to load the figures.','افتح المرتبات الأول.')}
     if(P.length&&P.length<=3)return P.map(function(e){var r=R.filter(function(z){return z.id==e.id})[0];return r?'<b>'+esc(ppNm(e.n,2))+'</b><br>'+T('Net ','الصافي ')+fmt(r.net)+' · '+T('unit ','اليومية ')+fmt(r.unit)+'<br>'+T('Overtime ','إضافي ')+fmt(r.ot)+' · '+T('deductions ','خصومات ')+fmt(r.dd+r.pdd)+' · '+T('compensation ','مكافأة ')+fmt(r.ended?r.cp:r.cp0)+'<br>'+T('Total ','الإجمالي ')+'<b>'+fmt(r.tot)+'</b>'+(r.ended?'':' <span class="lb">('+T('so far','حتى الآن')+')</span>')+(r.out?' · OUT':''):esc(ppNm(e.n,2))+': —'}).join('<br><br>');
     var tt=0,to=0,td=0,tc=0;R.forEach(function(r){tt+=r.tot;to+=r.ot;td+=r.dd+r.pdd;tc+=r.ended?r.cp:r.cp0});return T('Total ','الإجمالي ')+'<b>'+fmt(tt)+'</b><br>'+T('Overtime ','إضافي ')+fmt(to)+' · '+T('deductions ','خصومات ')+fmt(td)+' · '+T('compensation ','مكافأة ')+fmt(tc)}
