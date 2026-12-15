@@ -107,3 +107,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v180: Dark mode: blocked (OUT) squares in the Month grid fill the cell like the before-joining squares (nearly touching). Cause: the dark background shorthand reset background-clip.
 - v181: Month grid: every blocked day after the three circles (EX, OUT, resign) shows the blue-gray square (dark: same gray, nearly touching), even when no OUT cell is stored.
 - v182: Bot report card: a supervisor (managers/supervisors group, including the extra supervisor) is never proposed as DS, only D or N.
+- v183: Bot report card: the no-DS rule for supervisors does not apply to Khalid Naguib (he may be DS, also on consecutive days).
