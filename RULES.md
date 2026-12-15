@@ -97,3 +97,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v170: Fixed the 📎 Add document button in every form editor (general memos included): two functions were both named atLoad since v89, so picking a photo threw an error. The reload of a saved form's photos is now atReload.
 - v171: Bot report, Tamam points and Bot-to-roster mapping also understand guards the supervisor added by name who have no card code (the bot stores their roster id as the code).
 - v172: Bot report card also checks the supervisor who is using the bot (he never scans himself): if his roster status for the shift is not that shift he shows as a difference with Apply.
+- v173: In the Day view the black R badge now shows a stop sign 🛑 with the cause inside: A (5 A in a row), EX (exclusion memo), RS (resigned), or OUT when unknown. Display only; the stored code stays R.
