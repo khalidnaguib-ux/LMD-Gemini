@@ -105,3 +105,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v178: Login screen shows a quiet line 'Designed by Gangahoria' under the title.
 - v179: Dark mode: blocked (OUT) days in the Month grid are almost the same gray as the before-joining days.
 - v180: Dark mode: blocked (OUT) squares in the Month grid fill the cell like the before-joining squares (nearly touching). Cause: the dark background shorthand reset background-clip.
+- v181: Month grid: every blocked day after the three circles (EX, OUT, resign) shows the blue-gray square (dark: same gray, nearly touching), even when no OUT cell is stored.
