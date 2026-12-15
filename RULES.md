@@ -102,3 +102,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v175: Month grid back to the black blocked days with the three circles (the stop sign 🛑 stays on the Day view badge only, with 5A or EX inside).
 - v176: Month grid: days before the joining day are light gray, blocked (OUT) days after the 5 A are light green (stronger than the gray); no more black squares. The Day view stop sign badge stays black.
 - v177: Month grid: blocked (OUT) days after the 5 A are blue-gray instead of light green (dark mode has its own tone).
+- v178: Login screen shows a quiet line 'Designed by Gangahoria' under the title.
