@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v172</title>
+<title>LMD Gemini v173</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -368,14 +368,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v172</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v173</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v172</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v173</b><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -3025,6 +3025,9 @@ function dsave(d){RO.f=Object.assign({},RO.f,{dash:d});saveRO()}
 function sn(n){return esc(ppNm(n,2))}
 function pill(e){return '<span class="dp'+(exInfo(e.id)?' exr':'')+'" data-go="'+esc(e.id)+'">'+sn(e.n)+'</span>'}
 /* v91: a person who cannot be marked on a day (excluded by memo, resigned or OUT) is only shown in the Month grid, never as 'not marked' */
+/* v173: the black OUT badge shows a stop sign with the cause inside: A = 5 A in a row, EX = excluded by memo, RS = resigned */
+function outWhy(id,k){var c=RO.c[id]||{},r=(c.rs&&c.rz)?(c.rs<c.rz?c.rs:c.rz):(c.rs||c.rz),x=exMap()[id],last='';if(r&&k>=r)return'RS';if(x&&k>=x)return'EX';days().forEach(function(d){var q=key(d);if(q>=k||jBef(id,q))return;var v=get(id,q);if(v&&v!='R'&&v!='EX')last=v});return last=='A'?'A':'OUT'}
+function outBdg(id,k){var w=outWhy(id,k);return'<span style="position:relative;display:inline-block;line-height:1">🛑<b style="position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:'+(w.length>2?'.3':'.42')+'em;color:#fff;letter-spacing:-.5px">'+w+'</b></span>'}
 function nmk(id,k){var c=RO.c[id]||{},r=(c.rs&&c.rz)?(c.rs<c.rz?c.rs:c.rz):(c.rs||c.rz);return!!(r&&k>=r)||exOn(id,k)}
 function emps(){var o=[];lay().forEach(function(g,gi){g[1].forEach(function(p){o.push({id:p[3],n:p[0],g:gi,s:p[2]})})});return o}
 function card(id,t,b){return '<div class="dcard" data-c="'+id+'">'+(b.indexOf('dhelp')>=0?'<button class="dinfo" data-info="1" aria-label="Info">ⓘ</button>':'')+'<h3>'+t+'</h3>'+b+'</div>'}
@@ -3490,7 +3493,7 @@ function rvRender(){
     var code=get(id,SEL),jb=c.classList.contains('jb');if((!code||code=='EX')&&!jb&&nmk(id,SEL))return;var jb0=jb,nm=n.childNodes[0]?n.childNodes[0].textContent:'',tt=(n.querySelector('small')||{}).textContent||'';
     var full=((pinfo(id)||[['']])[0][0])||'';if(q&&nm.indexOf(q)<0&&full.indexOf(q)<0)return;
     var cls=(n.classList.contains('sd')?'sd':n.classList.contains('sn')?'sn':'')+(exInfo(id)?' exr':'');
-    var bd=jb?'<span class="bdg e">—</span>':code?'<span class="bdg '+code+'">'+((c.classList.contains(code)&&c.innerHTML.trim())||kd(code))+'</span>':'<span class="bdg e">·</span>';
+    var bd=jb?'<span class="bdg e">—</span>':code?'<span class="bdg '+code+'">'+(code=='R'?outBdg(id,SEL):((c.classList.contains(code)&&c.innerHTML.trim())||kd(code)))+'</span>':'<span class="bdg e">·</span>';
     var pl=jb?'<div class="lb" style="font-size:12px;margin-top:8px">Before his first working day</div>':(code=='EX'||exOn(id,SEL))?'<div class="lb" style="font-size:12px;margin-top:8px;color:#ef4444" data-ex="'+id+'">Excluded by memo - tap the name for details</div>':'<div class="pls" dir="ltr">'+PL.filter(function(p){return p!='CG'||id=='m1'}).map(function(p){if(p=='|')return '<i></i>';if(p==='')return '<button class="X" data-p="" data-id="'+id+'">✕</button>';return '<button class="'+p+(code==p?' on':'')+'" data-p="'+p+'" data-id="'+id+'">'+kd(p)+'</button>'}).join('')+'</div>';
     h+='<div class="ec'+(jb?' jb':'')+'" data-ec="'+id+'"><div class="ech"><div class="ecn '+cls+'" data-cv="'+id+'"><b>'+esc(nm)+'</b>'+(tt?'<small>'+esc(tt)+'</small>':'')+'</div>'+bd+'</div>'+pl+'</div>'});
   var un=AL.un.length,cn=K.filter(function(k){return k[0]=='D'||k[0]=='N'||nlOf(AL,k[0]).length}).map(function(k){return '<span class="'+k[0]+'" data-nl="'+k[0]+'" data-dk="'+SEL+'">'+kd(k[0])+' '+nlOf(AL,k[0]).length+'</span>'}).join('')+((AL.c_R||[]).length?'<span>OUT '+AL.c_R.length+'</span>':'')+(un?'<span data-nl="un" data-dk="'+SEL+'">Not marked '+un+'</span>':'<span style="--cc:#16a34a">✓ All marked</span>');
