@@ -101,3 +101,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v174: OUT stop sign 🛑 now fills the Day view badge and also shows on every blocked day in the Month grid. The cause inside is 5A (5 A in a row) or EX (exclusion memo); the resignation cause was removed (the last day is the 25th and the name is gone next month).
 - v175: Month grid back to the black blocked days with the three circles (the stop sign 🛑 stays on the Day view badge only, with 5A or EX inside).
 - v176: Month grid: days before the joining day are light gray, blocked (OUT) days after the 5 A are light green (stronger than the gray); no more black squares. The Day view stop sign badge stays black.
+- v177: Month grid: blocked (OUT) days after the 5 A are blue-gray instead of light green (dark mode has its own tone).
