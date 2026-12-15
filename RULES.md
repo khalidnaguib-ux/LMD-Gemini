@@ -98,3 +98,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v171: Bot report, Tamam points and Bot-to-roster mapping also understand guards the supervisor added by name who have no card code (the bot stores their roster id as the code).
 - v172: Bot report card also checks the supervisor who is using the bot (he never scans himself): if his roster status for the shift is not that shift he shows as a difference with Apply.
 - v173: In the Day view the black R badge now shows a stop sign 🛑 with the cause inside: A (5 A in a row), EX (exclusion memo), RS (resigned), or OUT when unknown. Display only; the stored code stays R.
+- v174: OUT stop sign 🛑 now fills the Day view badge and also shows on every blocked day in the Month grid. The cause inside is 5A (5 A in a row) or EX (exclusion memo); the resignation cause was removed (the last day is the 25th and the name is gone next month).
