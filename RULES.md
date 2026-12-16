@@ -109,3 +109,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v182: Bot report card: a supervisor (managers/supervisors group, including the extra supervisor) is never proposed as DS, only D or N.
 - v183: Bot report card: the no-DS rule for supervisors does not apply to Khalid Naguib (he may be DS, also on consecutive days).
 - v184: A memo or form that was already sent, returned or approved keeps its original date when opened and sent again (picture, Word export and WhatsApp text). The exclusion memo used today's date before.
+- v185: A can be planned like V (a future A changes nothing until the day comes). Removing an A removes the OUT squares that followed it when no 5 A in a row is left. Today card counts a second supervisor on duty (not the acting one) with the guards. The 4 A warning skips people who are already OUT. Needs attention: stale OUT squares with a Review button.
