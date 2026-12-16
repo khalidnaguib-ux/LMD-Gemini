@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v185</title>
+<title>LMD Gemini v186</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -377,14 +377,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v185</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v186</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v185</b><div class="dsg">Designed by Gangahoria</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v186</b><div class="dsg">Designed by Gangahoria</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -3044,7 +3044,7 @@ function sn(n){return esc(ppNm(n,2))}
 function pill(e){return '<span class="dp'+(exInfo(e.id)?' exr':'')+'" data-go="'+esc(e.id)+'">'+sn(e.n)+'</span>'}
 /* v91: a person who cannot be marked on a day (excluded by memo, resigned or OUT) is only shown in the Month grid, never as 'not marked' */
 function nmk(id,k){var c=RO.c[id]||{},r=(c.rs&&c.rz)?(c.rs<c.rz?c.rs:c.rz):(c.rs||c.rz);return!!(r&&k>=r)||exOn(id,k)}
-function emps(){var o=[];lay().forEach(function(g,gi){g[1].forEach(function(p){o.push({id:p[3],n:p[0],g:gi,s:p[2]})})});return o}
+function emps(){var o=[];lay().forEach(function(g,gi){g[1].forEach(function(p){o.push({id:p[3],n:p[0],g:gi,s:p[2],r:p[1]})})});return o}
 function card(id,t,b){return '<div class="dcard" data-c="'+id+'">'+(b.indexOf('dhelp')>=0?'<button class="dinfo" data-info="1" aria-label="Info">ⓘ</button>':'')+'<h3>'+t+'</h3>'+b+'</div>'}
 function fmt(n){return (Math.round(n*100)/100).toLocaleString('en-US')}
 function cToday(){
@@ -3052,7 +3052,8 @@ function cToday(){
   if(ks.indexOf(TK)<0)return card('today','Today','<div class="lb">Today is outside the period you are viewing. Use ‹ › above to go back to the current period.</div>');
   var L=attn(TK),un=L.un;
   var ch=K.filter(function(k){return nlOf(L,k[0]).length||k[0]=='D'||k[0]=='N'||k[0]=='DS'}).map(function(k){return chip(L,k[0],TK)}).join('');
-  var h='<div class="dg">'+ch+'</div><div class="lb dsm dhelp">Tap a box to see the names · guards (فرد) only · D and N = guards on the ground in that shift, a DS (day + night on the same date) counts in both · DS = how many did a double shift</div>';
+  var E1=emps(),pn=function(S){var x=(L.pk||{})[S]||{},f=function(i){var q=E1.filter(function(z){return z.id==i})[0];return q?sn(q.n):''};return [x.m?'Manager '+f(x.m):'',x.s?'Supervisor '+f(x.s):''].filter(Boolean).join(' · ')||'—'};
+  var h='<div class="dg">'+ch+'</div><div class="lb dsm">Day · '+esc(pn('D'))+'<br>Night · '+esc(pn('N'))+'</div><div class="lb dsm dhelp">Tap a box to see the names · guards (فرد) only · D and N = guards on the ground in that shift, a DS (day + night on the same date) counts in both · DS = how many did a double shift</div>';
   h+=un.length?'<div class="dh">Not marked yet · '+un.length+'</div><div class="dpw">'+un.map(pill).join('')+'</div>':'<div class="dok">✓ Everyone is marked today</div>';
   var d=bizNow();return card('today','Today · '+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),h)}
 /* v185: black OUT squares left on a day with no 5 A in a row before it (for example the A was removed later) */
@@ -3095,12 +3096,20 @@ var TC={};
 function cellsFor(dk){if(dayKeys().indexOf(dk)>=0)return cells;var d=new Date(dk+'T12:00:00'),p=pidOf(d);if(TC.p==p)return TC.c;
   if(TC.w!=p){TC.w=p;cellsOf(d).then(function(c){TC={p:p,c:c};dashRender()},function(){TC.w=null})}return null}
 function gv(C,id,k){return (C&&C[id+'_'+k])||''}
+/* v186: the supervisor who ran the shift in the bot (card code of the first record's supervisor) */
+function botSupId(dk,S){var b=BOTC&&BOTC[dk];if(!b||!b.d)return'';var R=Object.keys(b.d).map(function(k){return b.d[k]}).filter(function(p){return p&&p.sh==S});if(!R.length)return'';R.sort(function(a,c){return(a.at||0)-(c.at||0)});var sc=String(R[0].byc||'').replace(/\D/g,'');if(!sc)return'';var id='';Object.keys(RO.c||{}).forEach(function(i){if(String((RO.c[i]||{}).k||'').replace(/\D/g,'')==sc)id=i});return id}
 function attn(dk){var L={D:[],N:[],un:[]},C=cellsFor(dk);if(!C){L.wait=1;return L}
   var AC=(RO.f||{}).act||{},ad=AC[dk+'_d']||'',an=AC[dk+'_n']||'';L.ad=ad;L.an=an;
-  emps().forEach(function(e){if(jBef(e.id,dk))return;var c=gv(C,e.id,dk);if(!c){if(!nmk(e.id,dk))L.un.push(e);return}if(e.g<2){var xo=e.g==1&&((c=='D'&&ad&&e.id!=ad)||(c=='N'&&an&&e.id!=an));if(!xo)return}/* guards (فرد) only; the acting supervisor (قائم بالعمل) is not a guard in that shift, but a second supervisor on duty is counted with the guards (v185) */
+  /* v186: in each shift ONE manager and ONE supervisor are counted as such; any other manager or supervisor on duty counts with the guards */
+  var E0=emps(),pick={D:{m:'',s:''},N:{m:'',s:''}};
+  ['D','N'].forEach(function(S){var cm=[],cs=[];E0.forEach(function(e){if(e.g>1||jBef(e.id,dk))return;var c=gv(C,e.id,dk);if(!c)return;var on=S=='D'?(c=='D'||c=='DS'):(c=='N'||c=='DS');if(on)(e.g==0?cm:cs).push(e)});
+    var ids=cs.map(function(e){return e.id}),ac=S=='D'?ad:an,bs=botSupId(dk,S),s0='';
+    if(bs&&ids.indexOf(bs)>=0)s0=bs;else if(ac&&ids.indexOf(ac)>=0)s0=ac;else{var rk=cs.filter(function(e){return String(e.r||'').indexOf(S=='D'?'نهار':'ليل')>=0});s0=rk.length?rk[0].id:(cs.length?cs[0].id:'')}
+    pick[S]={m:cm.length?cm[0].id:'',s:s0}});L.pk=pick;
+  emps().forEach(function(e){if(jBef(e.id,dk))return;var c=gv(C,e.id,dk);if(!c){if(!nmk(e.id,dk))L.un.push(e);return}if(e.g<2&&[pick.D,pick.N].some(function(q){return q.m==e.id||q.s==e.id}))return;/* guards (فرد) only; the one manager and the one supervisor of the shift are not guards, any other supervisor or manager on duty is counted with the guards (v186) */
     if(c=='DS'&&(e.id==ad||e.id==an)){}else (L['c_'+c]=L['c_'+c]||[]).push(e);
     var sg=(e.g==3||(e.g<2&&c=='N'))?'N':'D';(L[sg+':'+c]=L[sg+':'+c]||[]).push(e);
-    if((c=='D'||c=='DS')&&e.id!=ad)L.D.push(e);if((c=='N'||c=='DS')&&e.id!=an)L.N.push(e)});return L}
+    if((c=='D'||c=='DS')&&(e.id!=ad||e.g<2))L.D.push(e);if((c=='N'||c=='DS')&&(e.id!=an||e.g<2))L.N.push(e)});return L}
 function nlOf(L,c){return c=='D'||c=='N'||c=='un'?L[c]:c.indexOf(':')>0?(L[c]||[]):(L['c_'+c]||[])}
 function chip(L,c,dk){var n=L.wait?'…':nlOf(L,c).length,cc=c.split(':').pop();return '<div class="dc '+(c=='un'?'X':cc)+(n===0?' z0':'')+'" data-nl="'+c+'" data-dk="'+dk+'"><b>'+n+'</b><span>'+(c=='un'?'Not marked':kd(cc))+'</span></div>'}
 function nlOpen(c,dk){var L=attn(dk),a=nlOf(L,c),G0=lay(),d=new Date(dk+'T12:00:00');
