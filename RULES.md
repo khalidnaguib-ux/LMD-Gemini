@@ -108,3 +108,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v181: Month grid: every blocked day after the three circles (EX, OUT, resign) shows the blue-gray square (dark: same gray, nearly touching), even when no OUT cell is stored.
 - v182: Bot report card: a supervisor (managers/supervisors group, including the extra supervisor) is never proposed as DS, only D or N.
 - v183: Bot report card: the no-DS rule for supervisors does not apply to Khalid Naguib (he may be DS, also on consecutive days).
+- v184: A memo or form that was already sent, returned or approved keeps its original date when opened and sent again (picture, Word export and WhatsApp text). The exclusion memo used today's date before.
