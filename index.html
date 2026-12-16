@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v184</title>
+<title>LMD Gemini v185</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -377,14 +377,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v184</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v185</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v184</b><div class="dsg">Designed by Gangahoria</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v185</b><div class="dsg">Designed by Gangahoria</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -404,7 +404,7 @@ var EXC={fm:null,n:-1,v:-1,m:{}},EXV=0;
 function exMap(){var fm=RO.fm||[];if(EXC.fm===fm&&EXC.n===fm.length&&EXC.v===EXV)return EXC.m;var m={};fm.forEach(function(e){if(e.t!='exc'||e.s!='signed'||!e.i)return;var d=(e.v&&e.v.date)||e.d||'';if(d&&(!m[e.i]||d<m[e.i]))m[e.i]=d});EXC={fm:fm,n:fm.length,v:EXV,m:m};return m}
 function exOn(id,k){var x=exMap()[id];return!!x&&k>=x&&k<resEnd(x)}
 var PLI=0;/* PLI=1: planned (future) statuses count, used while marking */
-var PLS={V:1,D:1,N:1,DS:1,SM:1,VDS:1,CG:1,C:1};/* v158: statuses that can be planned ahead; A, Z, S, EX, R cannot */
+var PLS={V:1,D:1,N:1,DS:1,SM:1,VDS:1,CG:1,C:1,A:1};/* v158: statuses that can be planned ahead; v185: A too (a future A is only a plan, it changes nothing until the day comes); Z, S, EX, R cannot */
 function get(id,k){var v=cells[id+"_"+k]||"";if(v!="R"&&exOn(id,k))return k==exMap()[id]?"EX":"";if(PLS[v]&&!PLI&&k>key(bizNow()))return"";return v}
 function getA(id,k){PLI=1;try{return get(id,k)}finally{PLI=0}}
 function isPlan(id,k){return!!PLS[cells[id+"_"+k]]&&k>key(bizNow())}
@@ -550,11 +550,15 @@ $("tb").onclick=function(e){
   if(nv0=="SM"){var q3=k.split("-"),d3=function(n){return key(new Date(+q3[0],+q3[1]-1,+q3[2]+n))};if(get(p[3],d3(-1))=="SM"||get(p[3],d3(1))=="SM"){err("SM can’t be on consecutive days","#d64545",3500);return}}
   o[p[3]+"_"+k]=nv0;
   var full=false,msg=null,DD=days().map(key),i0=DD.indexOf(k),id0=p[3];
-  if(nv0=="A"){
-    var a0=i0,b0=i0,isA=function(j){return j==i0||(get(id0,DD[j])=="A"&&!jBef(id0,DD[j]))};
+  var rA=function(j){var s0=PLI;PLI=0;try{return get(id0,DD[j])=="A"&&!jBef(id0,DD[j])}finally{PLI=s0}},TK0=key(bizNow());
+  if(nv0=="A"&&k<=TK0){
+    var a0=i0,b0=i0,isA=function(j){return j==i0||rA(j)};
     while(a0>0&&isA(a0-1))a0--;while(b0<DD.length-1&&isA(b0+1))b0++;
     if(b0-a0+1>=5){for(var j=b0+1;j<DD.length;j++)if(!get(id0,DD[j]))o[id0+"_"+DD[j]]="R";full=true;msg="5 A in a row - OUT (removed from the roster)"}
   }
+  if(cells[id0+"_"+k]=="A"&&nv0!="A"&&i0>=0){/* v185: an A was removed - if no 5 A in a row is left, the OUT squares that followed it go too */
+    var s5=false,rn=0;DD.forEach(function(q,j){if(j==i0||jBef(id0,q)){rn=0;return}if(rA(j)){rn++;if(rn>=5)s5=true}else rn=0});
+    if(!s5){DD.forEach(function(q,j){if(j>=i0&&!jBef(id0,q)&&get(id0,q)=="R")o[id0+"_"+q]=""});full=true}}
   var ax=(RO.a||[]).filter(function(x){return x.id==id0})[0];
   if(nv0&&ax&&ax.c&&DD.indexOf(ax.c)>=0&&DD.every(function(d){return !get(id0,d)})){for(var j2=0;j2<i0;j2++)o[id0+"_"+DD[j2]]="R";full=true}
   var cc0=RO.c[id0]||{},jmsg=null;
@@ -3051,10 +3055,18 @@ function cToday(){
   var h='<div class="dg">'+ch+'</div><div class="lb dsm dhelp">Tap a box to see the names · guards (فرد) only · D and N = guards on the ground in that shift, a DS (day + night on the same date) counts in both · DS = how many did a double shift</div>';
   h+=un.length?'<div class="dh">Not marked yet · '+un.length+'</div><div class="dpw">'+un.map(pill).join('')+'</div>':'<div class="dok">✓ Everyone is marked today</div>';
   var d=bizNow();return card('today','Today · '+d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),h)}
+/* v185: black OUT squares left on a day with no 5 A in a row before it (for example the A was removed later) */
+function staleR(){var D=days(),ks=D.map(key),o=[];
+  emps().forEach(function(e){var id=e.id,c=RO.c[id]||{};if(c.rz||c.rs||exAny(id))return;var run=0,ok5=false,bad=[];
+    ks.forEach(function(k){if(jBef(id,k))return;var s0=PLI;PLI=0;var v=get(id,k);PLI=s0;if(v=='A'){run++;if(run>=5)ok5=true}else{run=0;if(v=='R'&&!ok5)bad.push(k)}});
+    if(bad.length)o.push({e:e,ks:bad})});return o}
+function stlFix(){var L=staleR();if(!L.length)return;if(!confirm('Clear the black OUT squares for '+L.length+' person'+(L.length>1?'s':'')+' who do not have 5 A in a row?\n'+L.slice(0,8).map(function(z){return z.e.n}).join('\n')))return;
+  var o={};L.forEach(function(z){z.ks.forEach(function(k){o[z.e.id+'_'+k]=''})});write(o);dashRender();try{render()}catch(x){}err('Cleared the OUT squares','#2f9e5b',2500)}
 function cAttn(){
   var D=days(),E=emps(),it=[],v=[];
   E.forEach(function(e){var bad=false;D.forEach(function(d){var k=key(d);if(get(e.id,k)=="V"&&jVok(e.id,k))bad=true});if(bad)v.push(e)});
   if(v.length)it.push('<div class="di"><span>V before 6 days of work · '+v.length+'</span></div><div class="dpw">'+v.map(pill).join('')+'</div>');
+  var st0=staleR();if(st0.length)it.push('<div class="di" data-q="stl"><span style="color:#ff9f0a">OUT squares without 5 A · '+st0.length+'</span><i>Review ›</i></div><div class="dpw">'+st0.map(function(z){return pill(z.e)}).join('')+'</div>');
   var o=[];E.forEach(function(e){try{if(pyAbs(e.id).out)o.push(e)}catch(x){}});
   if(o.length)it.push('<div class="di"><span style="color:#ff453a">OUT · '+o.length+'</span></div><div class="dpw">'+o.map(pill).join('')+'</div>');
   var t=(RO.f||{}).lastBk,bd=t?Math.floor((Date.now()-new Date(t).getTime())/864e5):999;
@@ -3085,9 +3097,9 @@ function cellsFor(dk){if(dayKeys().indexOf(dk)>=0)return cells;var d=new Date(dk
 function gv(C,id,k){return (C&&C[id+'_'+k])||''}
 function attn(dk){var L={D:[],N:[],un:[]},C=cellsFor(dk);if(!C){L.wait=1;return L}
   var AC=(RO.f||{}).act||{},ad=AC[dk+'_d']||'',an=AC[dk+'_n']||'';L.ad=ad;L.an=an;
-  emps().forEach(function(e){if(jBef(e.id,dk))return;var c=gv(C,e.id,dk);if(!c){if(!nmk(e.id,dk))L.un.push(e);return}if(e.g<2)return;/* guards (فرد) only; an acting supervisor (قائم بالعمل) is not a guard in that shift */
+  emps().forEach(function(e){if(jBef(e.id,dk))return;var c=gv(C,e.id,dk);if(!c){if(!nmk(e.id,dk))L.un.push(e);return}if(e.g<2){var xo=e.g==1&&((c=='D'&&ad&&e.id!=ad)||(c=='N'&&an&&e.id!=an));if(!xo)return}/* guards (فرد) only; the acting supervisor (قائم بالعمل) is not a guard in that shift, but a second supervisor on duty is counted with the guards (v185) */
     if(c=='DS'&&(e.id==ad||e.id==an)){}else (L['c_'+c]=L['c_'+c]||[]).push(e);
-    var sg=e.g==3?'N':'D';(L[sg+':'+c]=L[sg+':'+c]||[]).push(e);
+    var sg=(e.g==3||(e.g<2&&c=='N'))?'N':'D';(L[sg+':'+c]=L[sg+':'+c]||[]).push(e);
     if((c=='D'||c=='DS')&&e.id!=ad)L.D.push(e);if((c=='N'||c=='DS')&&e.id!=an)L.N.push(e)});return L}
 function nlOf(L,c){return c=='D'||c=='N'||c=='un'?L[c]:c.indexOf(':')>0?(L[c]||[]):(L['c_'+c]||[])}
 function chip(L,c,dk){var n=L.wait?'…':nlOf(L,c).length,cc=c.split(':').pop();return '<div class="dc '+(c=='un'?'X':cc)+(n===0?' z0':'')+'" data-nl="'+c+'" data-dk="'+dk+'"><b>'+n+'</b><span>'+(c=='un'?'Not marked':kd(cc))+'</span></div>'}
@@ -3172,7 +3184,7 @@ function asList(all){
   var v=0;E.forEach(function(e){var bad=false;D.forEach(function(d){var k=key(d);if(get(e.id,k)=="V"&&jVok(e.id,k))bad=true});if(bad)v++});
   if(v)add('v','i','V entered before 6 days of work · '+v+' guard'+(v>1?'s':'')+'.','tab:roster');
   /* 4 heading to OUT (4 or more A in a row) and 11 marked after OUT */
-  var a4=0,ro=0;E.forEach(function(e){var run=0,mx=0,out=false,back=false;D.forEach(function(d){var k=key(d);if(k>TK||jBef(e.id,k))return;var c=get(e.id,k);if(c=='R')out=true;else if(out&&(c=='D'||c=='N'||c=='DS'))back=true;if(c=='A'){run++;if(run>mx)mx=run}else run=0});if(mx>=4&&!out&&mx<=5)a4++;if(back)ro++});
+  var a4=0,ro=0;E.forEach(function(e){var run=0,mx=0,out=false,back=false;D.forEach(function(d){var k=key(d);if(k>TK||jBef(e.id,k))return;var c=get(e.id,k);if(c=='R')out=true;else if(out&&(c=='D'||c=='N'||c=='DS'))back=true;if(c=='A'){run++;if(run>mx)mx=run}else run=0});if(mx>=4&&!out&&mx<=5&&!(RO.c[e.id]||{}).rz&&!pyAbs(e.id).out)a4++;if(back)ro++});
   if(a4)add('a4','i',a4+' guard'+(a4>1?'s have':' has')+' 4 A in a row. One more A (the 5th) makes him OUT from the 6th day.','tab:roster');
   if(ro)add('ro','i','Someone is marked at work after being OUT. Please check.','tab:roster');
   var dcl=dcList(),dmx=0;dcl.forEach(function(e){dmx=Math.max(dmx,dcAge(e))});
@@ -3460,7 +3472,7 @@ function supRemind(sh){var e=emps().filter(function(x){return x.g==1&&x.s==sh})[
 function fzCan(p){return key(bizNow())>=p+'-25'}
 function fzOpen(p){p=p||pid();var on=((RO.f||{}).fz||{})[p],e=fzCan(p);sheet('<b>Freeze month · '+p+'</b><div class="lb" style="font-size:12px;margin-top:6px">'+(on?'This month is frozen: no code can be added, changed or cleared in it. Unfreeze only if you really need to correct something.':e?'You can freeze it now (from the 25th). Review Payroll and make the archive first. If a mark needs correcting later, unfreeze, fix it and freeze again.':'You can freeze a month from its 25th.')+'</div><div class="bar">'+(on?'<button data-a="fz0" data-p="'+p+'">🔓 Unfreeze</button>':'<button data-a="fz1" data-p="'+p+'"'+(e?'':' disabled style="opacity:.4"')+'>🔒 Freeze this month</button>')+'<button data-a="x">Close</button></div>')}
 function fzDue(){var b=bizNow(),d=b.getDate(),y=b.getFullYear(),m=b.getMonth()+1;if(d>=25){}else if(d<=3){m--;if(m<1){m=12;y--}}else return null;var p=y+'-'+pad(m);return((RO.f||{}).fz||{})[p]?null:p}
-function runQ(q){if(q=='ac'){acOpen();return}if(q=='sl'){slOpen();return}if(q=='ap'){apOpen();return}if(q=='w2copy'){w2Open();return}if(q=='fz'){fzOpen();return}if(q=='cl'){clOpen();return}if(q=='cust'){custOpen();return}if(q=='restore'){if(ready)impA();return}if(q=='bk2'){bkWebOpen();return}var b=$(q);if(b)b.click()}
+function runQ(q){if(q=='stl'){stlFix();return}if(q=='ac'){acOpen();return}if(q=='sl'){slOpen();return}if(q=='ap'){apOpen();return}if(q=='w2copy'){w2Open();return}if(q=='fz'){fzOpen();return}if(q=='cl'){clOpen();return}if(q=='cust'){custOpen();return}if(q=='restore'){if(ready)impA();return}if(q=='bk2'){bkWebOpen();return}var b=$(q);if(b)b.click()}
 $('dash').addEventListener('click',function(e){
   var inf=e.target.closest('[data-info]');if(inf){inf.closest('.dcard').classList.toggle('hon');return}
   var nl=e.target.closest('[data-nl]');if(nl){nlOpen(nl.dataset.nl,nl.dataset.dk);return}
