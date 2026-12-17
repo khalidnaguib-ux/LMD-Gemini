@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v194</title>
+<title>LMD Gemini v195</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -381,14 +381,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v194</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v195</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v194</b><div class="dsg">Designed by Gangahoria</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v195</b><div class="dsg">Designed by Gangahoria</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -735,7 +735,7 @@ if(a=="mtsave"){fmIn();var nn=($('mtn').value||'').trim();if(!nn){err('Type a te
   if(a=="fx_at"){$("fxin").click();return}
   if(a=="fx_atx"){FX.at=[];fxRender();return}
   if(a=="fx_open"){fmOpenH(+b.dataset.h);return}
-if(a=="gm_file"){gmHome();return}if(a=="gf_open"){gmFolder(b.dataset.n);return}if(a=="gf_del"){gfDel(b.dataset.n);return}if(a=="bk_new"){bkNew();return}if(a=="bk_file"){bkFile();return}if(a=="bk_pdf"){bkPdf();return}if(a=="bk_back"){fxOpen();return}
+if(a=="gm_file"){gmHome();return}if(a=="pf_go"){pfOpen(b.dataset.id);return}if(a=="gf_open"){gmFolder(b.dataset.n);return}if(a=="gf_del"){gfDel(b.dataset.n);return}if(a=="bk_new"){bkNew();return}if(a=="bk_file"){bkFile();return}if(a=="bk_pdf"){bkPdf();return}if(a=="bk_back"){fxOpen();return}
 if(a=="bk_old"){BKO=[];bkOld();return}if(a=="bko_ph"){$("bkoin").click();return}if(a=="bko_save"){bkOldSave();return}if(a=="bko_back"){BKO=[];bkFile();return}
   if(a=="adv_rf"){FM.v.rows=advRows();fmRender();fmEdit();return}
   if(a=="m_un"){FM.st="draft";fmRec("draft");fmEdit();return}
@@ -810,7 +810,7 @@ function cardV(id){
   if(m)h+='<a href="tel:+'+waN(m)+'" onclick="callFB(\''+esc(m)+'\')">📞 Call</a><a href="https://wa.me/'+esc(waN(m))+'" target="_blank" rel="noopener" aria-label="WhatsApp" style="display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><button data-a="cpn">Copy number</button><button data-a="cpr">Copy name &amp; rank</button>';
   setTimeout(function(){docsDraw(id);sigDraw(id)},0);
   if(c.k){var qu=qrUrl(c.k,6);if(qu){h+='<div style="text-align:center;margin:12px 0 4px"><img id="qri" data-k="'+esc(c.k)+'" src="'+qu+'" alt="QR" style="width:150px;height:150px;border-radius:8px;background:#fff"><div class="lb" id="qrl" style="font-size:12px">QR · employee code '+esc(c.k)+'</div><div class="bar" id="qrb"><button id="qrs" data-a="qr_sh" data-k="'+esc(c.k)+'">Share QR image</button></div></div>';setTimeout(function(){qrUp(id,c.k)},0)}}
-  sheet(h+'<div id="cdocs"></div><div id="csig"></div>'+(m?'':'<button data-a="ce">📞 Add number</button>')+(id=='m1'?'<button data-a="adv_go">💵 Advances sheet (كشف السلف)</button><button data-a="sp_go">👥 Staff PDF</button><button data-a="lb_go">🏖 Leave balance</button>':'')+'<button data-a="m_home">🗂 Archived forms ('+(RO.fm||[]).filter(function(q){return q.i==id}).length+')</button>'+'<button data-a="ce">Edit card</button><button data-a="po">More</button><button data-a="cl">All cards</button><button data-a="x">Close</button></div>');
+  sheet(h+'<div id="cdocs"></div><div id="csig"></div>'+(m?'':'<button data-a="ce">📞 Add number</button>')+(id=='m1'?'<button data-a="adv_go">💵 Advances sheet (كشف السلف)</button><button data-a="sp_go">👥 Staff PDF</button><button data-a="lb_go">🏖 Leave balance</button>':'')+'<button data-a="pf_go" data-id="'+id+'">📊 ملف الأداء (Performance report)</button>'+'<button data-a="m_home">🗂 Archived forms ('+(RO.fm||[]).filter(function(q){return q.i==id}).length+')</button>'+'<button data-a="ce">Edit card</button><button data-a="po">More</button><button data-a="cl">All cards</button><button data-a="x">Close</button></div>');
 }
 var DOCS={};
 function docWrite(id,a){
@@ -2183,6 +2183,102 @@ function asPdf(){if(!AS.cv||!window.jspdf||!DL){err('PDF is not available yet');
 function asPng(){if(!AS.cv||!DL){err('Not ready yet');return}AS.cv.toBlob(function(b){DL.save({filename:'assc-sheet-'+asNm()+'.png',data:b}).then(function(){err('Picture saved','#2f9e5b',2500)},function(e){if(!e||e.code!='declined')err('Could not save the picture')})},'image/png')}
 function asData(){if(!AS.R||!DL){err('Not ready yet');return}DL.save({filename:'assc-sheet-'+asNm()+'.csv',data:new Blob(['\ufeff'+asCsv(AS.R)],{type:'text/csv'})}).then(function(){err('Data saved','#2f9e5b',2500)},function(e){if(!e||e.code!='declined')err('Could not save the data')})}
 function asCopy(){if(!AS.R)return;var t=asCsv(AS.R);try{navigator.clipboard.writeText(t).then(function(){err('Copied','#2f9e5b',2000)},function(){err('Could not copy - use Data file')})}catch(e){err('Could not copy - use Data file')}}
+/* v195: Performance report (ملف الأداء) - one person, from the data Gemini already holds. Read-only: nothing is written. Months added later appear by themselves. */
+var PF={id:'',R:null,cv:null};
+function pfPer(d){var m=d.getMonth(),y=d.getFullYear();if(d.getDate()>=26){m++;if(m>11){m=0;y++}}return{y:y,m:m}}
+function pfDur(a,b){var x=new Date(a+'T00:00:00'),z=new Date(b+'T00:00:00');if(isNaN(x)||isNaN(z)||z<x)return'';var yr=z.getFullYear()-x.getFullYear(),mo=z.getMonth()-x.getMonth(),dy=z.getDate()-x.getDate();if(dy<0){mo--;dy+=new Date(z.getFullYear(),z.getMonth(),0).getDate()}if(mo<0){yr--;mo+=12}
+  var p=[];if(yr)p.push(yr==1?'سنة':yr==2?'سنتان':yr+(yr<11?' سنوات':' سنة'));if(mo)p.push(mo==1?'شهر':mo==2?'شهران':mo+(mo<11?' أشهر':' شهرا'));if(dy||!p.length)p.push(dy==1?'يوم':dy==2?'يومان':dy+(dy<11?' أيام':' يوما'));return p.join(' و ')}
+function pfN(n){return n==1?'يوم':n==2?'يومان':n+(n<11?' أيام':' يوما')}
+function pfBuild(id){
+  var ci=RO.c[id]||{},pi=pinfo(id);if(!pi)return Promise.reject(new Error('no person'));
+  var tk=key(bizNow()),jn=ci.dc||ci.d||'',cu=pfPer(bizNow()),st=jn?pfPer(new Date(jn+'T00:00:00')):{y:cu.y-1,m:cu.m},L=[],y=st.y,m=st.m;
+  while((y<cu.y||(y==cu.y&&m<=cu.m))&&L.length<80){L.push({y:y,m:m});m++;if(m>11){m=0;y++}}
+  if(L.length>36)L=L.slice(L.length-36);
+  var ex=exMap()[id]||'';
+  return Promise.all(L.map(function(p){return apDoc(p.y+'-'+pad(p.m+1))})).then(function(docs){
+    var seq=[],M=[],pens=[],ds0=function(){return{w:0,ds:0,v:0,c:0,z:0,s:0,r:0,a:0,pn:0,pd:0}};
+    var fms=(RO.fm||[]).filter(function(e){return e.i==id&&e.v&&(e.s=='signed'||e.tr=='sent'||e.tr=='returned')}).map(function(e){var v=e.v||{},d=v.date||e.d||'',pd=e.t=='pen'&&e.s=='signed'?pnDays(v.pun):0,why=e.t=='pen'?(String(v.vio||'').trim()+(v.pun?' - '+String(v.pun).trim():'')):e.t=='exc'?String(v.reason||'').trim():e.t=='res'?String(v.reason||'').trim():'';return{d:d,t:e.t,n:fmName(e.t),why:why,pd:pd,pen:e.t=='pen'&&e.s=='signed'}}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
+    L.forEach(function(p,i){var D=asDays(p.y,p.m),ks=D.map(key),c=docs[i]||{},has=ks.some(function(k){return c[id+'_'+k]!=null&&c[id+'_'+k]!==''}),s=ds0();
+      var o={y:p.y,m:p.m,has:has,s:s,a:[],k0:ks[0],k1:ks[ks.length-1]};
+      if(has)ks.forEach(function(k,j){var v=c[id+'_'+k]||'';if(jn&&k<jn)return;if(PLS[v]&&!PLI&&k>tk)v='';
+        if(v=='D'||v=='N'||v=='CG')s.w++;else if(v=='DS'){s.w++;s.ds++}else if(v=='V')s.v++;else if(v=='C')s.c++;else if(v=='Z')s.z++;else if(v=='S')s.s++;else if(v=='SM'||v=='VDS')s.r++;else if(v=='A'){s.a++;o.a.push(k)}
+        if(v&&v!='R')seq.push({k:k,v:v})});
+      fms.forEach(function(f){if(f.pen&&f.d>=o.k0&&f.d<=o.k1){s.pn++;s.pd+=f.pd}});M.push(o)});
+    var T=ds0(),aD=[];M.forEach(function(o){Object.keys(o.s).forEach(function(k){T[k]+=o.s[k]});aD=aD.concat(o.a)});
+    var nm=M.filter(function(o){return o.has}).length,fp=fms.filter(function(f){return f.pen});T.pn=fp.length;T.pd=fp.reduce(function(q,f){return q+f.pd},0);
+    var other=fms.filter(function(f){return!f.pen}).length;
+    /* patterns */
+    var P=[],wc=[0,0,0,0,0,0,0];aD.forEach(function(k){wc[new Date(k+'T00:00:00').getDay()]++});
+    if(aD.length>=3){var tw=wc.indexOf(Math.max.apply(null,wc));if(wc[tw]/aD.length>=0.6)P.push('الغياب يتركز يوم '+PPD[tw]+' ('+wc[tw]+' من '+aD.length+')')}
+    var run=0,mx=0,prev='';aD.forEach(function(k){var d=new Date(k+'T00:00:00');var pd=prev?new Date(prev+'T00:00:00'):null;run=(pd&&(d-pd)==864e5)?run+1:1;if(run>mx)mx=run;prev=k});
+    if(mx>=2)P.push('أطول غياب متصل: '+pfN(mx));
+    var near=0,idx={};seq.forEach(function(q,i){idx[q.k]=i});aD.forEach(function(k){var i=idx[k],LV={V:1,C:1,SM:1,VDS:1};if(i!=null&&((seq[i-1]&&LV[seq[i-1].v])||(seq[i+1]&&LV[seq[i+1].v])))near++});
+    if(near>=2)P.push(near+' غيابات جاءت بجوار أيام الإجازة');
+    if(T.ds>=4&&T.w&&T.ds/T.w>=0.25)P.push('يعمل تطبيقاً (DS) بكثرة: '+T.ds+' مرة');
+    if(T.pn>=2)P.push('تكرر الجزاء '+(T.pn==2?'مرتين':T.pn+' مرات'));
+    if(nm>=2&&!T.a&&!T.pn)P.push('لا غياب ولا جزاءات في الأشهر المسجلة');
+    var cand=M.filter(function(o){return o.has&&o.s.w>=10}),sc=function(o){return o.s.a*3+o.s.pn*3+o.s.pd},best=null,worst=null;
+    if(cand.length>=2){cand.forEach(function(o){if(!best||sc(o)<sc(best)||(sc(o)==sc(best)&&o.s.w>best.s.w))best=o;if(!worst||sc(o)>sc(worst))worst=o});if(worst&&sc(worst)==0)worst=null;if(best===worst)worst=null}
+    var rs=ci.rs||'',rz=ci.rz||'',stt=rs?'مستقيل - آخر يوم '+fmDMY(rs,'/'):(ex&&ex<=tk)?'مستبعد منذ '+fmDMY(ex,'/'):(rz&&rz<=tk)?'منقطع منذ '+fmDMY(rz,'/'):'على رأس العمل';
+    var dur=jn?pfDur(jn,rs&&rs<tk?rs:tk):'';
+    return{id:id,n:String(pi[0][0]||''),rank:String(pi[0][1]||''),g:pi[1],k:ci.k||'',jn:jn,dur:dur,stt:stt,M:M,T:T,nm:nm,aD:aD,fms:fms,other:other,P:P,best:best,worst:worst,tk:tk,more:L.length>=36}})}
+function pfSum(R){var T=R.T,s='';if(!R.nm)return'لا توجد بيانات حضور مسجلة بعد لهذا الاسم.';
+  s='منذ '+(R.jn?fmDMY(R.jn,'/')+(R.dur?' ('+R.dur+')':''):'بداية السجل')+':  أيام العمل '+T.w+(T.ds?' (منها '+T.ds+' تطبيق)':'')+'  ·  الإجازات '+T.v+(T.c?'  ·  العارضة '+T.c:'')+(T.z?'  ·  المرضي '+T.z:'')+'  ·  الغياب '+T.a+'  ·  الجزاءات '+T.pn+(T.pd?' (خصم '+T.pd+' يوم)':'')+'.';
+  if(!T.a&&!T.pn&&T.w)s+=' السجل منتظم بلا غياب أو جزاءات.';else if(T.a||T.pn)s+=' يوجد '+(T.a?'غياب':'')+(T.a&&T.pn?' و':'')+(T.pn?'جزاءات':'')+' في السجل.';return s}
+function pfDraw(R){var W=1240,MG=60,CW=W-2*MG,FN='Tahoma, Arial, sans-serif';
+  function run(x){var y=40;
+    var T=function(t,r,yy,sz,col,b,al,raw){x.font=(b?'bold ':'')+sz+'px '+FN;x.direction=raw?'ltr':'rtl';x.fillStyle=col||'#111';x.textAlign=al||'right';x.textBaseline='top';x.fillText(raw?String(t):ad(String(t)),r,yy)};
+    var wr=function(t,sz,w){x.font=sz+'px '+FN;x.direction='rtl';var ws=ad(String(t)).split(' '),L=[],cu='';ws.forEach(function(q){var z=cu?cu+' '+q:q;if(x.measureText(z).width>w&&cu){L.push(cu);cu=q}else cu=z});if(cu)L.push(cu);return L};
+    var fit=function(t,sz,w){x.font=sz+'px '+FN;t=ad(String(t));if(x.measureText(t).width<=w)return t;while(t.length>2&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
+    var bx=function(r,yy,w,h,f,bd){x.fillStyle=f||'#fff';x.fillRect(r-w,yy,w,h);x.strokeStyle=bd||'#c9ccd1';x.lineWidth=1.5;x.strokeRect(r-w,yy,w,h)};
+    var sec=function(t){y+=26;x.fillStyle='#2563eb';x.fillRect(W-MG-8,y,8,44);T(t,W-MG-24,y+3,34,'#111',1);y+=62};
+    /* header */
+    x.fillStyle='#f3f4f6';x.fillRect(MG,y,CW,200);T('ملف الأداء',W-MG-20,y+14,26,'#6b7280');T(R.n,W-MG-20,y+48,56,'#111',1);
+    T([R.rank,R.k?'الكود '+R.k:''].filter(Boolean).join('  ·  '),W-MG-20,y+120,28,'#374151');
+    T('تاريخ التعيين: '+(R.jn?fmDMY(R.jn,'/'):'—')+'   ·   مدة الخدمة: '+(R.dur||'—')+'   ·   '+R.stt,W-MG-20,y+158,26,'#374151');y+=230;
+    wr(pfSum(R),30,CW-10).forEach(function(l){T(l,W-MG-5,y,30,'#111');y+=46});y+=14;
+    /* boxes */
+    var t=R.T,B=[['أيام العمل',t.w,'#111'],['تطبيق DS',t.ds,'#7030a0'],['إجازات',t.v,'#2563eb'],['عارضة',t.c,'#00a050'],['مرضي',t.z+t.s,'#0891b2'],['غياب',t.a,t.a?'#dc2626':'#111'],['جزاءات',t.pn+(t.pd?' ('+t.pd+' يوم)':''),t.pn?'#d2691e':'#111'],['مذكرات ونماذج',R.other,'#111']],bw=(CW-3*14)/4;
+    B.forEach(function(b,i){var r=W-MG-(i%4)*(bw+14),yy=y+Math.floor(i/4)*124;bx(r,yy,bw,110,'#fff');T(b[1],r-bw/2,yy+10,50,b[2],1,'center');T(b[0],r-bw/2,yy+72,24,'#6b7280',0,'center')});y+=2*124+6;
+    /* months */
+    sec('الأداء شهرا بشهر');
+    var cw=[250,124,124,124,124,124,124,126],hd=['الفترة','عمل','تطبيق','إجازة','عارضة','مرضي','غياب','جزاء'],MR=R.M.slice(),RH=MR.length>10?52:60;
+    var r=W-MG;hd.forEach(function(h,i){bx(r,y,cw[i],52,'#e5e7eb');T(h,r-cw[i]/2,y+10,26,'#111',1,'center');r-=cw[i]});y+=52;
+    MR.slice().reverse().forEach(function(o){r=W-MG;var s=o.s,lab=MMN[o.m]+' '+o.y,rg=fmDMY(o.k0,'/').slice(0,5)+' - '+fmDMY(o.k1,'/').slice(0,5),cy=y+RH/2;
+      if(!o.has){bx(r,y,cw[0],RH,'#f9fafb');var rest=cw.slice(1).reduce(function(p,q){return p+q},0);bx(r-cw[0],y,rest,RH,'#f9fafb');T(lab,r-cw[0]/2,y+4,i2(RH),'#111',1,'center');T(rg,r-cw[0]/2,y+RH-24,17,'#9ca3af',0,'center');T('لا توجد بيانات لهذه الفترة',r-cw[0]-rest/2,cy-13,23,'#9ca3af',0,'center')}
+      else{cw.forEach(function(w,i){bx(r,y,w,RH,'#fff');r-=w});r=W-MG;T(lab,r-cw[0]/2,y+4,i2(RH),'#111',1,'center');T(rg,r-cw[0]/2,y+RH-24,17,'#6b7280',0,'center');
+        var vs=[s.w,s.ds,s.v,s.c,s.z+s.s,s.a,s.pn];r-=cw[0];vs.forEach(function(v,i){T(v||'—',r-cw[i+1]/2,cy-13,i2(RH),(i==5&&v)?'#dc2626':(i==6&&v)?'#d2691e':v?'#111':'#c4c7cc',(i==5||i==6)&&v?1:0,'center');r-=cw[i+1]})}
+      y+=RH});
+    function i2(h){return h>40?26:23}
+    if(R.more){T('(تُعرض آخر ٣٦ فترة)',W-MG,y+6,22,'#6b7280');y+=34}
+    /* best / worst */
+    if(R.best||R.worst){y+=14;if(R.best)T('أفضل شهر: '+MMN[R.best.m]+' '+R.best.y+' ('+R.best.s.w+' يوم عمل، '+R.best.s.a+' غياب)',W-MG-5,y,28,'#1f9d55',1),y+=44;if(R.worst)T('أضعف شهر: '+MMN[R.worst.m]+' '+R.worst.y+' ('+R.worst.s.a+' غياب'+(R.worst.s.pn?'، '+R.worst.s.pn+' جزاء':'')+')',W-MG-5,y,28,'#dc2626',1),y+=44}
+    /* absences */
+    sec('سجل الغياب');
+    if(!R.aD.length){T('لا يوجد غياب مسجل.',W-MG-5,y,28,'#1f9d55');y+=48}
+    else{var G=[],cu=null;R.aD.forEach(function(k){var d=new Date(k+'T00:00:00');if(cu&&(d-cu.e)==864e5){cu.e=d;cu.n++;cu.k1=k}else{cu={s:d,e:d,n:1,k0:k,k1:k};G.push(cu)}});
+      var tx=G.map(function(g){var a=fmDMY(g.k0,'/').slice(0,5);return g.n==1?a+' ('+PPD[g.s.getDay()]+')':a+' إلى '+fmDMY(g.k1,'/').slice(0,5)+' ('+g.n+' أيام)'}).join('   ·   ');
+      wr(tx,27,CW-10).slice(0,6).forEach(function(l){T(l,W-MG-5,y,27,'#111');y+=42});y+=6}
+    /* penalties and memos */
+    sec('الجزاءات والمذكرات');
+    if(!R.fms.length){T('لا توجد جزاءات أو مذكرات مسجلة.',W-MG-5,y,28,'#1f9d55');y+=48}
+    else{var fw=[190,250,560,120];r=W-MG;['التاريخ','النوع','المخالفة / السبب','الخصم'].forEach(function(h,i){bx(r,y,fw[i],50,'#e5e7eb');T(h,r-fw[i]/2,y+9,25,'#111',1,'center');r-=fw[i]});y+=50;
+      R.fms.slice(-14).reverse().forEach(function(f){r=W-MG;fw.forEach(function(w,i){bx(r,y,w,46,'#fff');r-=w});r=W-MG;
+        T(fmDMY(f.d,'/'),r-fw[0]/2,y+9,24,'#111',0,'center');r-=fw[0];T(f.n,r-fw[1]/2,y+9,24,'#111',1,'center');r-=fw[1];T(fit(f.why||'—',23,fw[2]-20),r-fw[2]/2,y+9,23,'#374151',0,'center');r-=fw[2];T(f.pd?f.pd+' يوم':'—',r-fw[3]/2,y+9,24,f.pd?'#d2691e':'#9ca3af',1,'center');y+=46});y+=8}
+    /* patterns */
+    sec('ملاحظات على النمط');
+    if(!R.P.length){T(R.nm>=2?'لا نمط ملحوظ.':'البيانات المسجلة قليلة بعد لاستنتاج نمط.',W-MG-5,y,28,'#6b7280');y+=48}
+    else R.P.forEach(function(p){wr('•  '+p,28,CW-10).forEach(function(l){T(l,W-MG-5,y,28,'#111');y+=42})});
+    y+=20;T('بيانات الحضور من '+R.nm+' فترة مسجلة  ·  تاريخ الإصدار '+fmDMY(R.tk,'/'),W-MG,y,21,'#9ca3af');T('LMD Gemini v195',MG,y,21,'#9ca3af',0,'left',1);y+=40;return y}
+  var t0=document.createElement('canvas');t0.width=W;t0.height=10;var H=Math.max(1754,run(t0.getContext('2d'))+30),cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);run(x);return cv}
+function pfOpen(id){PF.id=id;PF.R=null;PF.cv=null;var i=pinfo(id);if(!i)return;
+  sheet('<b>📊 ملف الأداء · '+esc(i[0][0])+'</b><div class="lb" style="font-size:12px;margin:6px 0">Built from the attendance and forms Gemini holds. It updates by itself when more months are added. Nothing is changed.</div><div id="pfb" style="margin-top:8px;overflow:auto;max-height:56vh;border:1px solid #8884;border-radius:8px;padding:10px">Loading…</div><div class="bar"><button onclick="pfPdf()">⬇ PDF</button><button onclick="pfPng()">🖼 Picture</button></div><div class="bar"><button data-a="co" data-id="'+id+'">← Card</button><button data-a="x">Close</button></div>');
+  pfBuild(id).then(function(R){if(PF.id!=id)return;PF.R=R;PF.cv=pfDraw(R);var e=$('pfb');if(e)e.innerHTML='<img style="width:230%;display:block" src="'+PF.cv.toDataURL('image/jpeg',0.85)+'">'},function(){var e=$('pfb');if(e)e.textContent='Could not build the report'})}
+function pfNm(){var R=PF.R||{};return 'performance-'+(R.k||PF.id)+'-'+(R.tk||'')}
+function pfPdf(){if(!PF.cv||!window.jspdf||!DL){err('PDF is not available yet');return}var cv=PF.cv,pg=Math.ceil(cv.height/1754),doc=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  for(var p=0;p<pg;p++){var c=document.createElement('canvas');c.width=1240;c.height=1754;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1240,1754);x.drawImage(cv,0,p*1754,1240,1754,0,0,1240,1754);if(p)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297)}
+  DL.save({filename:pfNm()+'.pdf',data:doc.output('blob')}).then(function(){err('PDF saved','#2f9e5b',2500)},function(e){if(!e||e.code!='declined')err('Could not save the PDF')})}
+function pfPng(){if(!PF.cv||!DL){err('Not ready yet');return}PF.cv.toBlob(function(b){DL.save({filename:pfNm()+'.png',data:b}).then(function(){err('Picture saved','#2f9e5b',2500)},function(e){if(!e||e.code!='declined')err('Could not save the picture')})},'image/png')}
 function acOpen(){if(!MM.y){var D=bizNow();MM.y=D.getFullYear();MM.m=D.getMonth()}acShow()}
 function acNav(d){MM.m+=d;if(MM.m<0){MM.m=11;MM.y--}if(MM.m>11){MM.m=0;MM.y++}acShow()}
 function acShow(){sheet('<b>📒 ASSC month check</b><div class="bar" style="margin-top:8px"><button onclick="acNav(-1)">‹</button><b style="flex:1;text-align:center">'+MMN[MM.m]+' '+MM.y+'</b><button onclick="acNav(1)">›</button></div><div id="acb" style="margin-top:8px">Loading…</div><div class="bar"><button onclick="acPdf()">⬇ PDF</button><button data-a="x">Close</button></div>');
