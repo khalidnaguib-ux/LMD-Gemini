@@ -122,3 +122,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v195: Performance report (ملف الأداء) button on every contact card. Arabic, one person, read-only, built from stored attendance (pay period by period since joining, max 36), signed penalties/memos (type, date, reason, days deducted; never the memo text), contact card dates. Shows totals, month table, best/worst month, absence record, penalties list, pattern notes, status. View, PDF (multi-page) and picture. Months added later (Excel history import) appear automatically.
 v196: Arabic canvas dates read day/month/year from the right (printed year/month/day); report footer 'Designed by Gangahoria'.
 v197: app name in the three version places is now 'Gangahoria vNN' (was 'LMD Gemini vNN'); counter continues from 196.
+v198: 'Designed by Khalid Naguib' on login screen and performance report footer.
