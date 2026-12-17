@@ -1,10 +1,10 @@
-# LMD Gemini: rules and effects (stable snapshot, v130)
+# Gangahoria: rules and effects (stable snapshot, v130)
 
 Read this before changing anything. Anything here that the owner has not asked to change must stay exactly as it is.
 
 ## Standing rules (from the owner, Khalid Naguib)
 - Build or push only after he says "go". One change at a time, verified on his phone.
-- Each update raises the version in THREE places: the page `<title>`, the header line under the month name, the login title (`LMD Gemini vNN`). After raising it, check that the file contains the new number exactly 3 times and the old one 0 times.
+- Each update raises the version in THREE places: the page `<title>`, the header line under the month name, the login title (`Gangahoria vNN`). After raising it, check that the file contains the new number exactly 3 times and the old one 0 times.
 - No voice, no speech. The in-app assistant is text only; sounds are short tones only.
 - The blue (i) explanation symbol stays sparse, never on every element, and its text shows only when tapped.
 - Numbers in the LMD Monthly and LMS Monthly PDFs are in blue ink.
@@ -121,5 +121,6 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v194: smart folder hint for general memos. While the memo is written the app reads the memo name and text: motorcycle words (دراج / موتوسيكل) suggest ملف الدراجه الناريه; a folder name found in the text suggests that folder; the same word in the memo names of 2+ memos suggests creating a folder and filing them. One tap Yes / No (No is remembered in RO.f.gfn). The folder choice is now one compact row. The General memos screen also offers to move earlier motorcycle memos.
 - v195: Performance report (ملف الأداء) button on every contact card. Arabic, one person, read-only, built from stored attendance (pay period by period since joining, max 36), signed penalties/memos (type, date, reason, days deducted; never the memo text), contact card dates. Shows totals, month table, best/worst month, absence record, penalties list, pattern notes, status. View, PDF (multi-page) and picture. Months added later (Excel history import) appear automatically.
 v196: Arabic canvas dates read day/month/year from the right (printed year/month/day); report footer 'Designed by Gangahoria'.
-v197: app name in the three version places is now 'Gangahoria vNN' (was 'LMD Gemini vNN'); counter continues from 196.
+v197: app name in the three version places is now 'Gangahoria vNN' (was 'Gangahoria vNN'); counter continues from 196.
 v198: 'Designed by Khalid Naguib' on login screen and performance report footer.
+v199: every visible 'LMD Gemini' text replaced with 'Gangahoria'; Firebase project id lmd-gemini unchanged.
