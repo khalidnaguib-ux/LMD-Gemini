@@ -117,3 +117,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v190: ASSC sheet: DS is drawn as a purple D (#7030a0), no longer blue.
 - v191: ASSC sheet: C (casual leave) is drawn as a green V (it was X).
 - v192: Assistant card shows Contract strength: Managers 2, Supervisors 2 (+1 relief), Day guards 11 (+2), Night guards 12 (+2). Counts the roster now (not OUT/excluded/resigned past their last day, not future joiners); each line complete ✓ or missing N; relief counted as the people above the contract number; total missing at the bottom. ✕ hides it for today. Numbers can be overridden in RO.f.ct.
+- v193: General memos can be filed in folders. In the general memo editor a 'Save in folder' choice: General memos (default), 🏍 ملف الدراجه الناريه (listed under 'Other memos in this file', not in the km table), or folders the owner creates (RO.f.gfd, ➕ New folder). General memos screen shows the folders with counts; an empty folder can be deleted.
