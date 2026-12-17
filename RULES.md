@@ -124,3 +124,4 @@ v196: Arabic canvas dates read day/month/year from the right (printed year/month
 v197: app name in the three version places is now 'Gangahoria vNN' (was 'Gangahoria vNN'); counter continues from 196.
 v198: 'Designed by Khalid Naguib' on login screen and performance report footer.
 v199: every visible 'LMD Gemini' text replaced with 'Gangahoria'; Firebase project id lmd-gemini unchanged.
+v200: performance report month table: date range on its own line, taller rows (no overlap).
