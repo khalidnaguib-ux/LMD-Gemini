@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>LMD Gemini v189</title>
+<title>LMD Gemini v190</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -381,14 +381,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v189</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">LMD Gemini v190</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>LMD Gemini v189</b><div class="dsg">Designed by Gangahoria</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>LMD Gemini v190</b><div class="dsg">Designed by Gangahoria</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -2126,7 +2126,7 @@ function acHtml(R){var t=acTot(R),th='border-bottom:1px solid #8886;padding:4px 
 /* v188: ASSC sheet - the month shown in ASSC's own symbols and colours (view, PDF, picture, data). It only reads Gemini's data; nothing is written back. */
 var AS={y:0,m:0,R:null,cv:null},
   ASM={D:'D',N:'D',DS:'D',V:'X',C:'X',SM:'X',VDS:'X',CG:'D',Z:'Z',A:'A',S:'V'},/* Gemini status -> ASSC symbol (S = medical, paid 100% = ASSC V) */
-  ASF={X:'#ffff00',V:'#00b050',Z:'#a9d18e',A:'#ff0000',DS:'#0070c0',OUT:'#ffff00',BLK:'#0d0d0d'};
+  ASF={X:'#ffff00',V:'#00b050',Z:'#a9d18e',A:'#ff0000',DS:'#7030a0',OUT:'#ffff00',BLK:'#0d0d0d'};
 function asDays(y,m){var a=[],d=new Date(y,m-1,26),e=new Date(y,m,25);while(d<=e){a.push(new Date(d));d.setDate(d.getDate()+1)}return a}
 function asBuild(y,m){
   var D=asDays(y,m),ks=D.map(key),a=ks[0],b=ks[ks.length-1],tk=key(bizNow());
@@ -2167,7 +2167,7 @@ function asDraw(R){
   var fy=y0+hh+n*RH+14,FL=[['D','اجمالى ال D'],['A','اجمالى ال A'],['X','اجمالى ال X'],['V','اجمالى ال V'],['Z','اجمالى ال Z'],['T','الاجمـــالى']],lw=cw[2]+cw[3]+cw[4];
   FL.forEach(function(f,i){var y=fy+i*34;r=xr-cw[0]-cw[1];box(r,y,lw,34,HG);tx(f[1],r,y,lw,34,20,'#000','bold');r-=lw;
     R.ks.forEach(function(k,j){var s=0;R.rows.forEach(function(p){var t=p.cs[j].t;if(f[0]=='T'?['D','A','X','V','Z'].indexOf(t)>=0:t==f[0])s++});box(r,y,dw,34,f[0]=='T'?'#eee':'#fff');tx(s||'',r,y,dw,34,19,'#000',f[0]=='T'?'bold':'normal');r-=dw})});
-  var ly=fy+6*34+26;tx('D تشغيل  ·  X راحة  ·  V 100% (طبي)  ·  Z 75% (مرضي)  ·  A غياب  ·  الخلية الزرقاء = D مع تطبيق  ·  الأسود = قبل التعيين  ·  الأصفر = بعد الانقطاع/الاستبعاد  ·  الاسم الأصفر = مستبعد/منقطع  ·  الاسم الأزرق = مستقيل',W/2,ly,0,30,19);
+  var ly=fy+6*34+26;tx('D تشغيل  ·  X راحة  ·  V 100% (طبي)  ·  Z 75% (مرضي)  ·  A غياب  ·  الخلية البنفسجية = D مع تطبيق  ·  الأسود = قبل التعيين  ·  الأصفر = بعد الانقطاع/الاستبعاد  ·  الاسم الأصفر = مستبعد/منقطع  ·  الاسم الأزرق = مستقيل',W/2,ly,0,30,19);
   x.textAlign='center';return cv}
 function asCsv(R){var tok=function(z){return z.bg==ASF.BLK?'#':z.ds?'DS':z.t=='انقطاع'?'Q':z.t=='استبعاد'?'E':z.t?z.t:(z.bg==ASF.OUT?'_':'.')},
   o=['LMD Gemini ASSC sheet,'+R.ks[0]+','+R.ks[R.ks.length-1],'code,name,job,shift,'+R.ks.map(function(k){return k.slice(5)}).join(',')];
@@ -2175,7 +2175,7 @@ function asCsv(R){var tok=function(z){return z.bg==ASF.BLK?'#':z.ds?'DS':z.t=='�
 function asOpen(){AS.y=Y;AS.m=M;asShow()}
 function asNav(d){AS.m+=d;if(AS.m<0){AS.m=11;AS.y--}if(AS.m>11){AS.m=0;AS.y++}asShow()}
 function asShow(){var y=AS.y,m=AS.m;AS.R=null;
-  sheet('<b>📋 ASSC sheet</b><div class="lb" style="font-size:12px;margin:6px 0">The pay period (26th to 25th) in ASSC symbols and colours. Only a view: nothing is changed in Gemini. D = worked (day or night), blue D = double shift, X = leave or rest, V = medical (100%), Z = sick (75%), A = absent.</div><div class="bar" style="margin-top:8px"><button onclick="asNav(-1)">‹</button><b style="flex:1;text-align:center">'+MMN[m]+' '+y+'</b><button onclick="asNav(1)">›</button></div><div id="asb" style="margin-top:8px;overflow:auto;max-height:52vh;border:1px solid #8884;border-radius:8px">Loading…</div><div class="bar"><button onclick="asPdf()">⬇ PDF</button><button onclick="asPng()">🖼 Picture</button></div><div class="bar"><button onclick="asData()">📄 Data file</button><button onclick="asCopy()">📋 Copy data</button></div><div class="bar"><button data-a="x">Close</button></div>');
+  sheet('<b>📋 ASSC sheet</b><div class="lb" style="font-size:12px;margin:6px 0">The pay period (26th to 25th) in ASSC symbols and colours. Only a view: nothing is changed in Gemini. D = worked (day or night), purple D = double shift, X = leave or rest, V = medical (100%), Z = sick (75%), A = absent.</div><div class="bar" style="margin-top:8px"><button onclick="asNav(-1)">‹</button><b style="flex:1;text-align:center">'+MMN[m]+' '+y+'</b><button onclick="asNav(1)">›</button></div><div id="asb" style="margin-top:8px;overflow:auto;max-height:52vh;border:1px solid #8884;border-radius:8px">Loading…</div><div class="bar"><button onclick="asPdf()">⬇ PDF</button><button onclick="asPng()">🖼 Picture</button></div><div class="bar"><button onclick="asData()">📄 Data file</button><button onclick="asCopy()">📋 Copy data</button></div><div class="bar"><button data-a="x">Close</button></div>');
   asBuild(y,m).then(function(R){if(AS.y!=y||AS.m!=m)return;AS.R=R;AS.cv=asDraw(R);var e=$('asb');if(e)e.innerHTML='<img style="width:260%;display:block" src="'+AS.cv.toDataURL('image/jpeg',0.85)+'">'},function(){var e=$('asb');if(e)e.textContent='Could not read this period'})}
 function asNm(){return AS.y+'-'+pad(AS.m+1)}
 function asPdf(){if(!AS.cv||!window.jspdf||!DL){err('PDF is not available yet');return}var doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});doc.addImage(AS.cv.toDataURL('image/jpeg',0.93),'JPEG',0,0,297,210);
