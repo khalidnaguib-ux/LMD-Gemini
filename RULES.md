@@ -114,3 +114,4 @@ Read this before changing anything. Anything here that the owner has not asked t
 - v187: Bot report card Apply: green tick and fade on the applied rows, then a quiet update (no 'Reading…' flash, the scroll position stays). Apply all button turns green.
 - v188: new Reports tile 'ASSC sheet' (📋): the pay period in ASSC's own layout, symbols and colours (D for day and night, blue D = DS, X yellow = V/C/SM/VDS/CG, green V = S medical, Z, A, انقطاع/استبعاد, black before joining, yellow after leaving, yellow name = excluded/OUT, blue name = resigned). View, PDF, picture and a data file. Read-only, nothing is written to Gemini.
 - v189: ASSC sheet: CG (client grant) is drawn as D, like a worked day (it was X).
+- v190: ASSC sheet: DS is drawn as a purple D (#7030a0), no longer blue.
