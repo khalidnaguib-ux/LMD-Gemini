@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v207</title>
+<title>Gangahoria v208</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -381,14 +381,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v207</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v208</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v207</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v208</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -2191,16 +2191,16 @@ function pfDur(a,b){var x=new Date(a+'T00:00:00'),z=new Date(b+'T00:00:00');if(i
 function pfN(n){return n==1?'يوم':n==2?'يومان':n+(n<11?' أيام':' يوما')}
 function pfBuild(id){
   var ci=RO.c[id]||{},pi=pinfo(id);if(!pi)return Promise.reject(new Error('no person'));
-  var tk=key(bizNow()),jn=ci.dc||ci.d||'',cu=pfPer(bizNow()),st=jn?pfPer(new Date(jn+'T00:00:00')):{y:cu.y-1,m:cu.m},L=[],y=st.y,m=st.m;
-  while((y<cu.y||(y==cu.y&&m<=cu.m))&&L.length<80){L.push({y:y,m:m});m++;if(m>11){m=0;y++}}
-  if(L.length>36)L=L.slice(L.length-36);
+  var tk=key(bizNow()),jn=ci.dc||ci.d||'',cu=pfPer(bizNow()),st=jn?pfPer(new Date(jn+'T00:00:00')):{y:cu.y-1,m:cu.m},HX=(RO.f||{}).hist||{},L=[];Object.keys(HX).forEach(function(q){var a=q.split('-'),yy=+a[0],mm=+a[1]-1;if(yy<st.y||(yy==st.y&&mm<st.m))st={y:yy,m:mm}});var y=st.y,m=st.m;
+  while((y<cu.y||(y==cu.y&&m<=cu.m))&&L.length<120){L.push({y:y,m:m});m++;if(m>11){m=0;y++}}
+  if(L.length>60)L=L.slice(L.length-60);
   var ex=exMap()[id]||'';
   return Promise.all(L.map(function(p){return apDoc(p.y+'-'+pad(p.m+1))})).then(function(docs){
     var seq=[],M=[],pens=[],ds0=function(){return{w:0,ds:0,v:0,c:0,z:0,s:0,r:0,a:0,pn:0,pd:0}};
     var fms=(RO.fm||[]).filter(function(e){return e.i==id&&e.v&&(e.s=='signed'||e.tr=='sent'||e.tr=='returned')}).map(function(e){var v=e.v||{},d=v.date||e.d||'',pd=e.t=='pen'&&e.s=='signed'?pnDays(v.pun):0,why=e.t=='pen'?(String(v.vio||'').trim()+(v.pun?' - '+String(v.pun).trim():'')):e.t=='exc'?String(v.reason||'').trim():e.t=='res'?String(v.reason||'').trim():'';return{d:d,t:e.t,n:fmName(e.t),why:why,pd:pd,pen:e.t=='pen'&&e.s=='signed'}}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
     L.forEach(function(p,i){var D=asDays(p.y,p.m),ks=D.map(key),c=docs[i]||{},has=ks.some(function(k){return c[id+'_'+k]!=null&&c[id+'_'+k]!==''}),s=ds0();
       var o={y:p.y,m:p.m,has:has,s:s,a:[],k0:ks[0],k1:ks[ks.length-1]};
-      if(has)ks.forEach(function(k,j){var v=c[id+'_'+k]||'';if(jn&&k<jn)return;if(PLS[v]&&!PLI&&k>tk)v='';
+      var imp=!!HX[p.y+'-'+pad(p.m+1)];if(has)ks.forEach(function(k,j){var v=c[id+'_'+k]||'';if(jn&&k<jn&&!imp)return;if(PLS[v]&&!PLI&&k>tk)v='';
         if(v=='D'||v=='N'||v=='CG')s.w++;else if(v=='DS'){s.w++;s.ds++}else if(v=='V')s.v++;else if(v=='C')s.c++;else if(v=='Z')s.z++;else if(v=='S')s.s++;else if(v=='SM'||v=='VDS')s.r++;else if(v=='A'){s.a++;o.a.push(k)}
         if(v&&v!='R')seq.push({k:k,v:v})});
       fms.forEach(function(f){if(f.pen&&f.d>=o.k0&&f.d<=o.k1){s.pn++;s.pd+=f.pd}});M.push(o)});
@@ -2220,10 +2220,10 @@ function pfBuild(id){
     var cand=M.filter(function(o){return o.has&&o.s.w>=10}),sc=function(o){return o.s.a*3+o.s.pn*3+o.s.pd},best=null,worst=null;
     if(cand.length>=2){cand.forEach(function(o){if(!best||sc(o)<sc(best)||(sc(o)==sc(best)&&o.s.w>best.s.w))best=o;if(!worst||sc(o)>sc(worst))worst=o});if(worst&&sc(worst)==0)worst=null;if(best===worst)worst=null}
     var rs=ci.rs||'',rz=ci.rz||'',stt=rs?'مستقيل - آخر يوم '+fmDMR(rs,'/'):(ex&&ex<=tk)?'مستبعد منذ '+fmDMR(ex,'/'):(rz&&rz<=tk)?'منقطع منذ '+fmDMR(rz,'/'):'على رأس العمل';
-    var dur=jn?pfDur(jn,rs&&rs<tk?rs:tk):'';
-    return{id:id,n:String(pi[0][0]||''),rank:String(pi[0][1]||''),g:pi[1],k:ci.k||'',jn:jn,dur:dur,stt:stt,M:M,T:T,nm:nm,aD:aD,fms:fms,other:other,P:P,best:best,worst:worst,tk:tk,more:L.length>=36}})}
+    var sn=(seq.length&&(!jn||seq[0].k<jn))?seq[0].k:jn,dur=sn?pfDur(sn,rs&&rs<tk?rs:tk):'';
+    return{id:id,n:String(pi[0][0]||''),rank:String(pi[0][1]||''),g:pi[1],k:ci.k||'',jn:jn,sn:sn,dur:dur,stt:stt,M:M,T:T,nm:nm,aD:aD,fms:fms,other:other,P:P,best:best,worst:worst,tk:tk,more:L.length>=60}})}
 function pfSum(R){var T=R.T,s='';if(!R.nm)return'لا توجد بيانات حضور مسجلة بعد لهذا الاسم.';
-  s='منذ '+(R.jn?fmDMR(R.jn,'/')+(R.dur?' ('+R.dur+')':''):'بداية السجل')+':  أيام العمل '+T.w+(T.ds?' (منها '+T.ds+' تطبيق)':'')+'  ·  الإجازات '+T.v+(T.c?'  ·  العارضة '+T.c:'')+(T.z?'  ·  المرضي '+T.z:'')+'  ·  الغياب '+T.a+'  ·  الجزاءات '+T.pn+(T.pd?' (خصم '+T.pd+' يوم)':'')+'.';
+  s='منذ '+(R.sn?fmDMR(R.sn,'/')+(R.dur?' ('+R.dur+')':''):'بداية السجل')+':  أيام العمل '+T.w+(T.ds?' (منها '+T.ds+' تطبيق)':'')+'  ·  الإجازات '+T.v+(T.c?'  ·  العارضة '+T.c:'')+(T.z?'  ·  المرضي '+T.z:'')+'  ·  الغياب '+T.a+'  ·  الجزاءات '+T.pn+(T.pd?' (خصم '+T.pd+' يوم)':'')+'.';
   if(!T.a&&!T.pn&&T.w)s+=' السجل منتظم بلا غياب أو جزاءات.';else if(T.a||T.pn)s+=' يوجد '+(T.a?'غياب':'')+(T.a&&T.pn?' و':'')+(T.pn?'جزاءات':'')+' في السجل.';return s}
 function pfDraw(R){var W=1240,MG=60,CW=W-2*MG,FN='Tahoma, Arial, sans-serif';
   function run(x){var y=40;
