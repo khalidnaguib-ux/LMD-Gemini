@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v206</title>
+<title>Gangahoria v207</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -381,14 +381,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v206</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v207</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v206</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v207</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -2279,6 +2279,73 @@ function pfPdf(){if(!PF.cv||!window.jspdf||!DL){err('PDF is not available yet');
   for(var p=0;p<pg;p++){var c=document.createElement('canvas');c.width=1240;c.height=1754;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1240,1754);x.drawImage(cv,0,p*1754,1240,1754,0,0,1240,1754);if(p)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297)}
   DL.save({filename:pfNm()+'.pdf',data:doc.output('blob')}).then(function(){err('PDF saved','#2f9e5b',2500)},function(e){if(!e||e.code!='declined')err('Could not save the PDF')})}
 function pfPng(){if(!PF.cv||!DL){err('Not ready yet');return}PF.cv.toBlob(function(b){DL.save({filename:pfNm()+'.png',data:b}).then(function(){err('Picture saved','#2f9e5b',2500)},function(e){if(!e||e.code!='declined')err('Could not save the picture')})},'image/png')}
+/* v207: Import history - old months from the user's own Excel (MONTHLY sheet). History only: payroll, leave and the 5-absence rule are never touched; days that already have a status are kept. */
+var HI=null,HIM={D:'D',N:'N',DS:'DS',V:'V',C:'C',S:'Z',A:'A',LMS:'*'},HIO=['','D','N','DS','V','C','Z','S','A','SM','VDS','CG','*'];
+function hiNorm(s){return String(s||'').replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\(.*?\)/g,' ').replace(/[^\u0621-\u064A0-9a-zA-Z ]/g,' ').replace(/\s+/g,' ').trim()}
+function hiSim(a,b){var x=hiNorm(a).split(' ').filter(Boolean),y=hiNorm(b).split(' ').filter(Boolean);if(!x.length||!y.length)return 0;var n=0;x.forEach(function(w){if(y.indexOf(w)>=0)n++});return n/Math.max(x.length,y.length)}
+function hiCi(c){var n=0;for(var i=0;i<c.length;i++)n=n*26+c.charCodeAt(i)-64;return n}
+function hiIso(n){var d=new Date(Date.UTC(1899,11,30+Math.floor(+n)));return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())}
+function hiOpen(){var L=(RO.f||{}).hist||{},ks=Object.keys(L).sort().reverse();
+  sheet('<b>📥 Import history</b><div class="lb" style="font-size:12px;margin:6px 0">Add an old month from your own Excel file (the MONTHLY sheet). The month is read from the dates in the file, so files can come in any order. History only: payroll, leave and the 5-absence rule are never changed, and days that already have a status are kept. You see a preview first and nothing is saved until you confirm.</div>'+(ks.length?'<div class="lb" style="font-size:12px">Imported so far: '+ks.map(function(k){return esc(k)+' ('+L[k].n+')'}).join(' · ')+'</div>':'')+'<input id="hif" type="file" accept=".xlsx" hidden onchange="hiLoad(this)"><div class="bar"><button onclick="document.getElementById(\'hif\').click()">Choose Excel file</button><button data-a="x">Close</button></div>')}
+function hiLoad(inp){var f=inp.files&&inp.files[0];inp.value='';if(!f)return;if(!window.JSZip){err('Zip reader is not loaded - check the connection');return}
+  err('Reading the file…','#8a8a82',20000);
+  f.arrayBuffer().then(function(b){return JSZip.loadAsync(b)}).then(function(z){return hiRead(z,f.name)}).then(function(R){err('','#8a8a82',1);hiPrev(R)}).catch(function(e){err(e&&e.message?e.message:'Could not read this file','#d64545',6000)})}
+function hiRead(z,fn){
+  var P=new DOMParser(),rd=function(p){var f=z.file(p);return f?f.async('string'):Promise.resolve('')};
+  return Promise.all([rd('xl/workbook.xml'),rd('xl/_rels/workbook.xml.rels'),rd('xl/sharedStrings.xml')]).then(function(a){
+    var wb=P.parseFromString(a[0],'text/xml'),rl=P.parseFromString(a[1],'text/xml'),sd=P.parseFromString(a[2],'text/xml'),SS=[],rel={},sh={};
+    Array.prototype.forEach.call(sd.getElementsByTagName('si'),function(si){SS.push(Array.prototype.map.call(si.getElementsByTagName('t'),function(t){return t.textContent}).join(''))});
+    Array.prototype.forEach.call(rl.getElementsByTagName('Relationship'),function(r){rel[r.getAttribute('Id')]=r.getAttribute('Target')});
+    Array.prototype.forEach.call(wb.getElementsByTagName('sheet'),function(s){var id=s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'),t=rel[id]||'';sh[String(s.getAttribute('name')).trim().toUpperCase()]='xl/'+t.replace(/^\/?(xl\/)?/,'')});
+    if(!sh.MONTHLY)throw new Error('No MONTHLY sheet in this file. (ASSC sheets are not supported yet - send one and I will add it.)');
+    var cellsOf=function(p){return rd(p).then(function(x){var d=P.parseFromString(x,'text/xml'),V={};Array.prototype.forEach.call(d.getElementsByTagName('c'),function(c){var r=c.getAttribute('r'),m=/^([A-Z]+)(\d+)$/.exec(r||'');if(!m)return;var v=c.getElementsByTagName('v')[0],t=c.getAttribute('t'),val=null;if(t=='inlineStr'){val=Array.prototype.map.call(c.getElementsByTagName('t'),function(q){return q.textContent}).join('')}else if(v){val=v.textContent;if(t=='s')val=SS[+val]}if(val!=null&&val!=='')V[(+m[2])+'|'+hiCi(m[1])]=String(val)});return V})};
+    return Promise.all([cellsOf(sh.MONTHLY),sh.INPUT?cellsOf(sh.INPUT):Promise.resolve({})]).then(function(q){return hiParse(q[0],q[1],fn)})})}
+function hiParse(M,I,fn){
+  var dts=[],c;for(c=3;c<=33;c++){var v=M['2|'+c];if(v==null||isNaN(+v))break;dts.push(hiIso(v))}
+  if(dts.length<28)throw new Error('Could not find the dates (row 2) in the MONTHLY sheet');
+  if(dts[0].slice(8)!='26'||dts[dts.length-1].slice(8)!='25')throw new Error('The dates must run from the 26th to the 25th (found '+dts[0]+' to '+dts[dts.length-1]+')');
+  var end=dts[dts.length-1],pidv=end.slice(0,7),nmI={};
+  Object.keys(I).forEach(function(k){var p=k.split('|');if(+p[1]==2&&+p[0]>=4){var cd=String(I[p[0]+'|3']||'').replace(/\D/g,'');if(cd&&cd!='0')nmI[cd]=I[k]}});
+  var lab=/^[A-Z]{1,2} ?\d+$/,rows=[],r,maxr=0;Object.keys(M).forEach(function(k){var x=+k.split('|')[0];if(x>maxr)maxr=x});
+  for(r=3;r<=Math.min(maxr,140);r++){
+    var days=[],has=0;for(c=3;c<3+dts.length;c++){var d=M[r+'|'+c];days.push(d==null?'':String(d).trim());if(d!=null&&String(d).trim()!==''&&isNaN(+d))has++}
+    var code=String(M[r+'|41']||'').replace(/\D/g,'');if(code=='0')code='';
+    var name=String(M[r+'|40']||M[r+'|2']||'').trim();if(lab.test(name))name='';if(!name&&code&&nmI[code])name=nmI[code];
+    if(!has||(!code&&!name))continue;
+    var nd=0,nn=0;days.forEach(function(x){if(x=='D')nd++;else if(x=='N')nn++});
+    rows.push({r:r,code:code,name:name,days:days,sh:nn>nd?'N':'D'})}
+  var cnt={};rows.forEach(function(p){p.days.forEach(function(x){if(x)cnt[x]=(cnt[x]||0)+1})});
+  Object.keys(cnt).forEach(function(k){if(!isNaN(+k)){delete cnt[k]}});
+  return{fn:fn,dts:dts,pid:pidv,rows:rows,cnt:cnt}}
+function hiMatch(R){
+  var L=plist().map(function(x){var p=x[0],id=p[3],c=RO.c[id]||{};return{id:id,n:nm(p)[0],k:String(c.k||'').replace(/\D/g,''),g:x[1]}}),byK={};L.forEach(function(x){if(x.k)byK[x.k]=x});
+  R.rows.forEach(function(p){var m=p.code&&byK[p.code];if(m){p.id=m.id;p.how='code';p.gn=m.n;p.g=m.g;return}
+    var best=null,bs=0;L.forEach(function(x){var s=hiSim(p.name,x.n);if(s>bs){bs=s;best=x}});
+    if(best&&bs>=0.6){p.cand=best;p.how='name';p.id=''}else{p.how='former';p.id=''}})}
+function hiPrev(R){HI=R;HI.map=Object.assign({},HIM);hiMatch(R);hiDraw()}
+function hiDraw(){var R=HI;if(!R)return;var ok=R.rows.filter(function(p){return p.id}),rv=R.rows.filter(function(p){return p.how=='name'}),fm=R.rows.filter(function(p){return p.how=='former'}),h='<b>📥 '+esc(R.dts[0])+' → '+esc(R.dts[R.dts.length-1])+'</b><div class="lb" style="font-size:12px;margin:4px 0">Period '+esc(R.pid)+' · '+R.rows.length+' people in the file · file: '+esc(R.fn)+'</div>';
+  if(R.pid>=pid()){h+='<div style="color:#d64545;font-weight:600;margin:6px 0">⚠ This is not a past month. Only past months can be imported.</div><div class="bar"><button onclick="hiOpen()">Back</button><button data-a="x">Close</button></div>';sheet(h);return}
+  h+='<div style="margin-top:8px"><b>What each code means</b></div>';
+  Object.keys(R.cnt).sort().forEach(function(k){h+='<div class="rr"><span>'+esc(k)+' <span class="lb">('+R.cnt[k]+')</span></span><select onchange="hiSet(\''+esc(k).replace(/\'/g,'')+'\',this.value)" style="padding:6px;border-radius:8px;background:var(--bg);color:var(--tx);border:1px solid var(--bd)">'+HIO.map(function(o){return'<option value="'+o+'"'+((R.map[k]||'')==o?' selected':'')+'>'+(o==''?'(ignore)':o=='*'?'worked (D/N by shift)':o)+'</option>'}).join('')+'</select></div>'});
+  h+='<div class="lb" style="font-size:12px;margin-top:4px">S is sick in your sheet; it is set to Z (sick). Change it here if it should be S.</div>';
+  h+='<div style="margin-top:10px"><b>✓ '+ok.length+' matched</b> <span class="lb" style="font-size:12px">('+ok.filter(function(p){return p.how=='code'}).length+' by code)</span></div>';
+  if(rv.length){h+='<div style="margin-top:10px"><b>? '+rv.length+' to confirm</b> <span class="lb" style="font-size:12px">(same name, different or no code)</span></div>';rv.forEach(function(p,i){h+='<div class="rr" style="flex-wrap:wrap"><span dir="auto" style="flex:1">'+esc(p.name)+' <span class="lb">'+esc(p.code||'no code')+'</span><br><span class="lb" style="font-size:12px">Gangahoria: '+esc(p.cand.n)+'</span></span><span><button onclick="hiDec('+p.r+',1)" style="'+(p.id?'font-weight:700;':'')+'">Same'+(p.id?' ✓':'')+'</button> <button onclick="hiDec('+p.r+',0)">Different</button></span></div>'})}
+  if(fm.length||rv.filter(function(p){return!p.id}).length){var fl=fm.concat(rv.filter(function(p){return!p.id}));h+='<div style="margin-top:10px"><b>📁 '+fl.length+' former staff</b> <span class="lb" style="font-size:12px">(not in Gangahoria: kept in an archive list)</span></div>'+fl.map(function(p){return'<div class="rr"><span dir="auto">'+esc(p.name||p.code)+' <span class="lb">'+esc(p.code||'')+'</span></span></div>'}).join('')}
+  var W=hiPlan(R);h+='<div style="margin-top:10px" class="lb">Will add '+W.add+' day(s) · keeps '+W.keep+' day(s) already filled · archive '+W.arc+' day(s)</div><div class="bar"><button onclick="hiSave()">Save this month</button><button onclick="hiOpen()">Cancel</button></div>';sheet(h)}
+function hiSet(k,v){if(HI){HI.map[k]=v;hiDraw()}}
+function hiDec(r,y){if(!HI)return;HI.rows.forEach(function(p){if(p.r==r)p.id=y?p.cand.id:''});hiDraw()}
+function hiShift(p){var g=p.g;if(g==null){var x=plist().filter(function(q){return q[0][3]==p.id})[0];g=x?x[1]:null}return g==3?'N':g==2?'D':p.sh}
+function hiPlan(R,pd){var cl={},ar={},add=0,keep=0,arc=0,ex=pd||{};
+  R.rows.forEach(function(p){var tgt=p.id?cl:(p.how=='former'||p.how=='name'?ar:null),own=p.id||('x'+(p.code||p.r));if(!tgt)return;
+    p.days.forEach(function(v,i){if(!v)return;var m=R.map[v];if(m==='*')m=hiShift(p);if(!m)return;var k=own+'_'+R.dts[i];
+      if(p.id){if(ex[k]){keep++;return}cl[k]=m;add++}else{ar[k]=m;arc++}})});
+  return{cl:cl,ar:ar,add:add,keep:keep,arc:arc}}
+function hiSave(){var R=HI;if(!R||!DB||!UID){err('Not connected');return}if(R.pid>=pid()){err('Only past months can be imported');return}
+  var ref=DB.collection('data/users/'+UID).doc('p-'+R.pid),ref2=DB.collection('data/users/'+UID).doc('hx-'+R.pid);
+  err('Saving…','#8a8a82',20000);
+  ref.get().then(function(s){var ex=s.exists?((s.data()||{}).c||{}):{},W=hiPlan(R,ex),m=Object.assign({},ex);Object.keys(W.cl).forEach(function(k){if(!m[k])m[k]=W.cl[k]});
+    return ref.set({c:m}).then(function(){return ref2.get()}).then(function(s2){var d=s2.exists?(s2.data()||{}):{},c2=Object.assign({},d.c||{}),n2=Object.assign({},d.n||{});Object.keys(W.ar).forEach(function(k){if(!c2[k])c2[k]=W.ar[k]});R.rows.forEach(function(p){if(!p.id&&p.how!='code'&&(p.how=='former'||p.how=='name'))n2['x'+(p.code||p.r)]=p.name||p.code});return Object.keys(W.ar).length?ref2.set({c:c2,n:n2}):0}).then(function(){var f=Object.assign({},RO.f),h=Object.assign({},f.hist);h[R.pid]={n:W.add,t:Date.now()};f.hist=h;RO.f=f;saveRO();err('','#8a8a82',1);
+      sheet('<b>✓ '+esc(R.pid)+' saved</b><div class="lb" style="margin:6px 0">Added '+W.add+' day(s). Kept '+W.keep+' day(s) that were already filled. Archived '+W.arc+' day(s) of former staff.</div><div class="bar"><button onclick="hiOpen()">Add another month</button><button data-a="x">Close</button></div>');HI=null})}).catch(function(e){err('Save failed: '+(e&&(e.code||e.message)||'error'),'#d64545',8000)})}
 function acOpen(){if(!MM.y){var D=bizNow();MM.y=D.getFullYear();MM.m=D.getMonth()}acShow()}
 function acNav(d){MM.m+=d;if(MM.m<0){MM.m=11;MM.y--}if(MM.m>11){MM.m=0;MM.y++}acShow()}
 function acShow(){sheet('<b>📒 ASSC month check</b><div class="bar" style="margin-top:8px"><button onclick="acNav(-1)">‹</button><b style="flex:1;text-align:center">'+MMN[MM.m]+' '+MM.y+'</b><button onclick="acNav(1)">›</button></div><div id="acb" style="margin-top:8px">Loading…</div><div class="bar"><button onclick="acPdf()">⬇ PDF</button><button data-a="x">Close</button></div>');
@@ -3720,7 +3787,7 @@ function supRemind(sh){var e=emps().filter(function(x){return x.g==1&&x.s==sh})[
 function fzCan(p){return key(bizNow())>=p+'-25'}
 function fzOpen(p){p=p||pid();var on=((RO.f||{}).fz||{})[p],e=fzCan(p);sheet('<b>Freeze month · '+p+'</b><div class="lb" style="font-size:12px;margin-top:6px">'+(on?'This month is frozen: no code can be added, changed or cleared in it. Unfreeze only if you really need to correct something.':e?'You can freeze it now (from the 25th). Review Payroll and make the archive first. If a mark needs correcting later, unfreeze, fix it and freeze again.':'You can freeze a month from its 25th.')+'</div><div class="bar">'+(on?'<button data-a="fz0" data-p="'+p+'">🔓 Unfreeze</button>':'<button data-a="fz1" data-p="'+p+'"'+(e?'':' disabled style="opacity:.4"')+'>🔒 Freeze this month</button>')+'<button data-a="x">Close</button></div>')}
 function fzDue(){var b=bizNow(),d=b.getDate(),y=b.getFullYear(),m=b.getMonth()+1;if(d>=25){}else if(d<=3){m--;if(m<1){m=12;y--}}else return null;var p=y+'-'+pad(m);return((RO.f||{}).fz||{})[p]?null:p}
-function runQ(q){if(q=='stl'){stlFix();return}if(q=='ac'){acOpen();return}if(q=='as'){asOpen();return}if(q=='sl'){slOpen();return}if(q=='ap'){apOpen();return}if(q=='w2copy'){w2Open();return}if(q=='fz'){fzOpen();return}if(q=='cl'){clOpen();return}if(q=='cust'){custOpen();return}if(q=='restore'){if(ready)impA();return}if(q=='bk2'){bkWebOpen();return}var b=$(q);if(b)b.click()}
+function runQ(q){if(q=='hi'){hiOpen();return}if(q=='stl'){stlFix();return}if(q=='ac'){acOpen();return}if(q=='as'){asOpen();return}if(q=='sl'){slOpen();return}if(q=='ap'){apOpen();return}if(q=='w2copy'){w2Open();return}if(q=='fz'){fzOpen();return}if(q=='cl'){clOpen();return}if(q=='cust'){custOpen();return}if(q=='restore'){if(ready)impA();return}if(q=='bk2'){bkWebOpen();return}var b=$(q);if(b)b.click()}
 $('dash').addEventListener('click',function(e){
   var inf=e.target.closest('[data-info]');if(inf){inf.closest('.dcard').classList.toggle('hon');return}
   var nl=e.target.closest('[data-nl]');if(nl){nlOpen(nl.dataset.nl,nl.dataset.dk);return}
@@ -3801,7 +3868,7 @@ gb.addEventListener('click',function(e){var t=e.target.closest('[data-m]');if(t)
 
 /* ---------- Reports / More pages ---------- */
 var PR=[['pd','📄','Month PDF','#e11d48'],['p2','⏱','Overtime PDF','#f59e0b'],['mm','📊','LMD Monthly','#2563eb'],['ac','📒','ASSC month check','#0d9488'],['as','📋','ASSC sheet','#d97706'],['sl','📦','Month seal','#9333ea'],['ap','🗄','Archive profile','#0ea5e9'],['xl','📗','Excel','#16a34a'],['fu','📈','Follow-up','#7c3aed'],['tr','📋','Track forms','#0891b2'],['al','🗓','Landmark archive','#4f46e5'],['ar','🔒','Archive','#64748b']];
-var PM=[['rp','📥','Shift report','#2563eb'],['py','💰','Payroll','#059669'],['fx','🗂','Create form','#7c3aed'],['nm','👥','Names','#0891b2'],['cb','🪪','Contacts','#16a34a'],['bk','⬇️','Backup','#2563eb'],['bk2','📦','Backup for LMD web / web2','#0ea5e9'],['restore','♻️','Restore','#e11d48'],['w2copy','🪪','Copy ID scans from LMD web2','#4f46e5'],['fz','🔒','Freeze month','#b45309'],['cl','🕘','Change log','#0891b2'],['hs','📲','Home Screen','#64748b']];
+var PM=[['rp','📥','Shift report','#2563eb'],['py','💰','Payroll','#059669'],['fx','🗂','Create form','#7c3aed'],['nm','👥','Names','#0891b2'],['cb','🪪','Contacts','#16a34a'],['bk','⬇️','Backup','#2563eb'],['bk2','📦','Backup for LMD web / web2','#0ea5e9'],['restore','♻️','Restore','#e11d48'],['hi','📥','Import history','#0d9488'],['w2copy','🪪','Copy ID scans from LMD web2','#4f46e5'],['fz','🔒','Freeze month','#b45309'],['cl','🕘','Change log','#0891b2'],['hs','📲','Home Screen','#64748b']];
 function tiles(a){return '<div class="tiles">'+a.map(function(x){return '<button data-q="'+x[0]+'" style="--tc:'+x[3]+'"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('')+'</div>'}
 $('pgr').innerHTML='<h2>Reports</h2><p class="lb">PDFs, Excel and archives for the period shown above.</p>'+tiles(PR);
 $('pgm').innerHTML='<h2>More</h2><p class="lb">Shift tools, names, contacts and your backups.</p>'+tiles(PM);
