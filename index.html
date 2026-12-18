@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v210</title>
+<title>Gangahoria v211</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -381,14 +381,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v210</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v211</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v210</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v211</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -2285,13 +2285,14 @@ function pfPdf(){if(!PF.cv||!window.jspdf||!DL){err('PDF is not available yet');
 function pfPng(){if(!PF.cv||!DL){err('Not ready yet');return}PF.cv.toBlob(function(b){DL.save({filename:pfNm()+'.png',data:b}).then(function(){err('Picture saved','#2f9e5b',2500)},function(e){if(!e||e.code!='declined')err('Could not save the picture')})},'image/png')}
 /* v207: Import history - old months from the user's own Excel (MONTHLY sheet). History only: payroll, leave and the 5-absence rule are never touched; days that already have a status are kept. */
 var HI=null,HIM={D:'D',N:'N',DS:'DS',V:'V',C:'C',S:'Z',A:'A',LMS:'*'},HIO=['','D','N','DS','V','C','Z','S','A','SM','VDS','CG','*'];
+var HIMA={D:'*','D+':'DS',X:'V',V:'C',Z:'Z',A:'A',S:''},HIB=null;
 function hiNorm(s){return String(s||'').replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\(.*?\)/g,' ').replace(/[^\u0621-\u064A0-9a-zA-Z ]/g,' ').replace(/\s+/g,' ').trim()}
 function hiSim(a,b){var x=hiNorm(a).split(' ').filter(Boolean),y=hiNorm(b).split(' ').filter(Boolean);if(!x.length||!y.length)return 0;var n=0;x.forEach(function(w){if(y.indexOf(w)>=0)n++});return n/Math.max(x.length,y.length)}
 function hiDg(x){return String(x==null?'':x).replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(c){return String(c.charCodeAt(0)-1776)}).replace(/\D/g,'')}
 function hiCi(c){var n=0;for(var i=0;i<c.length;i++)n=n*26+c.charCodeAt(i)-64;return n}
 function hiIso(n){var d=new Date(Date.UTC(1899,11,30+Math.floor(+n)));return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())}
-function hiOpen(){var L=(RO.f||{}).hist||{},ks=Object.keys(L).sort().reverse();
-  sheet('<b>📥 Import history</b><div class="lb" style="font-size:12px;margin:6px 0">Add an old month from your own Excel file (the MONTHLY sheet). The month is read from the dates in the file, so files can come in any order. History only: payroll, leave and the 5-absence rule are never changed. You see a preview first and nothing is saved until you confirm.</div>'+(ks.length?'<div style="margin-top:6px"><b>Imported months</b></div>'+ks.map(function(k){return'<div class="rr"><span>'+esc(k)+' <span class="lb">('+L[k].n+' days)</span></span><span><button onclick="hiView(\''+k+'\')">View</button> <button onclick="hiRm(\''+k+'\')">Remove</button></span></div>'}).join(''):'')+'<input id="hif" type="file" accept=".xlsx" hidden onchange="hiLoad(this)"><div class="bar"><button onclick="document.getElementById(\'hif\').click()">Choose Excel file</button><button data-a="x">Close</button></div>')}
+function hiOpen(){var L=(RO.f||{}).hist||{},ks=Object.keys(L).sort().reverse();HIB=null;HI=null;
+  sheet('<b>📥 Import history</b><div class="lb" style="font-size:12px;margin:6px 0">Add old months from your Excel files: the ASSC sheet (لاند مارك) or your own MONTHLY sheet. You can choose several files at once, in any order: each month is read from its dates. People are matched by national ID, then code, then name; you are asked only about people who cannot be matched. History only: payroll, leave and the 5-absence rule are never changed.</div>'+(ks.length?'<div style="margin-top:6px"><b>Imported months</b></div>'+ks.map(function(k){return'<div class="rr"><span>'+esc(k)+' <span class="lb">('+L[k].n+' days)</span></span><span><button onclick="hiView(\''+k+'\')">View</button> <button onclick="hiRm(\''+k+'\')">Remove</button></span></div>'}).join(''):'')+'<input id="hif" type="file" accept=".xlsx" multiple hidden onchange="hiLoad(this)"><div class="bar"><button onclick="document.getElementById(\'hif\').click()">Choose Excel file(s)</button>'+(ks.length?'<button onclick="hiRmAll()" style="color:#d64545">Remove all imported months</button>':'')+'<button data-a="x">Close</button></div>')}
 function hiView(k){var a=k.split('-');AS.y=+a[0];AS.m=+a[1]-1;asShow()}
 function hiRm(k){if(k>=pid()){err('Only past months can be removed');return}
   var ref=DB.collection('data/users/'+UID).doc('p-'+k),ref2=DB.collection('data/users/'+UID).doc('hx-'+k);
@@ -2299,17 +2300,64 @@ function hiRm(k){if(k>=pid()){err('Only past months can be removed');return}
     sheet('<b>Remove '+esc(k)+'?</b><div class="lb" style="margin:6px 0">This clears the whole month: '+n1+' day(s) of your roster and '+n2+' day(s) of former staff. That includes anything you typed by hand in this month. After that you can import the month again from scratch.</div><div class="bar"><button onclick="hiRmGo(\''+k+'\')" style="color:#d64545">Yes, remove</button><button onclick="hiOpen()">Cancel</button></div>')},function(){err('Could not read the month')})}
 function hiRmGo(k){if(k>=pid())return;var ref=DB.collection('data/users/'+UID).doc('p-'+k),ref2=DB.collection('data/users/'+UID).doc('hx-'+k);
   ref.delete().then(function(){return ref2.delete()}).then(function(){var f=Object.assign({},RO.f),h=Object.assign({},f.hist);delete h[k];f.hist=h;RO.f=f;saveRO();err(k+' removed','#2f9e5b',2500);hiOpen()}).catch(function(e){err('Remove failed: '+(e&&(e.code||e.message)||'error'),'#d64545',6000)})}
-function hiLoad(inp){var f=inp.files&&inp.files[0];inp.value='';if(!f)return;if(!window.JSZip){err('Zip reader is not loaded - check the connection');return}
-  err('Reading the file…','#8a8a82',20000);
-  f.arrayBuffer().then(function(b){return JSZip.loadAsync(b)}).then(function(z){return hiRead(z,f.name)}).then(function(R){err('','#8a8a82',1);hiPrev(R)}).catch(function(e){err(e&&e.message?e.message:'Could not read this file','#d64545',6000)})}
+function hiRmAll(){var L=(RO.f||{}).hist||{},ks=Object.keys(L).filter(function(k){return k<pid()}).sort();if(!ks.length){err('Nothing to remove');return}
+  sheet('<b>Remove ALL imported months?</b><div class="lb" style="margin:6px 0">This clears '+ks.length+' month(s) completely ('+esc(ks.join(', '))+'): every day in those months, including anything typed by hand, and the former-staff archive. Months you did not import are not touched. After that you can import everything again from scratch.</div><div class="bar"><button onclick="hiRmAllGo()" style="color:#d64545">Yes, remove all</button><button onclick="hiOpen()">Cancel</button></div>')}
+function hiRmAllGo(){var L=(RO.f||{}).hist||{},ks=Object.keys(L).filter(function(k){return k<pid()}).sort(),C=DB.collection('data/users/'+UID),i=0;err('Removing…','#8a8a82',60000);
+  var step=function(){var k=ks[i++];if(!k){var f=Object.assign({},RO.f),h=Object.assign({},f.hist);ks.forEach(function(x){delete h[x]});f.hist=h;RO.f=f;saveRO();err(ks.length+' month(s) removed','#2f9e5b',3000);hiOpen();return}
+    C.doc('p-'+k).delete().then(function(){return C.doc('hx-'+k).delete()}).then(step).catch(function(e){err('Remove failed at '+k+': '+(e&&(e.code||e.message)||'error'),'#d64545',8000)})};step()}
+function hiLoad(inp){var fs=Array.prototype.slice.call(inp.files||[]);inp.value='';if(!fs.length)return;if(!window.JSZip){err('Zip reader is not loaded - check the connection');return}
+  HIB={q:fs,done:[],skip:[],unp:[],err:[],tot:fs.length};hiNext()}
+function hiNext(){var B=HIB;if(!B)return;var f=B.q.shift();if(!f){hiFinal();return}
+  err('Reading '+f.name+' ('+(B.tot-B.q.length)+' of '+B.tot+')…','#8a8a82',60000);
+  f.arrayBuffer().then(function(b){return JSZip.loadAsync(b)}).then(function(z){return hiRead(z,f.name)}).then(function(R){err('','#8a8a82',1);
+    if(R.pid>=pid()){B.skip.push(f.name+': '+R.pid+' is not a past month');hiNext();return}
+    if(R.src!='assc'){hiPrev(R);return}
+    R.rep=true;HI=R;R.map=Object.assign({},HIMA);hiMatch(R);
+    if(!R.rows.some(function(p){return!p.rem&&(p.how=='name'||p.how=='former')})){hiDo(R).then(function(W){hiAfter(R,W)}).catch(function(e){B.err.push(f.name+': save failed ('+(e&&(e.code||e.message)||'error')+')');hiNext()});return}
+    hiDraw()}).catch(function(e){B.err.push(f.name+': '+(e&&e.message?e.message:'could not read this file'));hiNext()})}
+function hiSkip(){var B=HIB;if(!B){hiOpen();return}B.skip.push((HI?HI.fn:'file')+': skipped by you');HI=null;hiNext()}
+function hiAfter(R,W){var B=HIB||(HIB={q:[],done:[],skip:[],unp:[],err:[],tot:1});B.done.push({pid:R.pid,add:W.add,keep:W.keep,arc:W.arc});
+  W.unp.forEach(function(u){var e=B.unp.filter(function(q){return q.n==u[0]})[0];if(!e){e={n:u[0],d:[]};B.unp.push(e)}e.d.push(u[1].slice(8)+'/'+u[1].slice(5,7)+'/'+u[1].slice(2,4))});
+  HI=null;err('','#8a8a82',1);if(B.q.length)hiNext();else hiFinal()}
+function hiFinal(){var B=HIB;HIB=null;HI=null;err('','#8a8a82',1);if(!B)return;
+  var h='<b>✓ Import finished</b><div class="lb" style="margin:6px 0">'+B.done.length+' month(s) saved</div>'+B.done.sort(function(a,b){return a.pid<b.pid?-1:1}).map(function(d){return'<div class="rr"><span>'+esc(d.pid)+'</span><span class="lb">+'+d.add+' days · '+d.arc+' former staff · '+d.keep+' kept</span></div>'}).join('');
+  if(B.skip.length||B.err.length)h+='<div style="margin-top:10px"><b>Not imported</b></div>'+B.skip.concat(B.err).map(function(t){return'<div class="lb" style="font-size:12px;margin:2px 0" dir="auto">'+esc(t)+'</div>'}).join('');
+  if(B.unp.length){h+='<div style="margin-top:10px"><b>Unpaid rest (راحة بدون أجر, S)</b></div><div class="lb" style="font-size:12px;margin:2px 0">These days were left empty. Tell me if they should be a status.</div>'+B.unp.map(function(u){return'<div class="rr" style="flex-wrap:wrap"><span dir="auto">'+esc(u.n)+'</span><span class="lb" style="font-size:12px">'+esc(u.d.join(', '))+'</span></div>'}).join('')}
+  sheet(h+'<div class="bar"><button onclick="hiOpen()">Add more months</button><button data-a="x">Close</button></div>')}
+function hiAssc(rd,P,SS,ord,fn){
+  return rd('xl/styles.xml').then(function(sx){
+    var XF=[],fl=[],sd=P.parseFromString(sx||'<x/>','text/xml'),fe=sd.getElementsByTagName('fills')[0],xe=sd.getElementsByTagName('cellXfs')[0];
+    if(fe)Array.prototype.forEach.call(fe.getElementsByTagName('fill'),function(f){var g=f.getElementsByTagName('fgColor')[0],rg=g&&g.getAttribute('rgb');fl.push(rg?String(rg).slice(-6).toUpperCase():'')});
+    if(xe)Array.prototype.forEach.call(xe.getElementsByTagName('xf'),function(x){XF.push(fl[+x.getAttribute('fillId')]||'')});
+    var vis=ord.filter(function(o){return!o.hid}),i=0;
+    var next=function(){var o=vis[i++];if(!o)throw new Error('No MONTHLY sheet and no ASSC sheet (dates in row 3 from column L) found in this file');
+      return rd(o.p).then(function(x){var d=P.parseFromString(x,'text/xml'),V={},F={};
+        Array.prototype.forEach.call(d.getElementsByTagName('c'),function(c){var m=/^([A-Z]+)(\d+)$/.exec(c.getAttribute('r')||'');if(!m)return;var v=c.getElementsByTagName('v')[0],t=c.getAttribute('t'),val=null,key=(+m[2])+'|'+hiCi(m[1]);
+          if(t=='inlineStr'){val=Array.prototype.map.call(c.getElementsByTagName('t'),function(q){return q.textContent}).join('')}else if(v){val=v.textContent;if(t=='s')val=SS[+val]}
+          if(val!=null&&val!=='')V[key]=String(val);var s=c.getAttribute('s');if(s!=null&&XF[+s])F[key]=XF[+s]});
+        var n=0;for(var c=12;c<=42;c++){var v=V['3|'+c];if(v!=null&&!isNaN(+v)&&+v>40000)n++}
+        return n>=28?hiParseA(V,F,fn):next()})};
+    return next()})}
+function hiParseA(V,F,fn){
+  var dts=[],c,r;for(c=12;c<=42;c++){var v=V['3|'+c];if(v==null||isNaN(+v)||+v<40000)break;dts.push(hiIso(v))}
+  if(dts.length<28)throw new Error('Could not find the dates (row 3) in this ASSC sheet');
+  if(dts[0].slice(8)!='26'||dts[dts.length-1].slice(8)!='25')throw new Error('The dates must run from the 26th to the 25th (found '+dts[0]+' to '+dts[dts.length-1]+')');
+  var pidv=dts[dts.length-1].slice(0,7),rows=[],cnt={};
+  for(r=5;r<=120;r++){var name=String(V[r+'|3']||'').trim();if(!name||!/[\u0600-\u06FF]/.test(name))continue;
+    var days=[],has=0;for(c=12;c<12+dts.length;c++){var d=V[r+'|'+c],x=d==null?'':String(d).trim().toUpperCase();if(x!==''&&!isNaN(+x))x='';
+      if(x=='D'&&/^(0070C0|7030A0)$/.test(F[r+'|'+c]||''))x='D+';days.push(x);if(x){has++;cnt[x]=(cnt[x]||0)+1}}
+    if(!has)continue;var nid=hiDg(V[r+'|4']);if(nid.length!=14)nid='';var code=hiDg(V[r+'|2']);if(code=='0')code='';
+    rows.push({r:r,code:code,nid:nid,name:name,days:days,sh:/\u0644\u064A\u0644/.test(V[r+'|9']||'')?'N':'D'})}
+  if(!rows.length)throw new Error('No people with attendance found in this ASSC sheet');
+  return{fn:fn,dts:dts,pid:pidv,rows:rows,cnt:cnt,src:'assc'}}
 function hiRead(z,fn){
   var P=new DOMParser(),rd=function(p){var f=z.file(p);return f?f.async('string'):Promise.resolve('')};
   return Promise.all([rd('xl/workbook.xml'),rd('xl/_rels/workbook.xml.rels'),rd('xl/sharedStrings.xml')]).then(function(a){
-    var wb=P.parseFromString(a[0],'text/xml'),rl=P.parseFromString(a[1],'text/xml'),sd=P.parseFromString(a[2],'text/xml'),SS=[],rel={},sh={};
+    var wb=P.parseFromString(a[0],'text/xml'),rl=P.parseFromString(a[1],'text/xml'),sd=P.parseFromString(a[2],'text/xml'),SS=[],rel={},sh={},ord=[];
     Array.prototype.forEach.call(sd.getElementsByTagName('si'),function(si){SS.push(Array.prototype.map.call(si.getElementsByTagName('t'),function(t){return t.textContent}).join(''))});
     Array.prototype.forEach.call(rl.getElementsByTagName('Relationship'),function(r){rel[r.getAttribute('Id')]=r.getAttribute('Target')});
-    Array.prototype.forEach.call(wb.getElementsByTagName('sheet'),function(s){var id=s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'),t=rel[id]||'';sh[String(s.getAttribute('name')).trim().toUpperCase()]='xl/'+t.replace(/^\/?(xl\/)?/,'')});
-    if(!sh.MONTHLY)throw new Error('No MONTHLY sheet in this file. (ASSC sheets are not supported yet - send one and I will add it.)');
+    Array.prototype.forEach.call(wb.getElementsByTagName('sheet'),function(s){var id=s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'),t=rel[id]||'';var pp='xl/'+t.replace(/^\/?(xl\/)?/,'');sh[String(s.getAttribute('name')).trim().toUpperCase()]=pp;ord.push({p:pp,hid:/hidden/i.test(s.getAttribute('state')||'')})});
+    if(!sh.MONTHLY)return hiAssc(rd,P,SS,ord,fn);
     var cellsOf=function(p){return rd(p).then(function(x){var d=P.parseFromString(x,'text/xml'),V={};Array.prototype.forEach.call(d.getElementsByTagName('c'),function(c){var r=c.getAttribute('r'),m=/^([A-Z]+)(\d+)$/.exec(r||'');if(!m)return;var v=c.getElementsByTagName('v')[0],t=c.getAttribute('t'),val=null;if(t=='inlineStr'){val=Array.prototype.map.call(c.getElementsByTagName('t'),function(q){return q.textContent}).join('')}else if(v){val=v.textContent;if(t=='s')val=SS[+val]}if(val!=null&&val!=='')V[(+m[2])+'|'+hiCi(m[1])]=String(val)});return V})};
     return Promise.all([cellsOf(sh.MONTHLY),sh.INPUT?cellsOf(sh.INPUT):Promise.resolve({})]).then(function(q){return hiParse(q[0],q[1],fn)})})}
 function hiParse(M,I,fn){
@@ -2329,36 +2377,48 @@ function hiParse(M,I,fn){
   var cnt={};rows.forEach(function(p){p.days.forEach(function(x){if(x)cnt[x]=(cnt[x]||0)+1})});
   Object.keys(cnt).forEach(function(k){if(!isNaN(+k)){delete cnt[k]}});
   return{fn:fn,dts:dts,pid:pidv,rows:rows,cnt:cnt}}
+function hiKey(p){return p.nid||p.code||hiNorm(p.name)}
 function hiMatch(R){
-  var L=plist().map(function(x){var p=x[0],id=p[3],c=RO.c[id]||{};return{id:id,n:nm(p)[0],k:hiDg(c.k),g:x[1]}}),byK={};L.forEach(function(x){if(x.k)byK[x.k]=x});
-  R.rows.forEach(function(p){var m=p.code&&byK[p.code];if(m){p.id=m.id;p.how='code';p.gn=m.n;p.g=m.g;return}
-    var best=null,bs=0;L.forEach(function(x){var s2=hiSim(p.name,x.n);if(s2>bs){bs=s2;best=x}});
+  var A=R.src=='assc',hm=(RO.f||{}).hmap||{},L=plist().map(function(x){var p=x[0],id=p[3],c=RO.c[id]||{};return{id:id,n:nm(p)[0],k:hiDg(c.k),i:hiDg(c.i),g:x[1]}}),byK={},byN={};L.forEach(function(x){if(x.k)byK[x.k]=x;if(x.i.length==14)byN[x.i]=x});
+  R.rows.forEach(function(p){p.id='';p.how='';p.cand=null;p.dec=0;p.rem=0;
+    var m=A&&p.nid&&byN[p.nid];if(m){p.id=m.id;p.how='nid';p.gn=m.n;p.g=m.g;return}
+    m=p.code&&byK[p.code];if(m){p.id=m.id;p.how='code';p.gn=m.n;p.g=m.g;return}
+    var d=hm[hiKey(p)];if(d!=null){if(d=='-'){p.how='former';p.dec=1;p.rem=1;return}var x=L.filter(function(q){return q.id==d})[0];if(x){p.id=x.id;p.how='pick';p.gn=x.n;p.g=x.g;p.dec=1;p.rem=1;return}}
+    var best=null,bs=0,s2=0;L.forEach(function(x){var s=hiSim(p.name,x.n);if(s>bs){s2=bs;bs=s;best=x}else if(s>s2)s2=s});
+    if(A){if(best&&bs>=0.85&&s2<0.85){p.id=best.id;p.how='namea';p.gn=best.n;p.g=best.g;p.cand=best;return}
+      if(best&&bs>=0.6){p.cand=best;p.how='name';p.id=best.id;p.gn=best.n;p.g=best.g}else{p.how='former'}return}
     if(best&&bs>=0.85&&(!best.k||!p.code)){p.id=best.id;p.how='namea';p.gn=best.n;p.g=best.g;p.cand=best;return}
     if(best&&bs>=0.6){p.cand=best;p.how='name';p.id=''}else{p.how='former';p.id=''}})}
-function hiPrev(R){HI=R;HI.map=Object.assign({},HIM);hiMatch(R);hiDraw()}
-function hiDraw(){var R=HI;if(!R)return;var ok=R.rows.filter(function(p){return p.id}),rv=R.rows.filter(function(p){return p.how=='name'}),fm=R.rows.filter(function(p){return p.how=='former'}),h='<b>📥 '+esc(R.dts[0])+' → '+esc(R.dts[R.dts.length-1])+'</b><div class="lb" style="font-size:12px;margin:4px 0">Period '+esc(R.pid)+' · '+R.rows.length+' people in the file · file: '+esc(R.fn)+'</div>';
+function hiPrev(R){HI=R;HI.map=Object.assign({},R.src=='assc'?HIMA:HIM);if(R.src=='assc')R.rep=true;hiMatch(R);hiDraw()}
+function hiLab(k){return k=='D+'?'D (blue cell = double shift)':k}
+function hiPick(r,v){if(!HI)return;HI.rows.forEach(function(p){if(p.r==r){p.dec=1;if(v){var x=plist().filter(function(q){return q[0][3]==v})[0];p.id=v;p.g=x?x[1]:null;p.how='pick'}else{p.id='';p.how='former'}}});hiDraw()}
+function hiDraw(){var R=HI;if(!R)return;var A=R.src=='assc',dl=A?R.rows.filter(function(p){return!p.rem&&(p.how=='name'||p.how=='pick'||p.how=='former')}):[],ok=R.rows.filter(function(p){return p.id&&dl.indexOf(p)<0}),rv=A?[]:R.rows.filter(function(p){return p.how=='name'}),fm=A?[]:R.rows.filter(function(p){return p.how=='former'}),more=HIB&&HIB.q&&HIB.q.length,h='<b>📥 '+esc(R.dts[0])+' → '+esc(R.dts[R.dts.length-1])+'</b><div class="lb" style="font-size:12px;margin:4px 0">Period '+esc(R.pid)+' · '+R.rows.length+' people in the file · '+(A?'ASSC sheet · ':'')+'file: '+esc(R.fn)+'</div>';
   if(R.pid>=pid()){h+='<div style="color:#d64545;font-weight:600;margin:6px 0">⚠ This is not a past month. Only past months can be imported.</div><div class="bar"><button onclick="hiOpen()">Back</button><button data-a="x">Close</button></div>';sheet(h);return}
-  h+='<div style="margin-top:8px"><b>What each code means</b></div>';
-  Object.keys(R.cnt).sort().forEach(function(k){h+='<div class="rr"><span>'+esc(k)+' <span class="lb">('+R.cnt[k]+')</span></span><select onchange="hiSet(\''+esc(k).replace(/\'/g,'')+'\',this.value)" style="padding:6px;border-radius:8px;background:var(--bg);color:var(--tx);border:1px solid var(--bd)">'+HIO.map(function(o){return'<option value="'+o+'"'+((R.map[k]||'')==o?' selected':'')+'>'+(o==''?'(ignore)':o=='*'?'worked (D/N by shift)':o)+'</option>'}).join('')+'</select></div>'});
-  h+='<div class="lb" style="font-size:12px;margin-top:4px">S is sick in your sheet; it is set to Z (sick). Change it here if it should be S.</div>';
-  h+='<div style="margin-top:10px"><b>✓ '+ok.length+' matched</b> <span class="lb" style="font-size:12px">('+ok.filter(function(p){return p.how=='code'}).length+' by code, '+ok.filter(function(p){return p.how=='namea'}).length+' by name where there is no code)</span></div>';
+  h+=A?'<details style="margin-top:8px"><summary><b>What each code means</b> <span class="lb" style="font-size:12px">(already set, change only if needed)</span></summary>':'<div style="margin-top:8px"><b>What each code means</b></div>';
+  Object.keys(R.cnt).sort().forEach(function(k){h+='<div class="rr"><span>'+esc(hiLab(k))+' <span class="lb">('+R.cnt[k]+')</span></span><select onchange="hiSet(\''+esc(k).replace(/\'/g,'')+'\',this.value)" style="padding:6px;border-radius:8px;background:var(--bg);color:var(--tx);border:1px solid var(--bd)">'+HIO.map(function(o){return'<option value="'+o+'"'+((R.map[k]||'')==o?' selected':'')+'>'+(o==''?'(ignore)':o=='*'?'worked (D/N by shift)':o)+'</option>'}).join('')+'</select></div>'});
+  if(A)h+='</details>';
+  h+=A?'<div class="lb" style="font-size:12px;margin-top:4px">ASSC: X = rest (V) · V = casual (C) · Z = sick 75% (Z) · A = absent · blue cell = double shift (DS) · S = unpaid rest: left empty and listed at the end.</div>':'<div class="lb" style="font-size:12px;margin-top:4px">S is sick in your sheet; it is set to Z (sick). Change it here if it should be S.</div>';
+  h+='<div style="margin-top:10px"><b>✓ '+ok.length+' matched</b> <span class="lb" style="font-size:12px">('+(A?ok.filter(function(p){return p.how=='nid'}).length+' by national ID, ':'')+ok.filter(function(p){return p.how=='code'}).length+' by code, '+ok.filter(function(p){return p.how=='namea'}).length+' by name'+(A?'':' where there is no code')+(A?', '+R.rows.filter(function(p){return p.rem}).length+' remembered from before':'')+')</span></div>';
+  if(A&&dl.length){var PO=plist().map(function(x){return[x[0][3],nm(x[0])[0]]}).sort(function(a,b){return String(a[1]).localeCompare(String(b[1]),'ar')});
+    h+='<div style="margin-top:10px"><b>? '+dl.length+' to decide</b> <span class="lb" style="font-size:12px">(not matched by ID or code: choose who it is, or leave as former staff. I remember your choice for the other months.)</span></div>';
+    dl.forEach(function(p){h+='<div class="rr" style="flex-wrap:wrap"><span dir="auto" style="min-width:100%">'+esc(p.name)+' <span class="lb">'+esc(p.code||'')+'</span></span><select onchange="hiPick('+p.r+',this.value)" style="width:100%;margin-top:4px;padding:6px;border-radius:8px;background:var(--bg);color:var(--tx);border:1px solid var(--bd)"><option value="">📁 Former staff (archive)</option>'+PO.map(function(o){return'<option value="'+esc(o[0])+'"'+(p.id==o[0]?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></div>'})}
   if(rv.length){h+='<div style="margin-top:10px"><b>? '+rv.length+' to confirm</b> <span class="lb" style="font-size:12px">(same name, different or no code)</span></div>';rv.forEach(function(p,i){h+='<div class="rr" style="flex-wrap:wrap"><span dir="auto" style="flex:1">'+esc(p.name)+' <span class="lb">'+esc(p.code||'no code')+'</span><br><span class="lb" style="font-size:12px">Gangahoria: '+esc(p.cand.n)+'</span></span><span><button onclick="hiDec('+p.r+',1)" style="'+(p.id?'font-weight:700;':'')+'">Same'+(p.id?' ✓':'')+'</button> <button onclick="hiDec('+p.r+',0)">Different</button></span></div>'})}
   if(fm.length||rv.filter(function(p){return!p.id}).length){var fl=fm.concat(rv.filter(function(p){return!p.id}));h+='<div style="margin-top:10px"><b>📁 '+fl.length+' former staff</b> <span class="lb" style="font-size:12px">(not in Gangahoria: kept in an archive list)</span></div>'+fl.map(function(p){return'<div class="rr"><span dir="auto">'+esc(p.name||p.code)+' <span class="lb">'+esc(p.code||'')+'</span></span></div>'}).join('')}
-  h+='<label class="lb" style="display:block;margin-top:10px;font-size:13px"><input type="checkbox" '+(R.rep?'checked ':'')+'onchange="HI.rep=this.checked;hiDraw()"> Replace days that are already filled with the file\'s values</label>';var W=hiPlan(R);h+='<div style="margin-top:6px" class="lb">Will add '+W.add+' day(s) · keeps '+W.keep+' day(s) already filled · archive '+W.arc+' day(s)</div><div class="bar"><button onclick="hiSave()">Save this month</button><button onclick="hiOpen()">Cancel</button></div>';sheet(h)}
+  h+='<label class="lb" style="display:block;margin-top:10px;font-size:13px"><input type="checkbox" '+(R.rep?'checked ':'')+'onchange="HI.rep=this.checked;hiDraw()"> Replace days that are already filled with the file\'s values</label>';var W=hiPlan(R);h+='<div style="margin-top:6px" class="lb">Will add '+W.add+' day(s) · keeps '+W.keep+' day(s) already filled · archive '+W.arc+' day(s)'+(W.unp.length?' · '+W.unp.length+' unpaid-rest day(s) left empty':'')+'</div><div class="bar"><button onclick="hiSave()">'+(more?'Save and continue':'Save this month')+'</button><button onclick="'+(HIB?'hiSkip()':'hiOpen()')+'">'+(HIB?'Skip this file':'Cancel')+'</button>'+(more?'<button onclick="hiOpen()">Stop</button>':'')+'</div>';sheet(h)}
 function hiSet(k,v){if(HI){HI.map[k]=v;hiDraw()}}
 function hiDec(r,y){if(!HI)return;HI.rows.forEach(function(p){if(p.r==r)p.id=y?p.cand.id:''});hiDraw()}
 function hiShift(p){var g=p.g;if(g==null){var x=plist().filter(function(q){return q[0][3]==p.id})[0];g=x?x[1]:null}return g==3?'N':g==2?'D':p.sh}
-function hiPlan(R,pd){var cl={},ar={},add=0,keep=0,arc=0,ex=pd||{};
+function hiPlan(R,pd){var cl={},ar={},add=0,keep=0,arc=0,ex=pd||{},unp=[];
   R.rows.forEach(function(p){var tgt=p.id?cl:(p.how=='former'||p.how=='name'?ar:null),own=p.id||('x'+(p.code||p.r));if(!tgt)return;
-    p.days.forEach(function(v,i){if(!v)return;var m=R.map[v];if(m==='*')m=hiShift(p);if(!m)return;var k=own+'_'+R.dts[i];
+    p.days.forEach(function(v,i){if(!v)return;var m=R.map[v];if(m==='*')m=hiShift(p);if(!m){if(R.src=='assc'&&v=='S')unp.push([p.name,R.dts[i]]);return}var k=own+'_'+R.dts[i];
       if(p.id){if(ex[k]&&!R.rep){keep++;return}cl[k]=m;add++}else{ar[k]=m;arc++}})});
-  return{cl:cl,ar:ar,add:add,keep:keep,arc:arc}}
+  return{cl:cl,ar:ar,add:add,keep:keep,arc:arc,unp:unp}}
 function hiSave(){var R=HI;if(!R||!DB||!UID){err('Not connected');return}if(R.pid>=pid()){err('Only past months can be imported');return}
-  var ref=DB.collection('data/users/'+UID).doc('p-'+R.pid),ref2=DB.collection('data/users/'+UID).doc('hx-'+R.pid);
-  err('Saving…','#8a8a82',20000);
-  ref.get().then(function(s){var ex=s.exists?((s.data()||{}).c||{}):{},W=hiPlan(R,ex),m=Object.assign({},ex);Object.keys(W.cl).forEach(function(k){if(R.rep||!m[k])m[k]=W.cl[k]});
-    return ref.set({c:m}).then(function(){return ref2.get()}).then(function(s2){var d=s2.exists?(s2.data()||{}):{},c2=Object.assign({},d.c||{}),n2=Object.assign({},d.n||{});Object.keys(W.ar).forEach(function(k){if(R.rep||!c2[k])c2[k]=W.ar[k]});R.rows.forEach(function(p){if(!p.id&&p.how!='code'&&(p.how=='former'||p.how=='name'))n2['x'+(p.code||p.r)]=p.name||p.code});return Object.keys(W.ar).length?ref2.set({c:c2,n:n2}):0}).then(function(){var f=Object.assign({},RO.f),h=Object.assign({},f.hist);h[R.pid]={n:W.add,t:Date.now()};f.hist=h;RO.f=f;saveRO();err('','#8a8a82',1);
-      sheet('<b>✓ '+esc(R.pid)+' saved</b><div class="lb" style="margin:6px 0">Added '+W.add+' day(s). Kept '+W.keep+' day(s) that were already filled. Archived '+W.arc+' day(s) of former staff.</div><div class="bar"><button onclick="hiOpen()">Add another month</button><button data-a="x">Close</button></div>');HI=null})}).catch(function(e){err('Save failed: '+(e&&(e.code||e.message)||'error'),'#d64545',8000)})}
+  hiDo(R).then(function(W){hiAfter(R,W)}).catch(function(e){err('Save failed: '+(e&&(e.code||e.message)||'error'),'#d64545',8000)})}
+function hiDo(R){var ref=DB.collection('data/users/'+UID).doc('p-'+R.pid),ref2=DB.collection('data/users/'+UID).doc('hx-'+R.pid);
+  err('Saving '+R.pid+'…','#8a8a82',60000);
+  return ref.get().then(function(s){var ex=s.exists?((s.data()||{}).c||{}):{},W=hiPlan(R,ex),m=Object.assign({},ex);Object.keys(W.cl).forEach(function(k){if(R.rep||!m[k])m[k]=W.cl[k]});
+    return ref.set({c:m}).then(function(){return ref2.get()}).then(function(s2){var d=s2.exists?(s2.data()||{}):{},c2=Object.assign({},d.c||{}),n2=Object.assign({},d.n||{});Object.keys(W.ar).forEach(function(k){if(R.rep||!c2[k])c2[k]=W.ar[k]});R.rows.forEach(function(p){if(!p.id&&p.how!='code'&&p.how!='nid'&&(p.how=='former'||p.how=='name'))n2['x'+(p.code||p.r)]=p.name||p.code});return Object.keys(W.ar).length?ref2.set({c:c2,n:n2}):0}).then(function(){var f=Object.assign({},RO.f),h=Object.assign({},f.hist),hm=Object.assign({},f.hmap||{});R.rows.forEach(function(p){if(p.how=='pick'||p.how=='name'||p.how=='former')hm[hiKey(p)]=p.id||'-'});h[R.pid]={n:W.add,t:Date.now(),s:R.src||'monthly',u:W.unp.length};f.hist=h;f.hmap=hm;RO.f=f;saveRO();return W})})}
 function acOpen(){if(!MM.y){var D=bizNow();MM.y=D.getFullYear();MM.m=D.getMonth()}acShow()}
 function acNav(d){MM.m+=d;if(MM.m<0){MM.m=11;MM.y--}if(MM.m>11){MM.m=0;MM.y++}acShow()}
 function acShow(){sheet('<b>📒 ASSC month check</b><div class="bar" style="margin-top:8px"><button onclick="acNav(-1)">‹</button><b style="flex:1;text-align:center">'+MMN[MM.m]+' '+MM.y+'</b><button onclick="acNav(1)">›</button></div><div id="acb" style="margin-top:8px">Loading…</div><div class="bar"><button onclick="acPdf()">⬇ PDF</button><button data-a="x">Close</button></div>');
