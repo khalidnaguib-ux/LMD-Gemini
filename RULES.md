@@ -130,3 +130,4 @@ v202: bot report list matches people with no code on their card by their id (sam
 v203: bot report sheet has a Close button; names also matched by roster id.
 v204: Memo button on the contract strength card (+ General memos): makes an editable Arabic general-memo draft with the strength and what is missing (snapshot).
 v205: fix - Memo button on the contract card and 'Open Daily reports' in the bot report did nothing (inline onclick needs window functions). Now exposed.
+v206: contract-strength memo wording: النقص/ناقص/نقص -> العجز/عجز.
