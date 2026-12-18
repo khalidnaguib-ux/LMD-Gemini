@@ -125,3 +125,4 @@ v197: app name in the three version places is now 'Gangahoria vNN' (was 'Gangaho
 v198: 'Designed by Khalid Naguib' on login screen and performance report footer.
 v199: every visible 'LMD Gemini' text replaced with 'Gangahoria'; Firebase project id lmd-gemini unchanged.
 v200: performance report month table: date range on its own line, taller rows (no overlap).
+v201: new shift-start step '🤖 Read the bot report' (id 9, after the WhatsApp report; ticks when read, stored in RO.f.ss[k].b). Day 8 steps, night 7.
