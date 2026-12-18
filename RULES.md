@@ -127,3 +127,4 @@ v199: every visible 'LMD Gemini' text replaced with 'Gangahoria'; Firebase proje
 v200: performance report month table: date range on its own line, taller rows (no overlap).
 v201: new shift-start step '🤖 Read the bot report' (id 9, after the WhatsApp report; ticks when read, stored in RO.f.ss[k].b). Day 8 steps, night 7.
 v202: bot report list matches people with no code on their card by their id (same rule as the Daily reports), so names show instead of raw ids.
+v203: bot report sheet has a Close button; names also matched by roster id.
