@@ -129,3 +129,4 @@ v201: new shift-start step '🤖 Read the bot report' (id 9, after the WhatsApp 
 v202: bot report list matches people with no code on their card by their id (same rule as the Daily reports), so names show instead of raw ids.
 v203: bot report sheet has a Close button; names also matched by roster id.
 v204: Memo button on the contract strength card (+ General memos): makes an editable Arabic general-memo draft with the strength and what is missing (snapshot).
+v205: fix - Memo button on the contract card and 'Open Daily reports' in the bot report did nothing (inline onclick needs window functions). Now exposed.
