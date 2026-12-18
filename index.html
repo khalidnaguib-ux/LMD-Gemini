@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v209</title>
+<title>Gangahoria v210</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -381,14 +381,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v209</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v210</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v209</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v210</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -2130,10 +2130,11 @@ var AS={y:0,m:0,R:null,cv:null},
 function asDays(y,m){var a=[],d=new Date(y,m-1,26),e=new Date(y,m,25);while(d<=e){a.push(new Date(d));d.setDate(d.getDate()+1)}return a}
 function asBuild(y,m){
   var D=asDays(y,m),ks=D.map(key),a=ks[0],b=ks[ks.length-1],tk=key(bizNow());
-  return apDoc(y+'-'+pad(m+1)).then(function(c){
+  var pv=y+'-'+pad(m+1),imp=!!((RO.f||{}).hist||{})[pv];
+  return Promise.all([apDoc(pv),imp&&DB&&UID?DB.collection('data/users/'+UID).doc('hx-'+pv).get().then(function(q){return q.exists?(q.data()||{}):{}},function(){return{}}):Promise.resolve({})]).then(function(zz){var c=zz[0],hx=zz[1];
     var ex=exMap(),L=[];
     plist().forEach(function(x,ix){var q=x[0],g=x[1],id=q[3],ci=RO.c[id]||{},hs=ks.some(function(k){return c[id+'_'+k]}),j=ci.d||ci.dc||'';
-      if(!hs&&(RO.h[id]||resGone(id,a)||(j&&j>b)))return;
+      if(!hs&&(imp||RO.h[id]||resGone(id,a)||(j&&j>b)))return;
       if(!j){var i=0;while(i<ks.length&&c[id+'_'+ks[i]]=='R')i++;if(i>0&&i<ks.length)j=ks[i]}
       var nt=/ليل/.test(String(q[1])),o=g==0?0:g==1?(nt?3:1):g==2?2:g==3?4:5,xx=ex[id],rOut=false,cs=[];
       ks.forEach(function(k){var v=c[id+'_'+k]||'',z={t:'',bg:''};
@@ -2145,6 +2146,9 @@ function asBuild(y,m){
       var rz=ci.rz||'',nc=(xx&&xx<=b)||(rz&&rz<=b)?'#ffff00':(ci.rs&&ci.rs<=b?'#00b0f0':'');
       var sh=g==3||(g!=2&&nt)?'ليلية':(g==2||/نهار|صباح/.test(String(q[1])))?'صباحية':'';
       L.push({id:id,o:o,ix:ix,n:String(nm(q)[0]||''),k:ci.k||'',job:g==0?'مدير موقع':g==1?'مشرف':'فرد',sh:sh,nc:nc,cs:cs})});
+    if(imp&&hx&&hx.c){var HC=hx.c,HN=hx.n||{},seen={};Object.keys(HC).forEach(function(kk){var o=kk.lastIndexOf('_'),own=kk.slice(0,o);seen[own]=1});
+      Object.keys(seen).forEach(function(own,ii){var nd=0,nn=0,cs=[];ks.forEach(function(k){var v=HC[own+'_'+k]||'',z={t:'',bg:''};if(v=='D')nd++;if(v=='N')nn++;if(v=='DS'){nd++;nn++}if(v){var s=ASM[v];if(s){z.t=s;if(v=='DS'){z.bg=ASF.DS;z.ds=1}else if(ASF[s])z.bg=ASF[s]}else{z.t=v;z.bg='#dddddd'}}cs.push(z)});
+        var night=nn>nd;L.push({id:own,o:night?4:2,ix:9000+ii,n:String(HN[own]||own),k:/^x\d+$/.test(own)?own.slice(1):'',job:'فرد',sh:night?'ليلية':'صباحية',nc:'#00b0f0',cs:cs})})}
     L.sort(function(p,q){return p.o-q.o||p.ix-q.ix});
     L.forEach(function(r){var t={D:0,DS:0,X:0,V:0,Z:0,A:0};r.cs.forEach(function(z){if(t[z.t]!=null)t[z.t]++;if(z.ds)t.DS++});r.t=t});
     return{y:y,m:m,D:D,ks:ks,rows:L}})}
@@ -2287,7 +2291,14 @@ function hiDg(x){return String(x==null?'':x).replace(/[\u0660-\u0669]/g,function
 function hiCi(c){var n=0;for(var i=0;i<c.length;i++)n=n*26+c.charCodeAt(i)-64;return n}
 function hiIso(n){var d=new Date(Date.UTC(1899,11,30+Math.floor(+n)));return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())}
 function hiOpen(){var L=(RO.f||{}).hist||{},ks=Object.keys(L).sort().reverse();
-  sheet('<b>📥 Import history</b><div class="lb" style="font-size:12px;margin:6px 0">Add an old month from your own Excel file (the MONTHLY sheet). The month is read from the dates in the file, so files can come in any order. History only: payroll, leave and the 5-absence rule are never changed, and days that already have a status are kept. You see a preview first and nothing is saved until you confirm.</div>'+(ks.length?'<div class="lb" style="font-size:12px">Imported so far: '+ks.map(function(k){return esc(k)+' ('+L[k].n+')'}).join(' · ')+'</div>':'')+'<input id="hif" type="file" accept=".xlsx" hidden onchange="hiLoad(this)"><div class="bar"><button onclick="document.getElementById(\'hif\').click()">Choose Excel file</button><button data-a="x">Close</button></div>')}
+  sheet('<b>📥 Import history</b><div class="lb" style="font-size:12px;margin:6px 0">Add an old month from your own Excel file (the MONTHLY sheet). The month is read from the dates in the file, so files can come in any order. History only: payroll, leave and the 5-absence rule are never changed. You see a preview first and nothing is saved until you confirm.</div>'+(ks.length?'<div style="margin-top:6px"><b>Imported months</b></div>'+ks.map(function(k){return'<div class="rr"><span>'+esc(k)+' <span class="lb">('+L[k].n+' days)</span></span><span><button onclick="hiView(\''+k+'\')">View</button> <button onclick="hiRm(\''+k+'\')">Remove</button></span></div>'}).join(''):'')+'<input id="hif" type="file" accept=".xlsx" hidden onchange="hiLoad(this)"><div class="bar"><button onclick="document.getElementById(\'hif\').click()">Choose Excel file</button><button data-a="x">Close</button></div>')}
+function hiView(k){var a=k.split('-');AS.y=+a[0];AS.m=+a[1]-1;asShow()}
+function hiRm(k){if(k>=pid()){err('Only past months can be removed');return}
+  var ref=DB.collection('data/users/'+UID).doc('p-'+k),ref2=DB.collection('data/users/'+UID).doc('hx-'+k);
+  Promise.all([ref.get(),ref2.get()]).then(function(q){var n1=q[0].exists?Object.keys((q[0].data()||{}).c||{}).length:0,n2=q[1].exists?Object.keys((q[1].data()||{}).c||{}).length:0;
+    sheet('<b>Remove '+esc(k)+'?</b><div class="lb" style="margin:6px 0">This clears the whole month: '+n1+' day(s) of your roster and '+n2+' day(s) of former staff. That includes anything you typed by hand in this month. After that you can import the month again from scratch.</div><div class="bar"><button onclick="hiRmGo(\''+k+'\')" style="color:#d64545">Yes, remove</button><button onclick="hiOpen()">Cancel</button></div>')},function(){err('Could not read the month')})}
+function hiRmGo(k){if(k>=pid())return;var ref=DB.collection('data/users/'+UID).doc('p-'+k),ref2=DB.collection('data/users/'+UID).doc('hx-'+k);
+  ref.delete().then(function(){return ref2.delete()}).then(function(){var f=Object.assign({},RO.f),h=Object.assign({},f.hist);delete h[k];f.hist=h;RO.f=f;saveRO();err(k+' removed','#2f9e5b',2500);hiOpen()}).catch(function(e){err('Remove failed: '+(e&&(e.code||e.message)||'error'),'#d64545',6000)})}
 function hiLoad(inp){var f=inp.files&&inp.files[0];inp.value='';if(!f)return;if(!window.JSZip){err('Zip reader is not loaded - check the connection');return}
   err('Reading the file…','#8a8a82',20000);
   f.arrayBuffer().then(function(b){return JSZip.loadAsync(b)}).then(function(z){return hiRead(z,f.name)}).then(function(R){err('','#8a8a82',1);hiPrev(R)}).catch(function(e){err(e&&e.message?e.message:'Could not read this file','#d64545',6000)})}
@@ -2333,20 +2344,20 @@ function hiDraw(){var R=HI;if(!R)return;var ok=R.rows.filter(function(p){return 
   h+='<div style="margin-top:10px"><b>✓ '+ok.length+' matched</b> <span class="lb" style="font-size:12px">('+ok.filter(function(p){return p.how=='code'}).length+' by code, '+ok.filter(function(p){return p.how=='namea'}).length+' by name where there is no code)</span></div>';
   if(rv.length){h+='<div style="margin-top:10px"><b>? '+rv.length+' to confirm</b> <span class="lb" style="font-size:12px">(same name, different or no code)</span></div>';rv.forEach(function(p,i){h+='<div class="rr" style="flex-wrap:wrap"><span dir="auto" style="flex:1">'+esc(p.name)+' <span class="lb">'+esc(p.code||'no code')+'</span><br><span class="lb" style="font-size:12px">Gangahoria: '+esc(p.cand.n)+'</span></span><span><button onclick="hiDec('+p.r+',1)" style="'+(p.id?'font-weight:700;':'')+'">Same'+(p.id?' ✓':'')+'</button> <button onclick="hiDec('+p.r+',0)">Different</button></span></div>'})}
   if(fm.length||rv.filter(function(p){return!p.id}).length){var fl=fm.concat(rv.filter(function(p){return!p.id}));h+='<div style="margin-top:10px"><b>📁 '+fl.length+' former staff</b> <span class="lb" style="font-size:12px">(not in Gangahoria: kept in an archive list)</span></div>'+fl.map(function(p){return'<div class="rr"><span dir="auto">'+esc(p.name||p.code)+' <span class="lb">'+esc(p.code||'')+'</span></span></div>'}).join('')}
-  var W=hiPlan(R);h+='<div style="margin-top:10px" class="lb">Will add '+W.add+' day(s) · keeps '+W.keep+' day(s) already filled · archive '+W.arc+' day(s)</div><div class="bar"><button onclick="hiSave()">Save this month</button><button onclick="hiOpen()">Cancel</button></div>';sheet(h)}
+  h+='<label class="lb" style="display:block;margin-top:10px;font-size:13px"><input type="checkbox" '+(R.rep?'checked ':'')+'onchange="HI.rep=this.checked;hiDraw()"> Replace days that are already filled with the file\'s values</label>';var W=hiPlan(R);h+='<div style="margin-top:6px" class="lb">Will add '+W.add+' day(s) · keeps '+W.keep+' day(s) already filled · archive '+W.arc+' day(s)</div><div class="bar"><button onclick="hiSave()">Save this month</button><button onclick="hiOpen()">Cancel</button></div>';sheet(h)}
 function hiSet(k,v){if(HI){HI.map[k]=v;hiDraw()}}
 function hiDec(r,y){if(!HI)return;HI.rows.forEach(function(p){if(p.r==r)p.id=y?p.cand.id:''});hiDraw()}
 function hiShift(p){var g=p.g;if(g==null){var x=plist().filter(function(q){return q[0][3]==p.id})[0];g=x?x[1]:null}return g==3?'N':g==2?'D':p.sh}
 function hiPlan(R,pd){var cl={},ar={},add=0,keep=0,arc=0,ex=pd||{};
   R.rows.forEach(function(p){var tgt=p.id?cl:(p.how=='former'||p.how=='name'?ar:null),own=p.id||('x'+(p.code||p.r));if(!tgt)return;
     p.days.forEach(function(v,i){if(!v)return;var m=R.map[v];if(m==='*')m=hiShift(p);if(!m)return;var k=own+'_'+R.dts[i];
-      if(p.id){if(ex[k]){keep++;return}cl[k]=m;add++}else{ar[k]=m;arc++}})});
+      if(p.id){if(ex[k]&&!R.rep){keep++;return}cl[k]=m;add++}else{ar[k]=m;arc++}})});
   return{cl:cl,ar:ar,add:add,keep:keep,arc:arc}}
 function hiSave(){var R=HI;if(!R||!DB||!UID){err('Not connected');return}if(R.pid>=pid()){err('Only past months can be imported');return}
   var ref=DB.collection('data/users/'+UID).doc('p-'+R.pid),ref2=DB.collection('data/users/'+UID).doc('hx-'+R.pid);
   err('Saving…','#8a8a82',20000);
-  ref.get().then(function(s){var ex=s.exists?((s.data()||{}).c||{}):{},W=hiPlan(R,ex),m=Object.assign({},ex);Object.keys(W.cl).forEach(function(k){if(!m[k])m[k]=W.cl[k]});
-    return ref.set({c:m}).then(function(){return ref2.get()}).then(function(s2){var d=s2.exists?(s2.data()||{}):{},c2=Object.assign({},d.c||{}),n2=Object.assign({},d.n||{});Object.keys(W.ar).forEach(function(k){if(!c2[k])c2[k]=W.ar[k]});R.rows.forEach(function(p){if(!p.id&&p.how!='code'&&(p.how=='former'||p.how=='name'))n2['x'+(p.code||p.r)]=p.name||p.code});return Object.keys(W.ar).length?ref2.set({c:c2,n:n2}):0}).then(function(){var f=Object.assign({},RO.f),h=Object.assign({},f.hist);h[R.pid]={n:W.add,t:Date.now()};f.hist=h;RO.f=f;saveRO();err('','#8a8a82',1);
+  ref.get().then(function(s){var ex=s.exists?((s.data()||{}).c||{}):{},W=hiPlan(R,ex),m=Object.assign({},ex);Object.keys(W.cl).forEach(function(k){if(R.rep||!m[k])m[k]=W.cl[k]});
+    return ref.set({c:m}).then(function(){return ref2.get()}).then(function(s2){var d=s2.exists?(s2.data()||{}):{},c2=Object.assign({},d.c||{}),n2=Object.assign({},d.n||{});Object.keys(W.ar).forEach(function(k){if(R.rep||!c2[k])c2[k]=W.ar[k]});R.rows.forEach(function(p){if(!p.id&&p.how!='code'&&(p.how=='former'||p.how=='name'))n2['x'+(p.code||p.r)]=p.name||p.code});return Object.keys(W.ar).length?ref2.set({c:c2,n:n2}):0}).then(function(){var f=Object.assign({},RO.f),h=Object.assign({},f.hist);h[R.pid]={n:W.add,t:Date.now()};f.hist=h;RO.f=f;saveRO();err('','#8a8a82',1);
       sheet('<b>✓ '+esc(R.pid)+' saved</b><div class="lb" style="margin:6px 0">Added '+W.add+' day(s). Kept '+W.keep+' day(s) that were already filled. Archived '+W.arc+' day(s) of former staff.</div><div class="bar"><button onclick="hiOpen()">Add another month</button><button data-a="x">Close</button></div>');HI=null})}).catch(function(e){err('Save failed: '+(e&&(e.code||e.message)||'error'),'#d64545',8000)})}
 function acOpen(){if(!MM.y){var D=bizNow();MM.y=D.getFullYear();MM.m=D.getMonth()}acShow()}
 function acNav(d){MM.m+=d;if(MM.m<0){MM.m=11;MM.y--}if(MM.m>11){MM.m=0;MM.y++}acShow()}

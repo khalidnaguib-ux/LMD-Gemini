@@ -134,3 +134,4 @@ v206: contract-strength memo wording: النقص/ناقص/نقص -> العجز/�
 v207: Import history tile (More): reads the MONTHLY sheet of the user's own Excel, month from the dates row, preview, maps codes (editable), matches by code then name (review), fills only empty days in p-<pid>; former staff go to hx-<pid>. History only.
 v208: performance report also lists imported history months before the Gemini joining date (periods from RO.f.hist; days before joining kept for imported months); 'since' = first record.
 v209: Import history matching: code first (Arabic digits normalised), then name when the sheet has no code or the Gangahoria card has no code (strong match, automatic); weaker/conflicting name matches go to the confirm list.
+v210: Import history: list of imported months with View (ASSC sheet built from the import: only people with data + former staff with their names) and Remove (clears p-/hx- docs); Replace option on re-import.
