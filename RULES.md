@@ -133,3 +133,4 @@ v205: fix - Memo button on the contract card and 'Open Daily reports' in the bot
 v206: contract-strength memo wording: النقص/ناقص/نقص -> العجز/عجز.
 v207: Import history tile (More): reads the MONTHLY sheet of the user's own Excel, month from the dates row, preview, maps codes (editable), matches by code then name (review), fills only empty days in p-<pid>; former staff go to hx-<pid>. History only.
 v208: performance report also lists imported history months before the Gemini joining date (periods from RO.f.hist; days before joining kept for imported months); 'since' = first record.
+v209: Import history matching: code first (Arabic digits normalised), then name when the sheet has no code or the Gangahoria card has no code (strong match, automatic); weaker/conflicting name matches go to the confirm list.
