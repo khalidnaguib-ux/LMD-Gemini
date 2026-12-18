@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v218</title>
+<title>Gangahoria v219</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -383,14 +383,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v218</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v219</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v218</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v219</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -2848,9 +2848,31 @@ function omEdit(id,h){var i=pinfo(id);if(!i)return;var e=null;if(h)e=omList(id).
    +'<div id="omp0"><div class="lb">Penalty (الجزاء), for example: خصم يوم</div><input id="omp" dir="auto" value="'+esc(v.p||'')+'" style="'+S+'"></div>'
    +'<div class="lb">Note (optional)</div><input id="omn" dir="auto" value="'+esc(v.n||'')+'" style="'+S+'">'
    +'<div id="omi"></div><div class="bar"><button onclick="$(\'omf\').click()">📷 Add photo / scan</button></div><input id="omf" type="file" accept="image/*" multiple hidden onchange="omPic(this)">'
-   +'<div class="bar"><button onclick="omSv()">Save</button>'+(e?'<button id="omx" onclick="omDel()" style="color:#d64545">🗑 Delete</button>':'')+'<button onclick="fmHome(\''+esc(id)+'\')">Back</button></div>');
+   +(e?'<div class="bar"><button onclick="omView()">👁 View</button><button onclick="omPdf()">⬇ PDF</button><button onclick="omShare()">📤 Share</button></div>':'')+'<div class="bar"><button onclick="omSv()">Save</button>'+(e?'<button id="omx" onclick="omDel()" style="color:#d64545">🗑 Delete</button>':'')+'<button onclick="fmHome(\''+esc(id)+'\')">Back</button></div>');
   $('omt').value=v.t;omTy();omImgs();
   if(e)docsGet('om_'+e.h).then(function(a){if(OMD&&OMD.h==e.h){OMD.im=a.slice().concat(OMD.im).slice(0,3);DOCS.omtmp=OMD.im;omImgs()}})}
+/* v219: view / PDF / share for an old memo: a cover page (type, name, date, subject, penalty, note) followed by its photos, one A4 page each (two photos share a page). */
+function omCover(e,n){var i=pinfo(e.i)||[['']],c=RO.c[e.i]||{},W=1240,H=1754,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d'),FN='Tahoma, Arial, sans-serif',R=W-90,y=600;
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  var T=function(t,rx,yy,sz,b,al,raw){x.font=(b?'bold ':'')+sz+'px '+FN;x.direction=raw?'ltr':'rtl';x.fillStyle='#000';x.textAlign=al||'right';x.textBaseline='top';x.fillText(String(t),rx,yy)};
+  var wrap=function(t,sz,w){x.font=sz+'px '+FN;x.direction='rtl';var ws=String(t).split(' '),L=[],cu='';ws.forEach(function(q){var z=cu?cu+' '+q:q;if(x.measureText(z).width>w&&cu){L.push(cu);cu=q}else cu=z});if(cu)L.push(cu);return L};
+  T(fmMon(e.d),90,110,30,0,'left',1);T('الشركة الأفريقية للأمن والحراسة',R,110,32,1);T('موقع لاندمارك',R,156,32,1);
+  if(FMLG.complete&&FMLG.naturalWidth)x.drawImage(FMLG,90,170,140,140*236/248);
+  var nm0=fmName(e.t);T(nm0,W/2,420,46,1,'center');x.font='bold 46px '+FN;var tw=x.measureText(nm0).width;x.fillStyle='#000';x.fillRect(W/2-tw/2,480,tw,3);
+  T('(مستند سابق محفوظ في الملف)',W/2,505,28,0,'center');
+  var row=function(l,v){if(!v)return;T(l,R,y,34,1);y+=52;wrap(v,36,W-180).forEach(function(q){T(q,R,y,36,0);y+=56});y+=24};
+  row('الاسم',String(i[0][0]||'')+(c.k?' - كود '+c.k:''));row('التاريخ',fmDT(e.d)+' ('+fmDay(e.d)+')');
+  row(e.t=='pen'?'المخالفة':'الموضوع',e.w);if(e.t=='pen')row('الجزاء',e.p);row('ملاحظات',e.n);
+  if(n)row('المرفقات',n+(n==1?' مستند مرفق':' مستندات مرفقة')+' في الصفحات التالية');
+  return cv}
+function omPages(e){return docsGet('om_'+e.h).then(function(a){return Promise.all((a||[]).map(function(u){return new Promise(function(ok){var im=new Image();im.onload=function(){ok(im)};im.onerror=function(){ok(null)};im.src=u})}))}).then(function(ims){ims=ims.filter(Boolean);return[omCover(e,ims.length)].concat(atPagesOf(ims))})}
+function omCur(){if(!OMD||!OMD.h)return null;return omList(OMD.id).filter(function(q){return String(q.h)===String(OMD.h)})[0]||null}
+function omView(){var e=omCur();if(!e)return;omPages(e).then(function(P){DOCS.omv=P.map(function(c){return c.toDataURL('image/jpeg',0.85)});
+  sheet('<b>📜 '+esc(fmName(e.t))+'</b><div style="max-height:62vh;overflow:auto;margin-top:8px">'+DOCS.omv.map(function(u,j){return'<img src="'+u+'" onclick="docsView(\'omv\','+j+')" alt="" style="width:100%;display:block;border:1px solid var(--bd);border-radius:8px;margin-bottom:8px">'}).join('')+'</div><div class="lb" style="font-size:12px">'+P.length+' page'+(P.length>1?'s':'')+' · tap a page to enlarge</div><div class="bar"><button onclick="omPdf()">⬇ PDF</button><button onclick="omShare()">📤 Share</button></div><div class="bar"><button onclick="omEdit(\''+esc(e.i)+'\',\''+esc(e.h)+'\')">Back</button><button data-a="x">Close</button></div>')})}
+function omBlob(e){return omPages(e).then(function(P){if(!window.jspdf)throw new Error('pdf');var doc=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4'});P.forEach(function(c,j){if(j)doc.addPage('a4','portrait');doc.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',0,0,210,297)});return doc.output('blob')})}
+function omFn(e){var i=pinfo(e.i)||[['']];return(fmName(e.t)+' '+String(i[0][0]||'')+' '+e.d).replace(/[\\\/:*?"<>|]/g,' ')+'.pdf'}
+function omPdf(){var e=omCur();if(!e)return;if(!DL||!window.jspdf){err('PDF is not available here');return}omBlob(e).then(function(b){DL.save({filename:omFn(e),data:b}).catch(function(x){if(!x||x.code!='declined')err('Could not save the PDF')})},function(){err('Could not make the PDF')})}
+function omShare(){var e=omCur();if(!e)return;omBlob(e).then(function(b){var f=new File([b],omFn(e),{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});else if(DL)DL.save({filename:omFn(e),data:b}).catch(function(){});else err('Sharing is not available here','#d2691e',3500)},function(){err('Could not make the PDF')})}
 function omTy(){var t=$('omt'),b=$('omp0');if(t&&b)b.style.display=t.value=='pen'?'':'none'}
 function omImgs(){var b=$('omi');if(!b||!OMD)return;b.innerHTML=OMD.im.length?'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">'+OMD.im.map(function(u,j){return'<div style="position:relative"><img src="'+u+'" onclick="docsView(\'omtmp\','+j+')" alt="" style="height:76px;border-radius:8px;border:1px solid var(--bd);display:block"><button onclick="omRm('+j+')" aria-label="Remove" style="position:absolute;top:-6px;inset-inline-end:-6px;padding:0 7px;border-radius:50%;line-height:20px">✕</button></div>'}).join('')+'</div>':''}
 function omRm(j){if(!OMD)return;OMD.im.splice(j,1);OMD.dirty=1;DOCS.omtmp=OMD.im;omImgs()}
