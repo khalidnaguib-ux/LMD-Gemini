@@ -128,3 +128,4 @@ v200: performance report month table: date range on its own line, taller rows (n
 v201: new shift-start step '🤖 Read the bot report' (id 9, after the WhatsApp report; ticks when read, stored in RO.f.ss[k].b). Day 8 steps, night 7.
 v202: bot report list matches people with no code on their card by their id (same rule as the Daily reports), so names show instead of raw ids.
 v203: bot report sheet has a Close button; names also matched by roster id.
+v204: Memo button on the contract strength card (+ General memos): makes an editable Arabic general-memo draft with the strength and what is missing (snapshot).
