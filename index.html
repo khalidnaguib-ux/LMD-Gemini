@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v231</title>
+<title>Gangahoria v232</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -383,14 +383,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v231</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v232</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v231</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v232</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -456,9 +456,9 @@ function gbSync(){if(!ROK)return;var f=RO.f||{};
 function loadRO(){
   var col=DB.collection("data/users/"+UID);
   return col.doc("roster").get().then(function(s){
-    if(!s.exists){ROK=true;return}
+    if(!s.exists){ROK=true;try{window.lkCover&&window.lkCover(false)}catch(x){}return}
     var d=JSON.parse(JSON.stringify(s.data()||{}));
-    if(d.v!=2){RO={h:d.h||{},g:d.g||{},a:d.a||[],e:d.e||{},o:d.o||{},c:d.c||{},f:d.f||{},fm:d.fm||[]};ROK=true;return}
+    if(d.v!=2){RO={h:d.h||{},g:d.g||{},a:d.a||[],e:d.e||{},o:d.o||{},c:d.c||{},f:d.f||{},fm:d.fm||[]};ROK=true;try{window.lkSync&&window.lkSync();window.lkCover&&window.lkCover(false)}catch(x){}return}
     var ids=[];Object.keys(d.p||{}).forEach(function(n){for(var i=0;i<d.p[n];i++)ids.push([n,i])});
     return Promise.all(ids.map(function(x){return col.doc("r-"+x[0]+"-"+x[1]).get()})).then(function(qs){
       var str={};
@@ -467,9 +467,9 @@ function loadRO(){
       var m=P.m||{},f={};
       Object.keys(P).forEach(function(n){if(n.indexOf("f_")==0&&P[n]&&P[n].k!=null)f[P[n].k]=P[n].v});
       RO={h:m.h||{},g:m.g||{},a:m.a||[],e:m.e||{},o:m.o||{},c:m.c||{},f:f,fm:P.fm||[]};
-      ROK=true;try{window.lkSync&&window.lkSync()}catch(x){}
+      ROK=true;try{window.lkSync&&window.lkSync()}catch(x){}try{window.lkCover&&window.lkCover(false)}catch(x){}
     })
-  }).catch(function(){ROK=false;err("Could not load names and contact cards - check your connection and reopen the app","#d64545",8000)});
+  }).catch(function(){ROK=false;try{window.lkCover&&window.lkCover(false)}catch(x){}err("Could not load names and contact cards - check your connection and reopen the app","#d64545",8000)});
 }
 function pEnded(){var D=days();return key(bizNow())>key(D[D.length-1])}
 function lvLeft(id,t){if(!id||!K.some(function(k){return t[k[0]]>0}))return 0;var D=days();return Math.max(0,pyEnt(id,key(D[0]),key(D[D.length-1])).e-t.V)}
@@ -3364,7 +3364,7 @@ function start(user){
     try{fs.enablePersistence({synchronizeTabs:true}).catch(function(){})}catch(e){}
     var au=firebase.auth(),started=false;
     au.onAuthStateChanged(function(u){
-      if(u){if(!started){started=true;start(u)}}
+      if(u){if(!started){started=true;try{window.lkCover&&window.lkCover(true)}catch(x){}start(u)}}
       else{$("lg").style.display="flex";lgb.disabled=false;lgb.textContent="Sign in with Google · تسجيل الدخول"}
     });
     au.getRedirectResult().catch(function(e){lgMsg("Sign-in failed: "+(e&&e.code||"error"))});
@@ -4110,7 +4110,9 @@ function lkSync(){try{var s=(RO.f||{}).lk,c=lkCfg(),rs=localStorage.getItem('lmd
   if(s&&(s.t||0)>((c&&c.t)||0)){if(s.off){if(c){lkSet(null);LK.on=false;var e=document.getElementById('lkov');if(e)e.style.display='none'}}
     else{var wasOn=!!c;lkSet({h:s.h,s:s.s,n:s.n,t:s.t,m:c?c.m:1,f:c?c.f:undefined});if(!wasOn&&!LK.on)lkShow()}return}
   if(c&&(!s||(c.t||0)>(s.t||0))){if(!c.t){c.t=Date.now();lkSet(c)}lkPush({h:c.h,s:c.s,n:c.n,t:c.t})}}catch(x){}}
-window.lkSync=lkSync;
+/* v232: Google sign-in is step one, the PIN is step two on every device. Right after sign-in the screen is covered until the app data says whether a PIN exists; then the PIN keypad shows (or the cover goes if there is no PIN). */
+function lkCover(on){var e=document.getElementById('lkcv');if(!on){if(e)e.style.display='none';return}if(lkCfg())return;if(!e){e=document.createElement('div');e.id='lkcv';e.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147482999;background:var(--bg,#fff);color:var(--tx,#111);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;font-size:15px';e.innerHTML='<div style="font-size:42px">🔒</div><div>Gangahoria</div>';document.body.appendChild(e)}e.style.display='flex'}
+window.lkCover=lkCover;window.lkSync=lkSync;
 /* v225: V exceptions. A person on this list is exempt from the new-joiner leave rule (1 leave day per 6 days worked). The other rules stay: max 5 V per period, 2 guards on V per shift. Seeded once for the replacement supervisor صبري كمال; edit from More > V exceptions. */
 function vxList(){return Object.keys((RO.f||{}).vxc||{})}
 function vxNm(id){var i=pinfo(id);return i?String(i[0][0]||''):id}
