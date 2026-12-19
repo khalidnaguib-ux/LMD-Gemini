@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v224</title>
+<title>Gangahoria v225</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -383,14 +383,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v224</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v225</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v224</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v225</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -451,7 +451,8 @@ function gbSync(){if(!ROK)return;var f=RO.f||{};
   if(!f.gb&&Object.keys(RO.c||{}).length)err('⚠ Roster names were not found in your data - do not change anything, tell Claude','#d64545',12000);
   G[0][1].forEach(function(q){if(q[3]=='m1')OWN=q[0]});
   if(f.mms0&&f.mms0.length){MMS.forEach(function(q,i){if(f.mms0[i])MMS[i]=f.mms0[i]})}
-  else if(MMS[0]&&MMS[0][0]){RO.f=Object.assign({},RO.f,{mms0:MMS.map(function(q){return q.slice()})});saveRO()}}
+  else if(MMS[0]&&MMS[0][0]){RO.f=Object.assign({},RO.f,{mms0:MMS.map(function(q){return q.slice()})});saveRO()}
+  setTimeout(function(){try{window.vxSeed&&window.vxSeed()}catch(e){}},1500)}
 function loadRO(){
   var col=DB.collection("data/users/"+UID);
   return col.doc("roster").get().then(function(s){
@@ -490,7 +491,8 @@ function jDay(id){var c=RO.c[id]||{},j=c.d||c.dc||"";if(j)return j;var D=days(),
 function jSet(id,d,auto){var c=Object.assign({},RO.c[id]||{});if(d){c.d=d;if(auto)c.da=1}else{delete c.d;delete c.da}RO.c=Object.assign({},RO.c);RO.c[id]=c;saveRO()}
 function jBef(id,k){var j=jDay(id);return!!j&&k<j}
 function jAtt(t){return(t.D||0)+(t.N||0)+(t.DS||0)+(t.Z||0)+(t.C||0)+(t.S||0)+(t.SM||0)}
-function jVok(id,k){var j=jDay(id);if(!j||j<=key(days()[0]))return"";var ab=0,vu=0,AT={D:1,N:1,DS:1,Z:1,C:1,S:1,SM:1};days().forEach(function(d){var q=key(d);if(q<j)return;var c=get(id,q);if(q<k&&AT[c])ab++;if(q!=k&&c=="V")vu++});return vu+1>Math.floor(ab/6)?"a new joiner earns 1 leave day per 6 days worked ("+ab+" worked before this day, "+vu+" leave already used)":""}
+function vxOk(id){return!!(((RO.f||{}).vxc||{})[id])}
+function jVok(id,k){if(vxOk(id))return"";var j=jDay(id);if(!j||j<=key(days()[0]))return"";var ab=0,vu=0,AT={D:1,N:1,DS:1,Z:1,C:1,S:1,SM:1};days().forEach(function(d){var q=key(d);if(q<j)return;var c=get(id,q);if(q<k&&AT[c])ab++;if(q!=k&&c=="V")vu++});return vu+1>Math.floor(ab/6)?"a new joiner earns 1 leave day per 6 days worked ("+ab+" worked before this day, "+vu+" leave already used)":""}
 function tot(id){var o={},j=jDay(id);K.forEach(function(k){o[k[0]]=0});days().forEach(function(d){var k=key(d);if(j&&k<j)return;var c=get(id,k);if(c&&o[c]!=null)o[c]++});return o}
 function load(){
   var my=++tk;ready=false;cells={};hist=[];updUndo();
@@ -3959,7 +3961,7 @@ function supRemind(sh){var e=emps().filter(function(x){return x.g==1&&x.s==sh})[
 function fzCan(p){return key(bizNow())>=p+'-25'}
 function fzOpen(p){p=p||pid();var on=((RO.f||{}).fz||{})[p],e=fzCan(p);sheet('<b>Freeze month · '+p+'</b><div class="lb" style="font-size:12px;margin-top:6px">'+(on?'This month is frozen: no code can be added, changed or cleared in it. Unfreeze only if you really need to correct something.':e?'You can freeze it now (from the 25th). Review Payroll and make the archive first. If a mark needs correcting later, unfreeze, fix it and freeze again.':'You can freeze a month from its 25th.')+'</div><div class="bar">'+(on?'<button data-a="fz0" data-p="'+p+'">🔓 Unfreeze</button>':'<button data-a="fz1" data-p="'+p+'"'+(e?'':' disabled style="opacity:.4"')+'>🔒 Freeze this month</button>')+'<button data-a="x">Close</button></div>')}
 function fzDue(){var b=bizNow(),d=b.getDate(),y=b.getFullYear(),m=b.getMonth()+1;if(d>=25){}else if(d<=3){m--;if(m<1){m=12;y--}}else return null;var p=y+'-'+pad(m);return((RO.f||{}).fz||{})[p]?null:p}
-function runQ(q){if(q=='hi'){hiOpen();return}if(q=='stl'){stlFix();return}if(q=='ac'){acOpen();return}if(q=='as'){asOpen();return}if(q=='sl'){slOpen();return}if(q=='ap'){apOpen();return}if(q=='w2copy'){w2Open();return}if(q=='fz'){fzOpen();return}if(q=='lk'){lkOpen();return}if(q=='cl'){clOpen();return}if(q=='cust'){custOpen();return}if(q=='restore'){if(ready)impA();return}if(q=='bk2'){bkWebOpen();return}var b=$(q);if(b)b.click()}
+function runQ(q){if(q=='hi'){hiOpen();return}if(q=='stl'){stlFix();return}if(q=='ac'){acOpen();return}if(q=='as'){asOpen();return}if(q=='sl'){slOpen();return}if(q=='ap'){apOpen();return}if(q=='w2copy'){w2Open();return}if(q=='fz'){fzOpen();return}if(q=='lk'){lkOpen();return}if(q=='vx'){vxOpen();return}if(q=='cl'){clOpen();return}if(q=='cust'){custOpen();return}if(q=='restore'){if(ready)impA();return}if(q=='bk2'){bkWebOpen();return}var b=$(q);if(b)b.click()}
 $('dash').addEventListener('click',function(e){
   var inf=e.target.closest('[data-info]');if(inf){inf.closest('.dcard').classList.toggle('hon');return}
   var nl=e.target.closest('[data-nl]');if(nl){nlOpen(nl.dataset.nl,nl.dataset.dk);return}
@@ -4094,9 +4096,20 @@ function lkSave(){var c=lkCfg(),n=($('lkn').value||'').trim(),r=($('lkc').value|
 function lkOff(){var c=lkCfg();if(!c)return;lkHash(($('lko').value||'').trim(),c.s).then(function(h){if(h!=c.h){err('Enter the current PIN first');return}var b=$('lkx');if(b&&!b.dataset.cf){b.dataset.cf='1';b.textContent='Tap again to turn off';setTimeout(function(){if(b){delete b.dataset.cf;b.textContent='Turn off'}},3500);return}lkSet(null);err('Lock is off','#2f9e5b',2500);lkOpen()})}
 window.lkBioOn=lkBioOn;window.lkBioOff=lkBioOff;window.lkOpen=lkOpen;window.lkSave=lkSave;window.lkLockNow=lkLockNow;window.lkOff=lkOff;
 if(lkCfg())lkShow();
+/* v225: V exceptions. A person on this list is exempt from the new-joiner leave rule (1 leave day per 6 days worked). The other rules stay: max 5 V per period, 2 guards on V per shift. Seeded once for the replacement supervisor صبري كمال; edit from More > V exceptions. */
+function vxList(){return Object.keys((RO.f||{}).vxc||{})}
+function vxNm(id){var i=pinfo(id);return i?String(i[0][0]||''):id}
+function vxSeed(){try{var f=RO.f||{};if(!ROK||f.vxs)return;var m=plist().filter(function(x){var n=normN(nm(x[0])||'');return n.indexOf('صبري')>=0&&n.indexOf('كمال')>=0});if(m.length!=1)return;var id=m[0][0][3],c=Object.assign({},f.vxc);c[id]=1;RO.f=Object.assign({},f,{vxc:c,vxs:1});saveRO()}catch(e){}}
+function vxOpen(){var L=vxList(),opts=plist().map(function(x){return[x[0][3],nm(x[0])]}),S='width:100%;padding:10px;margin:6px 0;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px;box-sizing:border-box';
+  sheet('<b>🏖 V exceptions</b><div class="lb" style="font-size:12px;margin:6px 0">People listed here can be given V (leave) even when the new-joiner rule says they have not earned it yet (1 leave day per 6 days worked). The other limits stay: at most 5 V in a period, and at most 2 guards on V in the same shift.</div>'
+   +(L.length?L.map(function(id){return'<div class="rr"><span dir="auto">'+esc(vxNm(id))+'</span><button onclick="vxDel(\''+esc(id)+'\')" style="padding:4px 10px">✕</button></div>'}).join(''):'<div class="lb" style="padding:6px 0">No exceptions yet.</div>')
+   +'<select id="vxs" style="'+S+'">'+opts.filter(function(o){return L.indexOf(o[0])<0}).map(function(o){return'<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>'}).join('')+'</select><div class="bar"><button onclick="vxAdd()">Allow V exception</button><button data-a="x">Close</button></div>')}
+function vxAdd(){var v=($('vxs')||{}).value;if(!v)return;var c=Object.assign({},(RO.f||{}).vxc);c[v]=1;RO.f=Object.assign({},RO.f,{vxc:c});saveRO();try{render();dashRender()}catch(e){}err('Exception saved','#2f9e5b',2200);vxOpen()}
+function vxDel(id){var c=Object.assign({},(RO.f||{}).vxc);delete c[id];RO.f=Object.assign({},RO.f,{vxc:c});saveRO();try{render();dashRender()}catch(e){}vxOpen()}
+window.vxAdd=vxAdd;window.vxDel=vxDel;window.vxSeed=vxSeed;
 /* ---------- Reports / More pages ---------- */
 var PR=[['pd','📄','Month PDF','#e11d48'],['p2','⏱','Overtime PDF','#f59e0b'],['mm','📊','LMD Monthly','#2563eb'],['ac','📒','ASSC month check','#0d9488'],['as','📋','ASSC sheet','#d97706'],['sl','📦','Month seal','#9333ea'],['ap','🗄','Archive profile','#0ea5e9'],['xl','📗','Excel','#16a34a'],['fu','📈','Follow-up','#7c3aed'],['tr','📋','Track forms','#0891b2'],['al','🗓','Landmark archive','#4f46e5'],['ar','🔒','Archive','#64748b']];
-var PM=[['rp','📥','Shift report','#2563eb'],['py','💰','Payroll','#059669'],['fx','🗂','Create form','#7c3aed'],['nm','👥','Names','#0891b2'],['cb','🪪','Contacts','#16a34a'],['bk','⬇️','Backup','#2563eb'],['bk2','📦','Backup for LMD web / web2','#0ea5e9'],['restore','♻️','Restore','#e11d48'],['hi','📥','Import history','#0d9488'],['w2copy','🪪','Copy ID scans from LMD web2','#4f46e5'],['fz','🔒','Freeze month','#b45309'],['lk','🔐','App lock (PIN)','#475569'],['cl','🕘','Change log','#0891b2'],['hs','📲','Home Screen','#64748b']];
+var PM=[['rp','📥','Shift report','#2563eb'],['py','💰','Payroll','#059669'],['fx','🗂','Create form','#7c3aed'],['nm','👥','Names','#0891b2'],['cb','🪪','Contacts','#16a34a'],['bk','⬇️','Backup','#2563eb'],['bk2','📦','Backup for LMD web / web2','#0ea5e9'],['restore','♻️','Restore','#e11d48'],['hi','📥','Import history','#0d9488'],['w2copy','🪪','Copy ID scans from LMD web2','#4f46e5'],['fz','🔒','Freeze month','#b45309'],['lk','🔐','App lock (PIN)','#475569'],['vx','🏖','V exceptions','#0d9488'],['cl','🕘','Change log','#0891b2'],['hs','📲','Home Screen','#64748b']];
 function tiles(a){return '<div class="tiles">'+a.map(function(x){return '<button data-q="'+x[0]+'" style="--tc:'+x[3]+'"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('')+'</div>'}
 $('pgr').innerHTML='<h2>Reports</h2><p class="lb">PDFs, Excel and archives for the period shown above.</p>'+tiles(PR);
 $('pgm').innerHTML='<h2>More</h2><p class="lb">Shift tools, names, contacts and your backups.</p>'+tiles(PM);
