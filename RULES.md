@@ -154,3 +154,4 @@ v225: V exceptions (RO.f.vxc): listed people skip the new-joiner leave rule (jVo
 - v226: LMS renamed to Mosque (المسجد) in screens, reports, PDFs and help texts; the store point (مخزن LMS) keeps its name and still defaults to 1 on D and 2 on N (tmN). Calculations unchanged.
 - v227: v226 rolled back (LMS stays in every label and report). Only the security point 'LMS' in the points list (البوابه الرئيسيه, الإداري, ميديكوم, ... توليب) is now 'المسجد'. مخزن LMS is unchanged: still picked in its own selects (1 D / 2 N default), and bot posts for it still map to the store.
 - v228: the old post 'ال ام اس' is gone: custom points and bot posts named ال ام اس now read as المسجد. The bot worker (lmd-tamam) got the same change (POSTS list) and must be pasted into Cloudflare by the owner. مخزن LMS unchanged.
+- v229: pinch-zoom inside the ASSC sheet preview only (two fingers zoom, one finger drags, double-tap resets). Exports unchanged.
