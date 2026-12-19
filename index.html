@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v225</title>
+<title>Gangahoria v226</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -383,14 +383,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v225</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v226</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v225</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v226</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -1526,10 +1526,10 @@ function tmDraw(){
         else tf(i==1?'دراجة بخارية':'مرايا عاكسة',ex,ey+1,18,'center',cols[4]-10)}}
     y+=nr*RH+26;
     if(sp.store.length){
-      lg(TMS,ox+8,y,170,62);tx('مخازن (LMS) بمشروع شمال الرحاب Stei8ht',R-12,y+34,21,'right',pw-200);
+      lg(TMS,ox+8,y,170,62);tx('المسجد بمشروع شمال الرحاب Stei8ht',R-12,y+34,21,'right',pw-200);
       y+=74;var cs=[50,105,255,135],cxs=[],b=R;cs.forEach(function(w){b-=w;cxs.push(b)});
       ['م','الوظيفة','الاسم','نقطة التامين'].forEach(function(t,k){bx(cxs[k],y,cs[k],36,'#eeeeee');tx(t,cxs[k]+cs[k]/2,y+19,19,'center',cs[k]-8)});y+=36;
-      sp.store.forEach(function(e,j){[ad(j+1),'فرد امن',ppNm(e.n,4),'مخزن (LMS)'].forEach(function(t,k){bx(cxs[k],y,cs[k],RH);tf(t,cxs[k]+cs[k]/2,y+RH/2+1,k==2?20:19,'center',cs[k]-10,k==2?'bold':'normal')});y+=RH});
+      sp.store.forEach(function(e,j){[ad(j+1),'فرد امن',ppNm(e.n,4),'المسجد'].forEach(function(t,k){bx(cxs[k],y,cs[k],RH);tf(t,cxs[k]+cs[k]/2,y+RH/2+1,k==2?20:19,'center',cs[k]-10,k==2?'bold':'normal')});y+=RH});
       y+=22}
     var mx=ox+pw/2+60,mn=C.off.length?ppNm(C.off[0].n):'';
     tx('مدير الوردية '+(s=='d'?'النهارية':'الليلية'),mx,y+14,22,'center');
@@ -1979,7 +1979,7 @@ function mmDraw2(R){
   function bx(a,b,w,h,f){if(f){x.fillStyle=f;x.fillRect(a,b,w,h)}x.strokeStyle=BK;x.lineWidth=1.3;x.strokeRect(a,b,w,h)}
   var HB='#9cc3e6',from=mmCfg().from||'',rows=R.rows.filter(function(r){return!from||r.k>=from});
   if(TMS.complete&&TMS.naturalWidth){var k=Math.min(240/TMS.naturalWidth,90/TMS.naturalHeight);x.drawImage(TMS,(W-TMS.naturalWidth*k)/2,40,TMS.naturalWidth*k,TMS.naturalHeight*k)}
-  var tt='يوميه تمام الشركة الأفريقية للأمن والحراسه عن شهر '+MMN[R.m]+' '+ad(R.y)+' لمخزن لشركة LMS';tx(tt,W/2,172,24,'center',W-80);
+  var tt='يوميه تمام الشركة الأفريقية للأمن والحراسه عن شهر '+MMN[R.m]+' '+ad(R.y)+' للمسجد';tx(tt,W/2,172,24,'center',W-80);
   var cw=[70,130,190,110,110,110],tw=0;cw.forEach(function(w){tw+=w});var RT=(W+tw)/2,cx=[],a=RT;cw.forEach(function(w){a-=w;cx.push(a)});
   var y0=210,hh=34,n=rows.length,RH=Math.min(34,Math.floor(900/Math.max(n,1)));
   function hc(i,j,r,h,t){var l=cx[j],w=cx[i]+cw[i]-cx[j];bx(l,y0+r*hh,w,h*hh,HB);tx(t,l+w/2,y0+r*hh+h*hh/2+1,19,'center',w-6)}
@@ -1999,13 +1999,13 @@ function mmNav(d){MM.m+=d;if(MM.m<0){MM.m=11;MM.y--}if(MM.m>11){MM.m=0;MM.y++}mm
 function mmShow(){var c=mmCfg();
   sheet('<b>LMD monthly statement</b><div class="bar" style="margin-top:8px"><button onclick="mmNav(-1)">‹</button><b style="flex:1;text-align:center">'+MMN[MM.m]+' '+MM.y+'</b><button onclick="mmNav(1)">›</button></div>'
    +'<div class="lb" style="font-size:12px;margin-top:6px">Calendar month (1st to last day), built from the real attendance with the same rules as the roll-call.</div>'
-   +'<div class="rr"><span>LMS store - day فرد</span><input type="number" min="0" max="5" id="mld" value="'+tmN('d')+'" style="width:56px" onchange="mmLms()"></div>'
-   +'<div class="rr"><span>LMS store - night فرد</span><input type="number" min="0" max="5" id="mln" value="'+tmN('n')+'" style="width:56px" onchange="mmLms()"></div>'
-   +'<div class="lb" style="font-size:12px;margin-top:8px">Signers (change when a manager changes; applies from this month on). The first signs the LMS sheet.</div>'+mmSg().map(function(q,j){return'<div class="rr" style="gap:6px"><input id="mn'+j+'" dir="auto" value="'+esc(q[0])+'" style="flex:1;min-width:0" onchange="mmSgSet()"><input id="mt'+j+'" dir="auto" value="'+esc(q[1])+'" style="flex:1;min-width:0" onchange="mmSgSet()"></div>'}).join('')
+   +'<div class="rr"><span>Mosque (المسجد) - day فرد</span><input type="number" min="0" max="5" id="mld" value="'+tmN('d')+'" style="width:56px" onchange="mmLms()"></div>'
+   +'<div class="rr"><span>Mosque (المسجد) - night فرد</span><input type="number" min="0" max="5" id="mln" value="'+tmN('n')+'" style="width:56px" onchange="mmLms()"></div>'
+   +'<div class="lb" style="font-size:12px;margin-top:8px">Signers (change when a manager changes; applies from this month on). The first signs the Mosque sheet.</div>'+mmSg().map(function(q,j){return'<div class="rr" style="gap:6px"><input id="mn'+j+'" dir="auto" value="'+esc(q[0])+'" style="flex:1;min-width:0" onchange="mmSgSet()"><input id="mt'+j+'" dir="auto" value="'+esc(q[1])+'" style="flex:1;min-width:0" onchange="mmSgSet()"></div>'}).join('')
    +mmSigUi()
    +'<div style="margin-top:8px;font-size:13px" dir="rtl">ملاحظات (تظهر أسفل جدول LMD - اتركها فارغة إن لم توجد):</div><textarea id="mpn" rows="3" dir="auto" style="width:100%;box-sizing:border-box" oninput="mmPen()">'+esc(c.pen||'')+'</textarea>'
-   +'<div style="margin-top:8px;font-size:13px" dir="rtl">ملاحظات (تظهر أسفل جدول LMS - اتركها فارغة إن لم توجد):</div><textarea id="mpn2" rows="3" dir="auto" style="width:100%;box-sizing:border-box" oninput="mmPen2()">'+esc(c.pen2||'')+'</textarea>'
-   +'<div class="bar"><button onclick="mmEdit(\'ov\')">✏️ Edit guard numbers'+(Object.keys(c.ov||{}).length?' ('+Object.keys(c.ov).length+')':'')+'</button></div><div class="bar"><button onclick="mmEdit(\'sv\')">✏️ Edit LMS numbers'+(Object.keys(c.sv||{}).length?' ('+Object.keys(c.sv).length+')':'')+'</button></div><div class="bar"><button onclick="mmPdf()">⬇ PDF (A3 + A4)</button></div><div id="mmp" style="margin-top:8px">Loading…</div><div class="bar"><button data-a="x">Close</button></div>');
+   +'<div style="margin-top:8px;font-size:13px" dir="rtl">ملاحظات (تظهر أسفل جدول المسجد - اتركها فارغة إن لم توجد):</div><textarea id="mpn2" rows="3" dir="auto" style="width:100%;box-sizing:border-box" oninput="mmPen2()">'+esc(c.pen2||'')+'</textarea>'
+   +'<div class="bar"><button onclick="mmEdit(\'ov\')">✏️ Edit guard numbers'+(Object.keys(c.ov||{}).length?' ('+Object.keys(c.ov).length+')':'')+'</button></div><div class="bar"><button onclick="mmEdit(\'sv\')">✏️ Edit Mosque numbers'+(Object.keys(c.sv||{}).length?' ('+Object.keys(c.sv).length+')':'')+'</button></div><div class="bar"><button onclick="mmPdf()">⬇ PDF (A3 + A4)</button></div><div id="mmp" style="margin-top:8px">Loading…</div><div class="bar"><button data-a="x">Close</button></div>');
   mmRefresh()}
 function mmRefresh(){mmSigPre().then(function(){return mmCalc()}).then(function(r){MM.res=r;var e=$('mmp');if(!e)return;e.innerHTML='<img style="width:100%;border:1px solid #888;background:#fff" src="'+mmDraw1(r).toDataURL('image/jpeg',0.8)+'"><img style="width:100%;border:1px solid #888;background:#fff;margin-top:8px" src="'+mmDraw2(r).toDataURL('image/jpeg',0.8)+'">'})}
 function mmOv(w,k,sd,el){var o=Object.assign({},mmCfg()[w]||{}),v=el.value,mx=w=='sv'?5:10,u={};if(v===''||isNaN(+v))delete o[k+'_'+sd];else o[k+'_'+sd]=Math.max(0,Math.min(mx,Math.round(+v)));u[w]=o;mmSet(u);el.style.background=(k+'_'+sd) in o?'#ffedd5':''}
@@ -2027,7 +2027,7 @@ function adAdd(){var mk=mmK(),a=$('adA').value,b=$('adB').value||a,d=Math.max(0,
   var L=(mmCfg().add||[]).slice();L.push({a:a,b:b,d:d,n:n,t:t});mmSet({add:L});if(slSealed())return;mmCalc().then(function(r){MM.res=r;mmEdit('ov')})}
 function adDel(i){var L=(mmCfg().add||[]).slice();L.splice(i,1);mmSet({add:L});if(slSealed())return;mmCalc().then(function(r){MM.res=r;mmEdit('ov')})}
 function mmEdit(w){var R=MM.res;if(!R){err('Wait for the statement to load');return}w=w||'ov';var sv=w=='sv',o=mmCfg()[w]||{};
-  var h=(sv?'':adUi())+'<b>'+(sv?'Edit LMS numbers':'Edit guard numbers')+' · '+MMN[MM.m]+' '+MM.y+'</b><div class="lb" style="font-size:12px;margin:4px 0">'+(sv?'LMS store guards (فرد), 0 to 5. ':'Guards (فرد) on the ground, 0 to 10. ')+'Type a number; it is saved at once and the totals and the PDF follow. Orange = your number. ↺ puts back the calculated one. Each month has its own list.</div>'
+  var h=(sv?'':adUi())+'<b>'+(sv?'Edit Mosque numbers':'Edit guard numbers')+' · '+MMN[MM.m]+' '+MM.y+'</b><div class="lb" style="font-size:12px;margin:4px 0">'+(sv?'Mosque guards (فرد), 0 to 5. ':'Guards (فرد) on the ground, 0 to 10. ')+'Type a number; it is saved at once and the totals and the PDF follow. Orange = your number. ↺ puts back the calculated one. Each month has its own list.</div>'
    +'<div class="rr" style="font-weight:bold"><span style="flex:1">Date</span><span style="width:64px;text-align:center">☀️ Day</span><span style="width:64px;text-align:center">🌙 Night</span><span style="width:32px"></span></div>';
   R.rows.forEach(function(r){var inp=function(sd){var q=r.s[sd],e=(r.k+'_'+sd) in o,v=sv?q.st:q.base,c=sv?q.calcSt:q.calc;return '<input type="number" inputmode="numeric" min="0" max="'+(sv?5:10)+'" style="width:56px;text-align:center'+(e?';background:#ffedd5':'')+'" value="'+((q.has||e)?v:'')+'" placeholder="'+c+'" onchange="mmOv(\''+w+'\',\''+r.k+'\',\''+sd+'\',this)">'};
     h+='<div class="rr"><span style="flex:1">'+r.d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})+(!sv&&(r.s.d.add||r.s.n.add)?' <b style="color:#2563eb;font-size:11px">+'+(r.s.d.add||0)+'/+'+(r.s.n.add||0)+'</b>':'')+'</span>'+inp('d')+inp('n')+'<button style="width:32px" onclick="mmOvRs(\''+w+'\',\''+r.k+'\')">↺</button></div>'});
@@ -2053,11 +2053,11 @@ function slShow(){var y=MM.y,m=MM.m;sheet('<b>📦 Month seal</b><div class="bar
   mmCalc().then(function(R){if(MM.y!=y||MM.m!=m)return;MM.res=R;var e=$('slb');if(e)e.innerHTML=slHtml(R)})}
 function slHtml(R){var f=RO.f||{},mk=mmK(),S=(f.seal||{})[mk],N=(f.sealN||{})[mk]||{},t=slTot(R),end=new Date(R.y,R.m+1,0,23,59,59),bk=f.lastBk?new Date(f.lastBk):null,
   row=function(l,a){return '<div class="rr"><span>'+l+'</span><span>☀️ '+a[0]+' · 🌙 '+a[1]+'</span></div>'},
-  h='<div class="lb dhelp" style="font-size:12px">At the end of the month: check the numbers (LMD Monthly, LMS, ASSC month check), save the LMD Monthly PDF, fill the sent date and a note about why numbers differ (for example: LMS was counted after the month started), then tap Seal. Sealing keeps a copy of the numbers exactly as sent and locks the numbers and notes of that month. If anything changes after sealing you will see how many days changed. Unseal only if you really must change something.</div>';
+  h='<div class="lb dhelp" style="font-size:12px">At the end of the month: check the numbers (LMD Monthly, Mosque, ASSC month check), save the LMD Monthly PDF, fill the sent date and a note about why numbers differ (for example: Mosque was counted after the month started), then tap Seal. Sealing keeps a copy of the numbers exactly as sent and locks the numbers and notes of that month. If anything changes after sealing you will see how many days changed. Unseal only if you really must change something.</div>';
   h+=S?'<div class="di aw" style="display:block;background:#dcfce7;color:#14532d">🔒 Sealed on '+new Date(S.at).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+'</div>':'<div class="lb" style="margin:6px 0">Not sealed yet</div>';
   if(S){var ch=0,mp={};S.rows.forEach(function(q){mp[q[0]]=q});R.rows.forEach(function(r){if(!r.has)return;var q=mp[r.k];if(!q||q[1]!=r.s.d.land||q[2]!=r.s.n.land||q[5]!=r.s.d.st||q[6]!=r.s.n.st)ch++});
     h+='<div class="lb" style="margin:6px 0;'+(ch?'color:#c2410c;font-weight:bold':'')+'">'+(ch?'⚠ '+ch+' day(s) differ from the sealed copy':'✓ Same as the sealed copy')+'</div>'}
-  h+=row('LMD guards (as sent)',t.ld)+row('LMD guards (as calculated)',t.cl)+row('LMS store guards',t.st)+row('ASSC daily reports',t.as)+(t.ad[0]||t.ad[1]?row('↳ added by LMD (inside as sent)',t.ad):'')+row('Deficit (LMD)',t.df)+'<div class="lb" style="margin-top:4px">'+t.n+' day(s) with attendance'+(function(){var n=Object.keys(f.frz||{}).filter(function(q){return q.slice(0,7)==mk}).length;return n?' · 🔒 '+n+' shift(s) counted from sent reports':''})()+'</div>';
+  h+=row('LMD guards (as sent)',t.ld)+row('LMD guards (as calculated)',t.cl)+row('Mosque guards',t.st)+row('ASSC daily reports',t.as)+(t.ad[0]||t.ad[1]?row('↳ added by LMD (inside as sent)',t.ad):'')+row('Deficit (LMD)',t.df)+'<div class="lb" style="margin-top:4px">'+t.n+' day(s) with attendance'+(function(){var n=Object.keys(f.frz||{}).filter(function(q){return q.slice(0,7)==mk}).length;return n?' · 🔒 '+n+' shift(s) counted from sent reports':''})()+'</div>';
   h+='<div style="margin-top:10px;font-weight:bold">Month-end check</div>'
    +'<div class="rr"><span>LMD Monthly PDF saved</span><b>'+(((f.mmd||{})[mk])?'✓':'○')+'</b></div>'
    +'<div class="rr"><span>Backup after the month ended</span><b>'+(bk&&bk>=end?'✓':'○')+'</b></div>'
@@ -2078,7 +2078,7 @@ function apLbl(){return 'May '+AP.y+' – April '+(AP.y+1)}
 function apOpen(){if(!AP.y)AP.y=apCy();apShow()}
 function apNav(d){AP.y+=d;apShow()}
 function apMs(){var a=[];for(var i=0;i<12;i++){var m=(4+i)%12;a.push([m,AP.y+(4+i>=12?1:0)])}return a}
-function apShow(){var f=RO.f||{},sl=f.seal||{},h='<b>🗄 Archive profile</b><div class="lb" style="font-size:12px;margin:6px 0">Contract year: May to April. The client (LMD and LMS) is kept by calendar month, 1st to the end of the month. ASSC is kept by pay period, 26th to 25th, under ASSC periods. Tap a month to open its page. Guard history shows one person\'s days per pay period. Send a copy shares a short text of what you are looking at through the phone share sheet. This page only reads; it never changes data.</div>'
+function apShow(){var f=RO.f||{},sl=f.seal||{},h='<b>🗄 Archive profile</b><div class="lb" style="font-size:12px;margin:6px 0">Contract year: May to April. The client (LMD and Mosque) is kept by calendar month, 1st to the end of the month. ASSC is kept by pay period, 26th to 25th, under ASSC periods. Tap a month to open its page. Guard history shows one person\'s days per pay period. Send a copy shares a short text of what you are looking at through the phone share sheet. This page only reads; it never changes data.</div>'
   +'<div class="bar"><button onclick="apNav(-1)">‹</button><b style="flex:1;text-align:center">'+apLbl()+'</b><button onclick="apNav(1)">›</button></div>';
   apMs().forEach(function(q){var m=q[0],yr=q[1],S=sl[yr+'-'+pad(m+1)],t=null;if(S){t=[0,0];S.rows.forEach(function(r){t[0]+=r[1];t[1]+=r[2]})}
     h+='<div class="rr" style="cursor:pointer" onclick="apMonth('+m+','+yr+')"><span>'+(S?'🔒 ':'○ ')+apMon(m)+' '+yr+'</span><span>'+(S?'☀️ '+t[0]+' · 🌙 '+t[1]:'not sealed')+'</span></div>'});
@@ -2086,13 +2086,13 @@ function apShow(){var f=RO.f||{},sl=f.seal||{},h='<b>🗄 Archive profile</b><di
   sheet(h)}
 function apMonthText(m,yr){var f=RO.f||{},k=yr+'-'+pad(m+1),S=(f.seal||{})[k],N=(f.sealN||{})[k]||{};if(!S)return apMon(m)+' '+yr+': not sealed';
   var t=[0,0,0,0,0,0];S.rows.forEach(function(q){t[0]+=q[1];t[1]+=q[2];t[2]+=q[3];t[3]+=q[4];t[4]+=q[5];t[5]+=q[6]});
-  return apMon(m)+' '+yr+' (sealed '+new Date(S.at).toLocaleDateString('en-GB')+')\nLMD guards as sent: Day '+t[0]+' · Night '+t[1]+'\nLMD guards as calculated: Day '+t[2]+' · Night '+t[3]+'\nLMS: Day '+t[4]+' · Night '+t[5]+'\nSent on: '+(N.d||'—')+(N.h?' ('+N.h+')':'')+(N.n?'\nNotes: '+N.n:'')}
+  return apMon(m)+' '+yr+' (sealed '+new Date(S.at).toLocaleDateString('en-GB')+')\nLMD guards as sent: Day '+t[0]+' · Night '+t[1]+'\nLMD guards as calculated: Day '+t[2]+' · Night '+t[3]+'\nMosque: Day '+t[4]+' · Night '+t[5]+'\nSent on: '+(N.d||'—')+(N.h?' ('+N.h+')':'')+(N.n?'\nNotes: '+N.n:'')}
 function apMonth(m,yr){AP.t=apMonthText(m,yr);var f=RO.f||{},k=yr+'-'+pad(m+1),S=(f.seal||{})[k],N=(f.sealN||{})[k]||{},h='<b>🗄 '+apMon(m)+' '+yr+'</b>';
   if(!S){h+='<div class="rr"><span>Not sealed yet</span><span>○</span></div><div class="bar"><button onclick="apShow()">‹ Back</button><button onclick="MM.y='+yr+';MM.m='+m+';slShow()">📦 Open Month seal</button></div>';sheet(h);return}
   var t=[0,0,0,0,0,0],days=0;S.rows.forEach(function(q){days++;for(var i=0;i<6;i++)t[i]+=q[i+1]});
   var row=function(l,a,b){return '<div class="rr"><span>'+l+'</span><span>☀️ '+a+' · 🌙 '+b+'</span></div>'};
   h+='<div class="di aw" style="display:block;background:#dcfce7;color:#14532d;margin-top:8px">🔒 Sealed on '+new Date(S.at).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+'</div>'
-   +row('LMD guards (as sent)',t[0],t[1])+row('LMD guards (as calculated)',t[2],t[3])+row('LMS store guards',t[4],t[5])
+   +row('LMD guards (as sent)',t[0],t[1])+row('LMD guards (as calculated)',t[2],t[3])+row('Mosque guards',t[4],t[5])
    +'<div class="lb" style="margin-top:4px">'+days+' day(s) with attendance</div>'
    +'<div class="rr"><span>Sent to LMD on</span><b>'+esc(N.d||'—')+'</b></div>'+(N.h?'<div class="rr"><span>How</span><b>'+esc(N.h)+'</b></div>':'')
    +'<div class="rr"><span>LMD Monthly PDF saved</span><b>'+(((f.mmd||{})[k])?'✓':'○')+'</b></div>'
@@ -2123,12 +2123,12 @@ function apG(id){AP.g=id;var i=pinfo(id),nmx=i?i[0][0]:'';sheet('<b>👤 '+esc(n
 function acRow(r,sd){var q=r.s[sd];var g=q.land-(q.add||0);return[q.asc,g,q.st,q.asc-g-q.st]}
 function acTot(R){var t={d:[0,0,0,0],n:[0,0,0,0]};R.rows.forEach(function(r){if(!r.has)return;['d','n'].forEach(function(sd){acRow(r,sd).forEach(function(v,i){t[sd][i]+=v})})});return t}
 function acHtml(R){var t=acTot(R),th='border-bottom:1px solid #8886;padding:4px 2px',h='<table style="width:100%;border-collapse:collapse;font-size:12px;text-align:center"><tr><th></th><th colspan="4">☀️ Day</th><th colspan="4">🌙 Night</th></tr><tr class="lb"><th style="'+th+'">Date</th>';
-  for(var j=0;j<2;j++)h+=['ASSC','LMD','LMS','Δ'].map(function(x){return '<th style="'+th+'">'+x+'</th>'}).join('');h+='</tr>';
+  for(var j=0;j<2;j++)h+=['ASSC','LMD','Mosque','Δ'].map(function(x){return '<th style="'+th+'">'+x+'</th>'}).join('');h+='</tr>';
   R.rows.forEach(function(r,i){var a=r.has?acRow(r,'d'):null,b=r.has?acRow(r,'n'):null,bad=a&&(a[3]||b[3]);
     h+='<tr onclick="acDay('+(i+1)+')" style="cursor:pointer'+(bad?';background:#ffedd5;color:#111':'')+'"><td style="'+th+';text-align:left">'+r.d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})+'</td>';
     [a,b].forEach(function(q){for(var k=0;k<4;k++)h+='<td style="'+th+(k==3&&q&&q[3]?';font-weight:bold;color:#c2410c':'')+'">'+(q?q[k]:'')+'</td>'});h+='</tr>'});
   h+='<tr style="font-weight:bold"><td style="padding:6px 2px;text-align:left">Total</td>';[t.d,t.n].forEach(function(q){q.forEach(function(v){h+='<td style="padding:6px 2px">'+v+'</td>'})});
-  return h+'</tr></table><div class="lb" style="font-size:12px;margin-top:8px">ASSC = guards (فرد) in the daily report sent to ASSC. LMD + LMS should equal ASSC. Δ = ASSC − (LMD + LMS). Orange days need a look: tap a day to open its report.</div>'}
+  return h+'</tr></table><div class="lb" style="font-size:12px;margin-top:8px">ASSC = guards (فرد) in the daily report sent to ASSC. LMD + Mosque should equal ASSC. Δ = ASSC − (LMD + Mosque). Orange days need a look: tap a day to open its report.</div>'}
 /* v188: ASSC sheet - the month shown in ASSC's own symbols and colours (view, PDF, picture, data). It only reads Gemini's data; nothing is written back. */
 var AS={y:0,m:0,R:null,cv:null},
   ASM={D:'D',N:'D',DS:'D',V:'X',C:'V',SM:'X',VDS:'X',CG:'D',Z:'Z',A:'A',S:'V'},/* Gemini status -> ASSC symbol (S = medical, paid 100% = ASSC V) */
@@ -2434,19 +2434,19 @@ function acDay(n){RCD=new Date(MM.y,MM.m,n);RCM='b';RCF='p';window.RCPRE={};RC=n
 function acDraw(R){var W=1000,H=1414,FN='Tahoma, Arial, sans-serif',cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;var x=cv.getContext('2d');x.scale(2,2);x.fillStyle='#fff';x.fillRect(0,0,W,H);
   function tx(t,cx,cy,sz,fw){x.font=(fw||'bold')+' '+sz+'px '+FN;x.direction='rtl';x.fillStyle='#111';x.textAlign='center';x.textBaseline='middle';x.fillText(String(t),cx,cy)}
   function bx(a,b,w,h,f){if(f){x.fillStyle=f;x.fillRect(a,b,w,h)}x.strokeStyle='#111';x.lineWidth=1.2;x.strokeRect(a,b,w,h)}
-  tx('مطابقة تقرير ASSC مع LMD و LMS - '+MMN[R.m]+' '+ad(R.y),W/2,50,28);
+  tx('مطابقة تقرير ASSC مع LMD و المسجد - '+MMN[R.m]+' '+ad(R.y),W/2,50,28);
   var cw=[150,86,86,86,86,86,86,86,86],cx=[],a=(W-cw.reduce(function(p,q){return p+q},0))/2;cw.forEach(function(w){cx.push(a);a+=w});
   var y0=90,hh=34,n=R.rows.length,RH=Math.min(36,Math.floor((H-y0-2*hh-120)/(n+1)));
   var HB='#9cc3e6';bx(cx[0],y0,cw[0],2*hh,HB);tx('التاريخ',cx[0]+cw[0]/2,y0+hh,17);
   bx(cx[1],y0,cw[1]*4,hh,HB);tx('نهاري',cx[1]+cw[1]*2,y0+hh/2,17);bx(cx[5],y0,cw[5]*4,hh,HB);tx('ليلي',cx[5]+cw[5]*2,y0+hh/2,17);
-  for(var j=0;j<8;j++){bx(cx[1+j],y0+hh,cw[1+j],hh,HB);tx(['ASSC','LMD','LMS','الفرق'][j%4],cx[1+j]+cw[1+j]/2,y0+hh*1.5,15)}
+  for(var j=0;j<8;j++){bx(cx[1+j],y0+hh,cw[1+j],hh,HB);tx(['ASSC','LMD','المسجد','الفرق'][j%4],cx[1+j]+cw[1+j]/2,y0+hh*1.5,15)}
   var t=acTot(R);
   R.rows.forEach(function(r,i){var yy=y0+2*hh+i*RH,a=r.has?acRow(r,'d'):null,b=r.has?acRow(r,'n'):null,bad=a&&(a[3]||b[3]);
     bx(cx[0],yy,cw[0],RH,bad?'#ffedd5':null);tx(ad(r.d.getDate())+' '+PPD[r.d.getDay()],cx[0]+cw[0]/2,yy+RH/2+1,17);
     [a,b].forEach(function(q,g){for(var k=0;k<4;k++){var c=1+g*4+k;bx(cx[c],yy,cw[c],RH,bad?'#ffedd5':null);if(q)tx(ad(q[k]),cx[c]+cw[c]/2,yy+RH/2+1,18)}})});
   var ty=y0+2*hh+n*RH;bx(cx[0],ty,cw[0],RH+4,'#eee');tx('الإجمالى',cx[0]+cw[0]/2,ty+RH/2+3,18);
   [t.d,t.n].forEach(function(q,g){q.forEach(function(v,k){var c=1+g*4+k;bx(cx[c],ty,cw[c],RH+4,'#eee');tx(ad(v),cx[c]+cw[c]/2,ty+RH/2+3,18)})});
-  tx('ASSC = LMD + LMS  ·  الفرق = ASSC − (LMD + LMS)',W/2,ty+RH+50,17,'normal');return cv}
+  tx('ASSC = LMD + المسجد  ·  الفرق = ASSC − (LMD + المسجد)',W/2,ty+RH+50,17,'normal');return cv}
 function acPdf(){var R=MM.res;if(!R||!window.jspdf){err('PDF is not available yet');return}
   var doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});doc.addImage(acDraw(R).toDataURL('image/jpeg',0.93),'JPEG',0,0,210,297);
   DL.save({filename:'assc-check-'+mmK()+'.pdf',data:doc.output('blob')}).then(function(){err('PDF saved','#2f9e5b',2500)},function(e){if(!e||e.code!='declined')err('Could not save the PDF')})}
@@ -3615,10 +3615,10 @@ var SSH=null;window.ssShare=function(w){var N=SSH?shOf(SSH):ssNow(),f=SSB[w];if(
   if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(function(){ssSet(N.k,{s:1});err('Sent ✓','#2f9e5b',2000);dashRender()},function(){})}
   else err('Sharing is not available here - use Roll-call > Save image','#d2691e',4500)};
 window.ssMark=function(){var N=SSH?shOf(SSH):ssNow(),ss=((RO.f||{}).ss||{})[N.k]||{};if(ss.s&&((RO.f||{}).frz||{})[N.dk+'_'+N.sk]&&!confirm('Reopen this day? The counted numbers of the sent report will be released and counted again when you mark it sent.'))return;ssSet(N.k,{s:ss.s?0:1});$('sh').style.display='none';dashRender()};
-function frzLine(k){var z=((RO.f||{}).frz||{})[k];return z?'<div class="lb" style="margin-top:6px">🔒 Counted from this sent report: LMD '+z[0]+' · LMS '+z[1]+'</div>':''}
+function frzLine(k){var z=((RO.f||{}).frz||{})[k];return z?'<div class="lb" style="margin-top:6px">🔒 Counted from this sent report: LMD '+z[0]+' · Mosque '+z[1]+'</div>':''}
 function ssSend(sh){
   var N=sh?shOf(sh):ssNow();
-  sheet('<b>Send to ASSC</b><div class="lb" style="margin:6px 0">'+(N.sh=='D'?'Day':'Night')+' shift · '+N.dk+' · original paper</div><div class="bar"><button id="ssi" disabled onclick="ssShare(\'img\')">Preparing…</button></div><div class="bar"><button id="ssp" disabled onclick="ssShare(\'pdf\')">Preparing…</button></div><div class="bar"><button onclick="ssMark()">Mark as sent / not sent</button><button data-a="x">Close</button></div><div class="lb" style="font-size:12px">Pick WhatsApp in the share sheet, then choose the chat.</div>'+'<div class="lb dhelp" style="font-size:12px;margin-top:6px">From 1 Dec 2026, when you mark a shift as sent, the app saves the LMD guards and the LMS guards of that report. These saved numbers feed the LMD Monthly, the LMS Monthly, the ASSC check and the Month seal, and ASSC always equals LMD plus LMS. Later changes in the roster do not change a sent shift. To correct a sent day, tap Mark as sent / not sent and confirm; the numbers are released and saved again when you mark it sent. Days you never mark as sent use the roster calculation. To add guards LMD credits you with, use Added by LMD in the LMD Monthly edit.</div>'+frzLine(N.dk+'_'+N.sk));
+  sheet('<b>Send to ASSC</b><div class="lb" style="margin:6px 0">'+(N.sh=='D'?'Day':'Night')+' shift · '+N.dk+' · original paper</div><div class="bar"><button id="ssi" disabled onclick="ssShare(\'img\')">Preparing…</button></div><div class="bar"><button id="ssp" disabled onclick="ssShare(\'pdf\')">Preparing…</button></div><div class="bar"><button onclick="ssMark()">Mark as sent / not sent</button><button data-a="x">Close</button></div><div class="lb" style="font-size:12px">Pick WhatsApp in the share sheet, then choose the chat.</div>'+'<div class="lb dhelp" style="font-size:12px;margin-top:6px">From 1 Dec 2026, when you mark a shift as sent, the app saves the LMD guards and the Mosque guards of that report. These saved numbers feed the LMD Monthly, the Mosque Monthly, the ASSC check and the Month seal, and ASSC always equals LMD plus Mosque. Later changes in the roster do not change a sent shift. To correct a sent day, tap Mark as sent / not sent and confirm; the numbers are released and saved again when you mark it sent. Days you never mark as sent use the roster calculation. To add guards LMD credits you with, use Added by LMD in the LMD Monthly edit.</div>'+frzLine(N.dk+'_'+N.sk));
   SSH=N.sh;ssPrep()}
 function cRecent(){
   var h='',L=hist.slice(-4).reverse();
