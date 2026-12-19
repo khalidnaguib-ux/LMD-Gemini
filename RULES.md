@@ -156,3 +156,4 @@ v225: V exceptions (RO.f.vxc): listed people skip the new-joiner leave rule (jVo
 - v228: the old post 'ال ام اس' is gone: custom points and bot posts named ال ام اس now read as المسجد. The bot worker (lmd-tamam) got the same change (POSTS list) and must be pasted into Cloudflare by the owner. مخزن LMS unchanged.
 - v229: pinch-zoom inside the ASSC sheet preview only (two fingers zoom, one finger drags, double-tap resets). Exports unchanged.
 - v230: pinch-zoom also in the daily roll-call (تمام) report preview (the box scrolls inside, the page stays still). Same gestures as the ASSC sheet.
+- v231: the PIN lock is now one PIN for the whole app (synced through RO.f.lk as a PBKDF2 hash + salt, newest change wins; turning it off is also synced). New PINs are exactly 6 digits; old 4-6 digit PINs keep working until changed. Away time and Face ID stay per device. Forgot PIN: sign in again with Google and the PIN is cleared everywhere.
