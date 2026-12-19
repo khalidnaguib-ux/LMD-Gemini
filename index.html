@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v233</title>
+<title>Gangahoria v234</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -383,14 +383,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v233</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v234</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v233</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v234</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -3877,7 +3877,7 @@ $('dash').addEventListener('click',function(e){
   var s1=e.target.closest('[data-tds]');if(s1){tdSet(s1.dataset.tds,function(y){y.at=Date.now()+36e5});dashRender();err('Snoozed for 1 hour','#2f9e5b',1800);return}
   var p1=e.target.closest('[data-tdp]');if(p1){tdPick(p1.dataset.tdp);return}
   if(e.target.closest('[data-bm]')){BOTALL=!BOTALL;dashRender();return}
-  var ba1=e.target.closest('[data-ba]');if(ba1){botApply([+ba1.dataset.ba]);return}
+  var bk1=e.target.closest('[data-bk]');if(bk1){botKeep(+bk1.dataset.bk);return}var bkr=e.target.closest('[data-bkr]');if(bkr){botKeep(-1);return}var ba1=e.target.closest('[data-ba]');if(ba1){botApply([+ba1.dataset.ba]);return}
   if(e.target.closest('[data-baa]')){botApply(null);return}
   var as=e.target.closest('[data-as]');if(as){var g=as.dataset.as;if(g.indexOf('tab:')==0)tabGo(g.slice(4));else if(g=='shift'){var sc=document.querySelector('[data-c="shift"]');if(sc)sc.scrollIntoView({block:'start'})}else if(g=='fz')fzOpen(fzDue()||undefined);else if(g=='ask')askOpen();else if(g=='dcol')dcOpen();else{var gb=$(g);if(gb)gb.click()}return}
 });
@@ -3909,16 +3909,20 @@ function cBot(){var N=ssNow(),dk=N.dk,sh=N.sh,t='Bot report · '+(sh=='D'?'Day':
   var pr=G2.filter(function(p){return!p.st&&!p.ds}).length,ds=G2.filter(function(p){return p.ds}).length,lv=G2.filter(function(p){return p.st}).length,df=[];
   R.forEach(function(p){var id=map[String(p.code)],bl=p.st?p.st:p.ds?'DS':sh;if(!id){df.push({n:p.n||p.code,b:bl,r:'not in roster (add his card code on the contact card)'});return}
     var v=get(id,dk),pi=pinfo(id),sv=!!pi&&pi[1]<2&&!/خالد[\s\S]*نجيب/.test(String(pi[0])),tg=p.st?p.st:(!sv&&(p.ds||(sh=='N'&&v=='D')))?'DS':sh,ok=p.st?v==p.st:sv?(v==sh||v=='DS'):p.ds?v=='DS':(sh=='N'&&v=='D')?false:(v==sh||v=='DS');
-    if(!ok)df.push({n:p.n||p.code,b:bl,r:v||'not marked',id:id,t:tg})});
+    if(!ok)df.push({n:p.n||p.code,b:bl,r:v||'not marked',id:id,t:tg,k:dk+'_'+id+'_'+bl})});
+  var ig=(RO.f&&RO.f.bi)||{},igc=0;df=df.filter(function(x){if(x.k&&ig[x.k]){igc++;return false}return true});/* v234: differences the manager chose to keep as the roster has them */
   BOTDF=df;BOTDK=dk;
   var h='<div class="rr"><span>Supervisor</span><b>'+esc(sup)+'</b></div><div class="rr"><span>Present</span><b>'+pr+(ds?' · DS '+ds:'')+'</b></div>'+(lv?'<div class="rr"><span>Leave / absent</span><b>'+lv+'</b></div>':'');
   if(df.length){var na=df.filter(function(x){return x.id}).length;h+='<div class="lb" style="margin-top:8px;color:#e5322d">Differences · '+df.length+'</div>';
-    (BOTALL?df:df.slice(0,8)).forEach(function(x,i){h+='<div class="rr"><span>'+esc(x.n)+'</span><span class="lb">bot '+esc(x.b)+' · roster '+esc(x.r)+(x.id?' → '+esc(x.t)+' <button data-ba="'+i+'" style="margin-inline-start:6px;padding:2px 10px;border-radius:12px;border:1px solid #2f7de1;background:none;color:#4aa3ff;font:inherit">Apply</button>':'')+'</span></div>'});
+    (BOTALL?df:df.slice(0,8)).forEach(function(x,i){h+='<div class="rr"><span>'+esc(x.n)+'</span><span class="lb">bot '+esc(x.b)+' · roster '+esc(x.r)+(x.id?' → '+esc(x.t)+' <button data-bk="'+i+'" style="margin-inline-start:6px;padding:2px 10px;border-radius:12px;border:1px solid #8a8a82;background:none;color:inherit;font:inherit">Keep '+esc(x.r)+'</button><button data-ba="'+i+'" style="margin-inline-start:6px;padding:2px 10px;border-radius:12px;border:1px solid #2f7de1;background:none;color:#4aa3ff;font:inherit">Apply</button>':'')+'</span></div>'});
     if(df.length>8)h+='<div class="lb" data-bm="1" style="color:#4aa3ff;cursor:pointer;padding:6px 0">'+(BOTALL?'Show less ‹':'+'+(df.length-8)+' more ›')+'</div>';
     if(na)h+='<div class="bar abtn"><button data-baa="1">Apply all · '+na+'</button></div>'}
   else h+='<div class="lb" style="margin-top:8px;color:#1f9d55">✓ Matches your roster</div>';
-  h+='<div class="lb dsm dhelp">This card shows what the supervisors sent through the bot and compares it with your roster. Nothing changes until you tap Apply (one name) or Apply all; Undo works as usual. A guard the bot sees at night who is D in your roster is a DS.</div>';
+  if(igc)h+='<div class="lb dsm" style="margin-top:6px">Kept as in your roster · '+igc+' · <span data-bkr="1" style="color:#4aa3ff;cursor:pointer">show again</span></div>';
+  h+='<div class="lb dsm dhelp">This card shows what the supervisors sent through the bot and compares it with your roster. Nothing changes until you tap Apply (one name) or Apply all; Undo works as usual. Keep (the name of your roster value) hides that difference and leaves the roster as it is; Show again brings it back. A guard the bot sees at night who is D in your roster is a DS.</div>';
   return card('bot',t,h)}
+function botKeep(i){var bi=Object.assign({},(RO.f||{}).bi);if(i<0){Object.keys(bi).forEach(function(k){if(k.indexOf(BOTDK+'_')==0)delete bi[k]})}else{var x=(BOTDF||[])[i];if(!x||!x.k)return;bi[x.k]=1;var ks=Object.keys(bi);if(ks.length>80)ks.slice(0,ks.length-80).forEach(function(k){delete bi[k]})}
+  RO.f=Object.assign({},RO.f,{bi:bi});saveRO();dashRender();err(i<0?'Differences shown again':'Kept as in your roster','#2f9e5b',2000)}
 var BOTBUSY=0;
 function botApply(idx){if(BOTBUSY)return;var L=BOTDF||[],a=(idx||L.map(function(x,i){return i})).filter(function(i){return L[i]&&L[i].id});if(!a.length)return;
   if(!idx&&!confirm('Apply '+a.length+' change'+(a.length>1?'s':'')+' to the roster?\n'+a.slice(0,8).map(function(i){return L[i].n+' → '+L[i].t}).join('\n')))return;
