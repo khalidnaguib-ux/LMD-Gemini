@@ -161,3 +161,4 @@ v225: V exceptions (RO.f.vxc): listed people skip the new-joiner leave rule (jVo
 - v233: trusted device: a per-device switch in App lock (needs the PIN once) so this device never asks for the PIN (stored only on the device, lmd_lktrust). Other devices still ask; Lock now still works; turning the PIN off clears it.
 - v234: bot report card: next to Apply each difference has a Keep <roster value> button that hides it and leaves the roster as it is (saved in RO.f.bi, last 80); a 'Kept as in your roster · n · show again' line brings them back.
 - v235: the Bot report sheet shows each guard's full name (was shortened to two words).
+- v236: an imported past month in the Month grid shows only people with days that month, plus a read-only 'Former staff' block from the import archive.
