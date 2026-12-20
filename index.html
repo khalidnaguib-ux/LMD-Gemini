@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v244</title>
+<title>Gangahoria v245</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -384,14 +384,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v244</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v245</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v244</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v245</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -537,7 +537,7 @@ function render(){
     h+='<tr class="gh" data-g="'+gi+'"><td colspan="'+(D.length+K.length+3)+'">'+g[0]+'</td></tr>';
     g[1].forEach(function(p,pi){
       if(IMP&&!D.some(function(d){return get(p[3],key(d))}))return;
-      var t=tot(p[3]),vn=0,ou=outAt(p[3]),jd0=jDay(p[3]),ve=(jd0&&jd0>key(D[0]))?Math.min(5,Math.floor(jAtt(t)/6)):5,ar=aMap(p[3],D),rf=((raisedOf(p[3],D)||(RO.c[p[3]]||{}).rz)?" rf":"")+shMark(p,gi)+resMark(p,gi)+(exInfo(p[3])?" exr":"");
+      var t=tot(p[3]),vn=0,ou=outAt(p[3]),jd0=jDay(p[3]),ve=(jd0&&jd0>key(D[0]))?Math.min(5,Math.floor(jAtt(t)/6)):5,ar=aMap(p[3],D),rf=((raisedOf(p[3],D)||((RO.c[p[3]]||{}).rz&&(!(RO.c[p[3]]||{}).d||(RO.c[p[3]]||{}).rz>=(RO.c[p[3]]||{}).d)))?" rf":"")+shMark(p,gi)+resMark(p,gi)+(exInfo(p[3])?" exr":"");
       h+='<tr><td class="n'+rf+'" data-id="'+p[3]+'">'+esc(p[0].split(/\s+/).slice(0,3).join(" "))+(p[1]?'<small>'+p[1]+'</small>':'')+'</td>';
       D.forEach(function(d,di){var k=key(d),c=getA(p[3],k),pl0=!!PLS[c]&&k>TK,jb=!!jd0&&k<jd0,jf=!jb&&!!jd0&&k==jd0&&(c=="D"||c=="N"||c=="DS");if(jb)c="";var oc=!c&&!jb&&ou&&k>=ou.k;h+='<td data-r="'+gi+"_"+pi+'" data-k="'+k+'" class="'+(c?"c "+c+" ":"")+(oc?"out o"+ou.t+" "+((ou.t!='rs'?(k>ou.k&&(di==0||key(D[di-1])<=ou.k)):(k>=ou.k&&(di==0||key(D[di-1])<ou.k)))?"out1 ":""):"")+(pl0?"pl ":"")+(jb?"jb ":"")+(jf?"jf ":"")+(d.getDate()==1?"ms ":"")+(k==TK?"td":"")+'">'+(c=="R"?(di>0&&get(p[3],key(D[di-1]))=="A"&&parseInt(ar[key(D[di-1])])>=5?'<small class=vc>OUT</small>':""):c=="V"?(pl0?'V':'V<small class=vc>'+(++vn)+'/'+ve+'</small>'):c=="A"&&ar[k]?'A<small class=vc>'+ar[k]+'</small>':kd(c))+'</td>'});
       h+=K.map(function(k){return '<td class="t '+(t[k[0]]?"c ":"")+k[0]+'">'+(t[k[0]]||"")+'</td>'}).join("")+'<td class="nm2'+rf+'">'+esc(p[0].split(/\s+/).slice(0,3).join(" "))+'</td><td class="t x">'+extra(t,p[3])+'</td></tr>';
@@ -1363,7 +1363,7 @@ function trOpen(){var bs=function(v){return TRF==v?'font-weight:700;border-color
 function shMark(p,gi){return(gi==3||(gi<2&&p[2]=='N'))?' sn':' sd'}
 function resMark(p,gi){var c=RO.c[p[3]];if(!c||!c.rs)return'';return(gi==3||(gi<2&&p[2]=='N'))?' rgn':' rgd'}
 function resEnd(r){var d=new Date(r+'T12:00:00');if(d.getDate()<26)d.setDate(26);else{d.setMonth(d.getMonth()+1);d.setDate(26)}return key(d)}
-function resGone(id,on){var c=RO.c[id]||{},e=(c.rs&&c.rz)?(c.rs<c.rz?c.rs:c.rz):(c.rs||c.rz),x=c.xr?null:exAny(id);if(x&&(!e||x<e))e=x;if(c.rv&&(!e||c.rv<e))e=c.rv;return!!(e&&on>=resEnd(e))}
+function resGone(id,on){var c=RO.c[id]||{},j=c.d||'',ok=function(d){return d&&(!j||d>=j)},rs=ok(c.rs)?c.rs:'',rz=ok(c.rz)?c.rz:'',e=(rs&&rz)?(rs<rz?rs:rz):(rs||rz),x=c.xr?null:exAny(id);if(!ok(x))x=null;if(x&&(!e||x<e))e=x;if(ok(c.rv)&&(!e||c.rv<e))e=c.rv;return!!(e&&on>=resEnd(e))}
 function rzSyncAll(){if(!ready||!RO||!RO.c)return;var D=days().map(key),a=D[0],b=D[D.length-1],ch=false;
   plist().forEach(function(z){var id=z[0][3];if(!id||RO.h[id])return;var c=RO.c[id]||{},cand='',i=0;
     while(i<D.length){if(get(id,D[i])=='A'){var j=i;while(j+1<D.length&&get(id,D[j+1])=='A')j++;if(j-i+1>=5){cand=D[i+4];break}i=j+1}else i++}
@@ -1616,7 +1616,7 @@ function qrUp(id,code){tgGet().then(function(k){var im=$("qri");if(!im||im.datas
   tgLink(code).then(function(u){var im2=$("qri");if(!im2||im2.dataset.k!=code||!u)return;var q=qrUrl(u,5);if(!q)return;im2.src=q;im2.dataset.t=u;var lb=$("qrl");if(lb)lb.textContent="QR · opens Telegram bot · code "+code;var sb=$("qrs");if(sb)sb.dataset.t=u})})}
 function qrUrl(text,px){var M=qrM(String(text||''));if(!M)return'';var n=M.length,q=4,s=px||8,cv=document.createElement('canvas');cv.width=cv.height=(n+2*q)*s;var c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);c.fillStyle='#000';for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(M[y][x])c.fillRect((x+q)*s,(y+q)*s,s,s);return cv.toDataURL('image/png')}
 
-function outAt(id){var c=RO.c[id]||{},x=exMap()[id],r=[];if(x)r.push([x,'ex']);if(c.rs)r.push([c.rs,'rs']);if(c.rz)r.push([c.rz,'rz']);if(!r.length)return null;r.sort(function(a,b){return a[0]<b[0]?-1:1});return{k:r[0][0],t:r[0][1]}}
+function outAt(id){var c=RO.c[id]||{},j=c.d||'',x=exMap()[id],r=[];if(x&&(!j||x>=j))r.push([x,'ex']);if(c.rs&&(!j||c.rs>=j))r.push([c.rs,'rs']);if(c.rz&&(!j||c.rz>=j))r.push([c.rz,'rz']);if(!r.length)return null;r.sort(function(a,b){return a[0]<b[0]?-1:1});return{k:r[0][0],t:r[0][1]}}
 function exInfo(id){var td=key(bizNow()),r=null;(RO.fm||[]).forEach(function(e){if(e.t!='exc'||e.s!='signed'||e.i!=id)return;var d=(e.v&&e.v.date)||e.d||'';if(d&&d<=td&&(!r||d>r))r=d});return r}
 /* approved exclusion memo: name stays (red) to the end of the pay period, then is off the list from the next 26th like a resignation; earlier periods still show him */
 function exAny(id){return exMap()[id]||null}

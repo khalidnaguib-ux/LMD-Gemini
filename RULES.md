@@ -170,3 +170,4 @@ v225: V exceptions (RO.f.vxc): listed people skip the new-joiner leave rule (jVo
 - v242: ASSC import takes D/N from the file's status column (people rotate) and the job from the job + status columns.
 - v243: former staff rows in imported months are highlighted yellow.
 - v244: former rows in imported months show A n/5, V n/5 counters and the OUT circles after 5 A; red name
+- v245: a removal/resignation/absence date older than the person's (re)joining date is ignored, so a rejoined person is not hidden
