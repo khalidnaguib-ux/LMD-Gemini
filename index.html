@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v239</title>
+<title>Gangahoria v240</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -383,14 +383,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v239</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v240</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v239</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v240</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -3715,19 +3715,24 @@ function asTom(){if(new Date().getHours()<17)return'';var b=bizNow(),tk=key(new 
   var t='Tomorrow ('+aDs(tk)+'): '+(L.D.length+L.N.length?'D '+L.D.length+' · N '+L.N.length:'not marked yet')+(off.length?' · off: '+nm(off):'')+(ex.length?' · exclusion starts: '+nm(ex):'');return t}
 window.ASALL=false;
 /* v192: contract strength - roster against the contract (managers, supervisors, day and night guards, each with relief) */
-var CTD={m:2,s:2,sr:1,d:11,dr:2,n:12,nr:2};
+var CTD={m:2,mr:0,s:2,sr:1,d:11,dr:2,n:12,nr:2};
 function ctCfg(){var c=Object.assign({},CTD,((RO.f||{}).ct)||{});return c}
 function ctSt(){var c=ctCfg(),tk=key(bizNow()),n=[0,0,0,0];
   emps().forEach(function(e){var o=outAt(e.id);if(o&&o.k<=tk)return;if(jBef(e.id,tk))return;if(n[e.g]!=null)n[e.g]++});
-  var R=[['Managers',n[0],c.m,0],['Supervisors',n[1],c.s,c.sr],['Day guards',n[2],c.d,c.dr],['Night guards',n[3],c.n,c.nr]].map(function(r){var base=Math.min(r[1],r[2]),rel=Math.min(Math.max(r[1]-r[2],0),r[3]);return{l:r[0],n:r[1],b:r[2],r:r[3],mb:r[2]-base,mr:r[3]-rel,rel:rel,ex:Math.max(0,r[1]-r[2]-r[3])}});
+  var R=[['Managers',n[0],c.m,c.mr||0],['Supervisors',n[1],c.s,c.sr],['Day guards',n[2],c.d,c.dr],['Night guards',n[3],c.n,c.nr]].map(function(r){var base=Math.min(r[1],r[2]),rel=Math.min(Math.max(r[1]-r[2],0),r[3]);return{l:r[0],n:r[1],b:r[2],r:r[3],mb:r[2]-base,mr:r[3]-rel,rel:rel,ex:Math.max(0,r[1]-r[2]-r[3])}});
   var mb=0,mr=0;R.forEach(function(r){mb+=r.mb;mr+=r.mr});return{R:R,mb:mb,mr:mr}}
-function ctBody(){var T=ctSt(),A=['المديرين','المشرفين','أفراد الوردية النهارية','أفراد الوردية الليلية'],RL=['','بدلاء المشرفين','بدلاء الوردية النهارية','بدلاء الوردية الليلية'],L=[];
+function ctBody(){var T=ctSt(),A=['المديرين','المشرفين','أفراد الوردية النهارية','أفراد الوردية الليلية'],RL=['بدلاء المديرين','بدلاء المشرفين','بدلاء الوردية النهارية','بدلاء الوردية الليلية'],L=[];
   T.R.forEach(function(r,i){var a=r.mb?'العدد الفعلي '+(r.b-r.mb)+' من '+r.b+' (عجز '+r.mb+')':'مكتمل ('+r.b+' من '+r.b+')';L.push('- '+A[i]+': '+a+'.');
     if(r.r)L.push('- '+RL[i]+': '+(r.mr?r.rel+' من '+r.r+' (عجز '+r.mr+')':'مكتمل ('+r.r+' من '+r.r+')')+'.')});
   var tot=T.mb+T.mr,b='نفيد سيادتكم بأن القوة الفعلية بموقع لاندمارك حتى تاريخ '+fmDMR(fmISO(new Date()),'/')+' كالتالي:\n'+L.join('\n')+'\n';
   b+=tot?'\nإجمالي العجز عن القوة التعاقدية: '+tot+(T.mb&&T.mr?' ('+T.mb+' تعاقدي + '+T.mr+' بدلاء)':T.mb?' (تعاقدي)':' (بدلاء)')+'.\nبرجاء التكرم بالموافقة على استكمال العجز.':'\nالقوة مكتملة ولا يوجد عجز عن القوة التعاقدية.';return b}
 function ctMemo(){var td=fmISO(new Date()),o={id:'_gen',t:'memo',st:'draft',h:Date.now(),v:{name:'',code:'',shift:'',role:'',nid:'',from:'لاندمارك',date:td,maxd:'1',reason:'',lt:'عارضة',body:ctBody(),to:'السيد رئيس قطاع العمليات',greet:'تحية طيبة وبعد،',end:'ولكم وافر التقدير والاحترام،',about:'لا',one:1,sub:'القوة التعاقدية'}};
   FM=o;fmRec(o.st);SID='_gen';fmSigLoad();FMAT=[];fmEdit()}
+function ctEdit(){var c=ctCfg(),R=[['Managers','m','mr'],['Supervisors','s','sr'],['Day guards','d','dr'],['Night guards','n','nr']];
+  sheet('<b>⚙ Contract strength</b><div class="lb" style="font-size:12px;margin:6px 0">The contract number and the relief (بدلاء) for each group. Use 0 when a group has no relief. The Today card and the memo use these numbers.</div><div class="rr"><span></span><span class="lb" style="width:70px;text-align:center">Contract</span><span class="lb" style="width:70px;text-align:center">Relief</span></div>'+R.map(function(r){return'<div class="rr"><span>'+r[0]+'</span><input type="number" min="0" max="99" id="ct_'+r[1]+'" value="'+c[r[1]]+'" style="width:70px"><input type="number" min="0" max="99" id="ct_'+r[2]+'" value="'+(c[r[2]]||0)+'" style="width:70px"></div>'}).join('')+'<div class="bar"><button onclick="ctSave()">Save</button><button onclick="ctReset()">Back to default</button><button data-a="x">Close</button></div>')}
+function ctSave(){var o={};['m','mr','s','sr','d','dr','n','nr'].forEach(function(k){var e=document.getElementById('ct_'+k),v=e?parseInt(e.value,10):NaN;o[k]=isNaN(v)||v<0?CTD[k]:Math.min(v,99)});RO.f=Object.assign({},RO.f,{ct:o});saveRO();var x=document.querySelector('#sh [data-a="x"]');if(x)x.click();dashRender()}
+function ctReset(){var f=Object.assign({},RO.f);delete f.ct;RO.f=f;saveRO();var x=document.querySelector('#sh [data-a="x"]');if(x)x.click();dashRender()}
+window.ctEdit=ctEdit;window.ctSave=ctSave;window.ctReset=ctReset;
 window.ctMemo=ctMemo;window.ssOpen=ssOpen;window.supRemind=supRemind;/* inline onclick needs globals; this part of the app is inside a function */
 function ctCard(){var T=ctSt(),tk=key(bizNow());if((asDis()[tk]||[]).indexOf('ct')>=0)return'';
   var G='#1f9d55',O='#d2691e',Rd='#e5322d',h='<div class="di aw" style="display:block;cursor:pointer" data-as="tab:roster"><div style="display:flex"><b style="flex:1">👥 Contract strength</b><i data-asx="ct" style="font-style:normal;color:var(--mu);padding:0 4px" title="Hide for today">✕</i></div>';
@@ -3735,7 +3740,7 @@ function ctCard(){var T=ctSt(),tk=key(bizNow());if((asDis()[tk]||[]).indexOf('ct
     if(r.r)s+=' · '+(r.mr?'<span style="color:'+O+'">relief '+r.rel+' of '+r.r+' (missing '+r.mr+')</span>':'<span style="color:'+G+'">relief '+r.r+' of '+r.r+' ✓</span>');
     if(r.ex)s+=' · <span class="lb">+'+r.ex+' extra</span>';
     h+='<div class="rr" style="padding:3px 0"><span>'+r.l+'</span><span style="text-align:right">'+s+'</span></div>'});
-  var tot=T.mb+T.mr;h+='<div class="rr" style="padding:4px 0;font-weight:bold"><span>Missing from the contract</span><span style="color:'+(T.mb?Rd:tot?O:G)+'">'+(tot?tot+(T.mb&&T.mr?' ('+T.mb+' contract + '+T.mr+' relief)':T.mb?' (contract)':' (relief)'):'None ✓ complete')+'</span></div><div class="bar" style="margin-top:6px"><button onclick="event.stopPropagation();ctMemo()">📝 Memo (مذكرة)</button></div></div>';return h}
+  var tot=T.mb+T.mr;h+='<div class="rr" style="padding:4px 0;font-weight:bold"><span>Missing from the contract</span><span style="color:'+(T.mb?Rd:tot?O:G)+'">'+(tot?tot+(T.mb&&T.mr?' ('+T.mb+' contract + '+T.mr+' relief)':T.mb?' (contract)':' (relief)'):'None ✓ complete')+'</span></div><div class="bar" style="margin-top:6px"><button onclick="event.stopPropagation();ctMemo()">📝 Memo (مذكرة)</button><button onclick="event.stopPropagation();ctEdit()">⚙ Edit strength</button></div></div>';return h}
 function cAsst(){
   var hr=new Date().getHours(),g=hr>=5&&hr<12?'Good morning':hr<17&&hr>=12?'Good afternoon':'Good evening',L=asList(),N=ssNow(),f=RO.f||{},ss=(f.ss||{})[N.k]||{};
   var h='<div class="lb" style="margin:-2px 0 8px;font-size:13px">'+g+'.</div>'+tdCards()+'<div class="di aw"><span style="flex:1">'+esc(asSum())+'</span></div>'+(asTom()?'<div class="di aw"><span style="flex:1">🗓 '+esc(asTom())+'</span></div>':'')+ctCard();
