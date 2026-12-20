@@ -164,3 +164,4 @@ v225: V exceptions (RO.f.vxc): listed people skip the new-joiner leave rule (jVo
 - v236: an imported past month in the Month grid shows only people with days that month, plus a read-only 'Former staff' block from the import archive.
 - v237: ASSC import reads the job column (مدير / مشرف / فرد ليلي / فرد نهاري); in imported months former staff sit inside their group marked 'Former' (read-only). Re-import a month to store the jobs.
 - v238: import's past-month check uses the real current period (not the month being viewed); ASSC sheets with an extra 26th column are accepted (the extra column is dropped).
+- v239: the LMS store post is shown as مخزن ال ام اس (app + bot); old saved posts named LMS still match.
