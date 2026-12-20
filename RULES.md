@@ -168,3 +168,4 @@ v225: V exceptions (RO.f.vxc): listed people skip the new-joiner leave rule (jVo
 - v240: Today's Contract strength card has ⚙ Edit strength: contract number and relief per group (managers, supervisors, day, night); the memo uses them.
 - v241: imported months also show roster people who are hidden or resigned now, if they have days in that month.
 - v242: ASSC import takes D/N from the file's status column (people rotate) and the job from the job + status columns.
+- v243: former staff rows in imported months are highlighted yellow.
