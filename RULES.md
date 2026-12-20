@@ -167,3 +167,4 @@ v225: V exceptions (RO.f.vxc): listed people skip the new-joiner leave rule (jVo
 - v239: the LMS store post is shown as مخزن ال ام اس (app + bot); old saved posts named LMS still match.
 - v240: Today's Contract strength card has ⚙ Edit strength: contract number and relief per group (managers, supervisors, day, night); the memo uses them.
 - v241: imported months also show roster people who are hidden or resigned now, if they have days in that month.
+- v242: ASSC import takes D/N from the file's status column (people rotate) and the job from the job + status columns.
