@@ -162,3 +162,4 @@ v225: V exceptions (RO.f.vxc): listed people skip the new-joiner leave rule (jVo
 - v234: bot report card: next to Apply each difference has a Keep <roster value> button that hides it and leaves the roster as it is (saved in RO.f.bi, last 80); a 'Kept as in your roster · n · show again' line brings them back.
 - v235: the Bot report sheet shows each guard's full name (was shortened to two words).
 - v236: an imported past month in the Month grid shows only people with days that month, plus a read-only 'Former staff' block from the import archive.
+- v237: ASSC import reads the job column (مدير / مشرف / فرد ليلي / فرد نهاري); in imported months former staff sit inside their group marked 'Former' (read-only). Re-import a month to store the jobs.
