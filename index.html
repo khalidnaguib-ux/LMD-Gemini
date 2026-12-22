@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v246</title>
+<title>Gangahoria v247</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -384,14 +384,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v246</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v247</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v246</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v247</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -1476,7 +1476,7 @@ function tmBotPts(s){if(!RCD||!DB||!UID)return{};var dk=key(RCD),b=BOTT[dk];
   Object.keys(d).forEach(function(k){var e=d[k];if(!e||e.sh!=sh||e.st||!e.post)return;var id=map[String(e.code)];if(id)o[id]=tmBotPost(e.post)});return o}
 function tmGet(s){var T=tmRaw(s),bp=tmBotPts(s);return Object.keys(bp).length?Object.assign({},T,{p:Object.assign({},bp,T.p||{})}):T}
 function tmSet(s,o){var t=Object.assign({},(RO.f||{}).tm),k=key(RCD)+'_'+s;t[k]=Object.assign({},t[k],o);var ks=Object.keys(t);if(ks.length>80){ks.sort();delete t[ks[0]]}RO.f=Object.assign({},RO.f,{tm:t});saveRO();rcRender()}
-function tmSplit(C,s){var T=tmGet(s),ids=C.ind.map(function(e){return e.i}),nS=tmN(s,tmK()),P0=T.p||{},au=C.ind.filter(function(e){returnisLms(String(P0[e.i]||''))}).map(function(e){return e.i}),l=T.l||au,sel=[],j;
+function tmSplit(C,s){var T=tmGet(s),ids=C.ind.map(function(e){return e.i}),nS=tmN(s,tmK()),P0=T.p||{},au=C.ind.filter(function(e){return isLms(String(P0[e.i]||''))}).map(function(e){return e.i}),l=T.l||au,sel=[],j;
   for(j=0;j<nS;j++){var id=l[j]||'';sel.push(ids.indexOf(id)>=0&&sel.indexOf(id)<0?id:'')}
   var st=[],ld=[];C.ind.forEach(function(e){if(sel.indexOf(e.i)>=0)st.push(e);else ld.push(e)});
   st.sort(function(a,b){return sel.indexOf(a.i)-sel.indexOf(b.i)});
@@ -1730,7 +1730,7 @@ function rpBuild(){
 function rpEnsure(d){var Y2=d.getFullYear(),M2=d.getMonth();if(d.getDate()>=26){M2++;if(M2>11){M2=0;Y2++}}if(Y2!=Y||M2!=M){Y=Y2;M=M2;return load()}return Promise.resolve()}
 function rpP(r){return r.mpo!=null?r.mpo:(r.post||'')}
 function rpPOpts(cur){var pts=tmPts(),c=(['أخرى','غير محدد'].indexOf(cur)>=0)?'':rpPost(cur);return'<option value="">— post —</option>'+pts.map(function(p){return'<option value="'+esc(p)+'"'+(p==c?' selected':'')+'>'+esc(p)+'</option>'}).join('')+(c&&pts.indexOf(c)<0?'<option value="'+esc(c)+'" selected>'+esc(c)+'</option>':'')}
-function rpPost(label){if(isLms(label)){var pl=tmPts().filter(function(q){returnisLms(q)})[0];if(pl)return pl}var n=rpNorm(label).replace(/\s+/g,'');if(!n)return'';var pts=tmPts(),i;for(i=0;i<pts.length;i++){var q=rpNorm(pts[i]).replace(/\s+/g,'');if(q&&(q==n||(q.length>=3&&n.length>=3&&(q.indexOf(n)>=0||n.indexOf(q)>=0))))return pts[i]}return label}
+function rpPost(label){if(isLms(label)){var pl=tmPts().filter(function(q){return isLms(q)})[0];if(pl)return pl}var n=rpNorm(label).replace(/\s+/g,'');if(!n)return'';var pts=tmPts(),i;for(i=0;i<pts.length;i++){var q=rpNorm(pts[i]).replace(/\s+/g,'');if(q&&(q==n||(q.length>=3&&n.length>=3&&(q.indexOf(n)>=0||n.indexOf(q)>=0))))return pts[i]}return label}
 function rpApply(){
   var R=RPM,dk=R.dk,sh=R.shift,sk=sh=='D'?'d':'n',o={},n=0,skip=0,all=R.rows.concat(R.nr),al=Object.assign({},(RO.f||{}).alias||{}),tm=Object.assign({},(RO.f||{}).tm),pts=((RO.f||{}).pts||[]).slice(),pp=Object.assign({},(tm[dk+'_'+sk]||{}).p);
   all.forEach(function(r){
