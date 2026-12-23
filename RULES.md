@@ -173,3 +173,4 @@ v225: V exceptions (RO.f.vxc): listed people skip the new-joiner leave rule (jVo
 - v245: a removal/resignation/absence date older than the person's (re)joining date is ignored, so a rejoined person is not hidden
 - v248: alert bell and Home Screen badge for new supervisor reports (checks bot-<day> docs every minute while open; per device 'seen' kept in gv_alseen)
 - v249: Performance report starts at the person's joining month (older imported months with nothing for him are dropped)
+- v250: Month PDF no longer stops when a person has an excluded day (EX); the status had no colour and the export failed silently.
