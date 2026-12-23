@@ -171,3 +171,4 @@ v225: V exceptions (RO.f.vxc): listed people skip the new-joiner leave rule (jVo
 - v243: former staff rows in imported months are highlighted yellow.
 - v244: former rows in imported months show A n/5, V n/5 counters and the OUT circles after 5 A; red name
 - v245: a removal/resignation/absence date older than the person's (re)joining date is ignored, so a rejoined person is not hidden
+- v248: alert bell and Home Screen badge for new supervisor reports (checks bot-<day> docs every minute while open; per device 'seen' kept in gv_alseen)
