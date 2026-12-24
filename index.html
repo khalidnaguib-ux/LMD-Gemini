@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v255</title>
+<title>Gangahoria v256</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -387,14 +387,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v255</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v256</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><button id="alb" type="button" aria-label="Alerts">🔔<b id="alc" style="display:none"></b></button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v255</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v256</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -731,6 +731,13 @@ if(a=="mtsave"){fmIn();var nn=($('mtn').value||'').trim();if(!nn){err('Type a te
   if(a=="id_f"||a=="id_b"){IDS=a=="id_f"?"f":"b";$("idin").click();return}
   if(a=="id_x"){FMID={f:null,b:null};fmEdit();return}
   if(a=="nom_ocr"){if(FMID.f)nomOcr(FMID.f);return}
+  if(a=="cd_new"){cdOpen('');return}
+  if(a=="cd_ed"){if(FM&&FM.v.candId)cdOpen(FM.v.candId);return}
+  if(a=="cd_ph"){$("cdgf").click();return}
+  if(a=="cd_rd"){cdRead();return}
+  if(a=="cd_sv"){cdSave();return}
+  if(a=="cd_dl"){if(!b.dataset.cf){b.dataset.cf="1";b.textContent="Tap again to delete";return}cdDel();return}
+  if(a=="cd_bk"){if(FM&&FM.t=="nom")fmEdit();else $("sh").style.display="none";return}
   if(a=="e_open"){ESR=true;sgOpen(false);return}
   if(a=="e_mv"){ESM=!ESM;if(ESM){IDM=false;ATM=false}fmEdit();return}
   if(a=="id_mv"){IDM=!IDM;if(IDM){ESM=false;ATM=false}fmEdit();return}
@@ -2987,7 +2994,7 @@ function fmNew(t){
   fmSigLoad();fmEdit()}
 function fmOpenH(h){
   var e=null;(RO.fm||[]).forEach(function(q){if(q.h==h)e=q});if(!e)return;
-  SID=e.i;FM={id:e.i,t:e.t,st:e.s,h:e.h,v:e.v,d:(e.tr=='sent'||e.tr=='returned'||e.s=='signed')?e.d:''};var L0=e.v.atl;fmSigLoad();if(L0)e.v.atl=L0;fmEdit();atReload(e)}
+  SID=e.i;FM={id:e.i,t:e.t,st:e.s,h:e.h,v:e.v,d:(e.tr=='sent'||e.tr=='returned'||e.s=='signed')?e.d:''};var L0=e.v.atl;fmSigLoad();if(L0)e.v.atl=L0;if(e.t=='nom'&&e.v.candId)cdImg(e.v.candId);fmEdit();atReload(e)}
 function fmF(id,l,val,type,extra,dis){return '<label class="lb" style="display:block;margin-top:8px;font-size:12px">'+l+'<input id="'+id+'" type="'+(type||'text')+'" dir="auto" '+(extra||'')+(dis?' disabled':'')+' value="'+esc(val||'')+'" oninput="fmIn()"></label>'}
 function fmS(id,l,val,opts,dis){return '<label class="lb" style="display:block;margin-top:8px;font-size:12px">'+l+'<select id="'+id+'"'+(dis?' disabled':'')+' onchange="fmIn()" style="width:100%;padding:10px;margin-top:4px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px">'+opts.map(function(o){return '<option'+(o==val?' selected':'')+'>'+o+'</option>'}).join('')+'</select></label>'}
 function fmCl(e){FM.v.cl=e.checked;fmRender();if(FM.h!=null){clearTimeout(FMT);FMT=setTimeout(function(){fmRec(FM.st)},800)}}
@@ -3099,16 +3106,36 @@ function bkPdf(){if(!DL||!window.jspdf){err('PDF is not available here');return}
     DL.save({filename:'ملف الدراجه الناريه.pdf',data:doc.output('blob')}).catch(function(e){if(!e||e.code!='declined')err('Could not save the PDF')})},600)})}
 /* v253: ASSC candidate nomination form (نموذج ترشيح موظف): the form's person is the NOMINATOR (an existing employee), the candidate is typed in */
 function nomInit(v,g,c){v.role=g?(g[0]==0?'المدير':g[0]==1?'المشرف':'الفرد'):'الفرد';v.ph=c.m||'';v.cn='';v.cm='';v.cnid='';v.cmil='';v.cedu='';v.cjob='فرد';v.csite='لاندمارك';v.chrs='12 ساعة';v.cshift='نهارية';v.csal='7500';v.cdt='';v.note='';v.date=fmISO(new Date())}
-/* v254: read the 14-digit national ID from the ID front photo (free OCR in the browser, Tesseract.js loaded on first use) */
-var TSL=null;function tsLoad(){if(window.Tesseract)return Promise.resolve();if(TSL)return TSL;TSL=new Promise(function(ok,no){var q=document.createElement('script');q.src='https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js';q.onload=ok;q.onerror=function(){TSL=null;no(new Error('load'))};document.head.appendChild(q)});return TSL}
-function nomFind(t){var s=String(t||'').replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776}),L=s.split(/\n/).map(function(l){return l.replace(/\D/g,'')});L.push(s.replace(/\D/g,''));var r=null;
-  L.forEach(function(d){if(r)return;var re=/[23]\d{13}/g,m;while((m=re.exec(d))){var i=idInfo(m[0]);if(i&&i.gov){r=m[0];return}re.lastIndex=m.index+1}});return r}
-function nomCv(im,bottom){var W=im.naturalWidth,H=im.naturalHeight,y0=bottom?H*.5:0,h=H-y0,k=Math.min(2200/W,2),c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(h*k);var x=c.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.drawImage(im,0,y0,W,h,0,0,c.width,c.height);return c}
-function nomOcr(im){if(!FM||FM.t!='nom')return;var fm=FM;err('Reading the ID number… the first time it downloads the reader, please wait','#8a8a82',30000);
-  tsLoad().then(function(){return Tesseract.createWorker('ara')}).then(function(w){
-    return w.setParameters({tessedit_char_whitelist:'٠١٢٣٤٥٦٧٨٩0123456789 '}).then(function(){return w.recognize(nomCv(im,0))}).then(function(r){var f=nomFind(r.data&&r.data.text);if(f)return f;return w.recognize(nomCv(im,1)).then(function(r2){return nomFind(r2.data&&r2.data.text)})}).then(function(f){w.terminate();return f},function(e){try{w.terminate()}catch(x){}throw e})
-  }).then(function(f){if(FM!==fm)return;if(!f){err('Could not read the number from the photo. Type it, or retake the photo closer and straight','#d64545',6000);return}
-    fm.v.cnid=f;var e=$('fn_cnid');if(e)e.value=f;fmIn();err('ID number read: '+f+' - check it against the card','#2f9e5b',7000)},function(){err('The ID reader could not load (check the connection). Type the number','#d64545',6000)})}
+/* v256: candidates list (people nominated but not hired yet). Each has name, phone, national ID, qualification, military status and an ID photo (docs 'cd_<id>'); the ID is read with the same free Google Gemini reader as the contact cards. They are NOT in the roster, so no counts or payroll. */
+var CDS={id:'',photo:null,ph:false};
+function cdList(){return((RO.f||{}).cand||[])}
+function cdGet(id){var r=null;cdList().forEach(function(q){if(q.id==id)r=q});return r}
+function cdImg(id){if(!id)return;docsGet('cd_'+id).then(function(a){if(!a||!a[0]||!FM||FM.v.candId!=id)return;var im=new Image();im.onload=function(){FMID.f=im;if(FM&&FM.t=='nom'){var e=$('fmimg');fmRender()}};im.src=a[0]})}
+function cdGem(d64){return gkGet().then(function(key){if(!key)throw{nokey:1};
+  var body={contents:[{parts:[{text:'This is an Egyptian national ID card. Read it and answer with JSON only: {"name": full name exactly as printed (Arabic), "national_id": the 14-digit number converted to Western digits 0-9}. Use null for the ID number if you cannot read every digit clearly. Never guess a digit.'},{inline_data:{mime_type:"image/jpeg",data:d64}}]}],generationConfig:{responseMimeType:"application/json",temperature:0}};
+  return gCall(key,body,0)}).then(function(j){var t=(((j.candidates||[])[0]||{}).content||{}).parts;t=t&&t[0]&&t[0].text||"{}";var R={};try{R=JSON.parse(t.replace(/^```json|```$/g,""))}catch(e){}
+  var ni=wd(R.national_id||"").replace(/\D/g,"");return{name:R.name?String(R.name).trim():'',nid:idInfo(ni)?ni:''}})}
+function cdErr(e){if(e&&e.nokey)err('Open any employee card and tap Read ID once to add the free Google key, then try again','#d64545',8000);else if(e&&e.st==429)err('Google free limit reached - try again in a minute');else if(e&&e.st)err('Google said '+e.st+': '+String(e.message||'').slice(0,100),'#d64545',8000);else err('No connection to Google','#d64545',6000)}
+function nomOcr(im){if(!im)return;var c=document.createElement('canvas'),k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  var fm=FM;err('Reading the ID card with Google…','#8a8a82',60000);
+  cdGem(c.toDataURL('image/jpeg',.85).split(',')[1]).then(function(r){if(FM!==fm)return;if(!r.nid&&!r.name){err('Could not read the card - try a clearer photo','#d64545',6000);return}
+    if(r.nid)fm.v.cnid=r.nid;if(r.name&&!fm.v.cn)fm.v.cn=r.name;fmEdit();err('Read: '+(r.nid||'name only')+' - check it against the card','#2f9e5b',7000)},cdErr)}
+function cdOpen(id){var c=id?cdGet(id):null;CDS={id:id||'',photo:null,ph:false};var st='width:100%;padding:10px;margin-top:4px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px;box-sizing:border-box',L=function(l,i,v,x){return'<label class="lb" style="display:block;margin-top:8px;font-size:12px">'+l+'<input id="'+i+'" dir="auto" '+(x||'')+' value="'+esc(v||'')+'" style="'+st+'"></label>'};
+  var h='<b>'+(c?'Candidate':'New candidate')+' (مرشح)</b><div class="lb dhelp" style="font-size:12px;margin-top:6px">Saved here, not in the roster: no counts, no payroll. Add the ID photo, tap Read ID, check, then Save.</div>'
+   +'<div class="bar"><button data-a="cd_ph">🪪 ID photo <span id="cdok">'+(c?'✔':'')+'</span></button><button data-a="cd_rd">🔎 Read ID</button></div><input id="cdgf" type="file" accept="image/*" hidden><img id="cdpv" alt="" style="display:none;width:100%;margin-top:6px;border:1px solid var(--bd);border-radius:6px;background:#fff">'
+   +L('Name (الاسم)','cdn',c&&c.n)+L('Phone (رقم التليفون)','cdm',c&&c.m,'type="tel" inputmode="tel"')+L('National ID (الرقم القومي)','cdi',c&&c.nid,'inputmode="numeric" maxlength="14"')+L('Qualification (المؤهل الدراسي)','cde',c&&c.edu)
+   +'<label class="lb" style="display:block;margin-top:8px;font-size:12px">Military status (الموقف من التجنيد)<select id="cdl" style="'+st+'">'+['','أدى الخدمة','إعفاء','تأجيل','لم يحن موعد التجنيد','لا ينطبق'].map(function(o){return'<option'+(c&&c.mil==o?' selected':'')+'>'+o+'</option>'}).join('')+'</select></label>'
+   +'<div class="bar"><button data-a="cd_sv">Save</button>'+(c?'<button data-a="cd_dl">🗑 Delete</button>':'')+'<button data-a="cd_bk">Back</button></div>';
+  sheet(h);if(c)docsGet('cd_'+c.id).then(function(a){var pv=$('cdpv');if(pv&&a&&a[0]&&!CDS.photo){pv.src=a[0];pv.style.display='block'}})}
+function cdPhoto(f){if(!f)return;idCrop(f).then(function(u){if(!u)return;CDS.photo=u;var pv=$('cdpv');if(pv){pv.src=u;pv.style.display='block'}var o=$('cdok');if(o)o.textContent='✔'})}
+function cdRead(){var go=function(u){err('Reading the ID card with Google…','#8a8a82',60000);cdGem(u.split(',')[1]).then(function(r){if(!r.nid&&!r.name){err('Could not read the card - try a clearer photo','#d64545',6000);return}if($('cdi')&&r.nid)$('cdi').value=r.nid;if($('cdn')&&r.name&&!$('cdn').value)$('cdn').value=r.name;err('Read: '+(r.nid||'name only')+' - check it against the card','#2f9e5b',7000)},cdErr)};
+  if(CDS.photo){go(CDS.photo);return}if(CDS.id)docsGet('cd_'+CDS.id).then(function(a){if(a&&a[0])go(a[0]);else err('Add the ID photo first')});else err('Add the ID photo first')}
+function cdSave(){var n=($('cdn').value||'').trim();if(!n){err('Type the name');return}var id=CDS.id||('c'+Date.now().toString(36)),o={id:id,n:n,m:normM($('cdm').value||''),nid:($('cdi').value||'').replace(/\D/g,''),edu:($('cde').value||'').trim(),mil:$('cdl').value,t:Date.now()},L=cdList().filter(function(q){return q.id!=id});L.push(o);
+  RO.f=Object.assign({},RO.f,{cand:L});saveRO();var fin=function(){CDS.id=id;if(FM&&FM.t=='nom'){cdApply(id);fmEdit()}else{cdOpen(id)}err('Saved','#2f9e5b',2000)};
+  if(CDS.photo)docsGet('cd_'+id).then(function(){return docsPut('cd_'+id,[CDS.photo])}).then(fin);else fin()}
+function cdApply(id){var c=cdGet(id);if(!c||!FM)return;var v=FM.v;v.candId=id;v.cn=c.n;v.cm=c.m||'';v.cnid=c.nid||'';v.cedu=c.edu||'';v.cmil=c.mil||'';FMID.f=null;cdImg(id)}
+function cdPick(id){if(!id){FM.v.candId='';FMID.f=null;fmEdit();return}cdApply(id);fmEdit();if(FM.h!=null){clearTimeout(FMT);FMT=setTimeout(function(){fmRec(FM.st)},400)}}
+function cdDel(){var id=CDS.id;if(!id)return;RO.f=Object.assign({},RO.f,{cand:cdList().filter(function(q){return q.id!=id})});saveRO();try{docWrite('cd_'+id,[]);delete DOCS['cd_'+id]}catch(e){}if(FM&&FM.t=='nom'){if(FM.v.candId==id)FM.v.candId='';fmEdit()}else $("sh").style.display="none"}
 function nomAge(n){var i=idInfo(n);if(!i)return null;var b=i.dob.split('-'),t=new Date(),a=t.getFullYear()-(+b[0]);if(t.getMonth()+1<+b[1]||(t.getMonth()+1==+b[1]&&t.getDate()<+b[2]))a--;return{age:a,male:i.male}}
 function nomAgeTxt(n){var a=nomAge(n);return a?('السن: '+a.age+' · '+(a.male?'ذكر':'أنثى')):(String(n||'').replace(/\D/g,'').length?'Not a valid 14-digit national ID':'Age is read from the national ID')}
 function fxMake(id,t){var i=pinfo(id),g=fmG(id),c=RO.c[id]||{},night=g&&(g[0]==3||(g[0]<2&&g[1][2]=='N')),td=fmISO(new Date());
@@ -3149,7 +3176,7 @@ function fmEdit(){
   if(t=='nom'&&!d)h+=mePick(Object.assign({},v,{role:''}),d);
   if(t!='adv'&&(t!='memo'||v.about=='نعم'))h+=fmF('fn_name',t=='nom'?'Nominator name (اسم المرشِح - an existing employee)':'Name',v.name,'text','',d);
   if(t=='nom')h+=fmS('fn_role','Nominator job (الوظيفة)',v.role,['المدير','المشرف','الفرد','الحارسة'],d)+fmF('fn_ph','Nominator phone (رقم التليفون)',v.ph,'tel','inputmode="tel"',d)
-    +'<div class="lb" style="margin-top:12px"><b>Candidate (الموظف المرشَح)</b></div>'+fmF('fn_cn','Candidate name (اسم الموظف)',v.cn,'text','',d)+fmF('fn_cm','Candidate phone (رقم التليفون)',v.cm,'tel','inputmode="tel"',d)
+    +'<div class="lb" style="margin-top:12px"><b>Candidate (الموظف المرشَح)</b></div>'+(d?'':'<label class="lb" style="display:block;margin-top:8px;font-size:12px">Pick a saved candidate<select id="fn_pickc" onchange="cdPick(this.value)" style="width:100%;padding:10px;margin-top:4px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px"><option value="">— type it below, or pick —</option>'+cdList().slice().sort(function(a,b){return b.t-a.t}).map(function(q){return'<option value="'+esc(q.id)+'"'+(v.candId==q.id?' selected':'')+'>'+esc(q.n)+'</option>'}).join('')+'</select></label><div class="bar"><button data-a="cd_new">➕ New candidate</button>'+(v.candId?'<button data-a="cd_ed">✏ Edit candidate</button>':'')+'</div>')+fmF('fn_cn','Candidate name (اسم الموظف)',v.cn,'text','',d)+fmF('fn_cm','Candidate phone (رقم التليفون)',v.cm,'tel','inputmode="tel"',d)
     +fmF('fn_cnid','National ID (الرقم القومي)',v.cnid,'text','inputmode="numeric" maxlength="14"',d)+'<div id="nomage" class="lb" style="font-size:12px">'+esc(nomAgeTxt(v.cnid))+'</div>'
     +fmS('fn_cmil','Military status (الموقف من التجنيد)',v.cmil||'',['','أدى الخدمة','إعفاء','تأجيل','لم يحن موعد التجنيد','لا ينطبق'],d)+fmF('fn_cedu','Qualification (المؤهل الدراسي)',v.cedu,'text','',d)
     +fmS('fn_cjob','Job nominated for (الوظيفة المرشح لها)',v.cjob,['فرد','مشرف','حارسة'],d)+fmF('fn_csite','Site (الموقع المرشح اليه)',v.csite,'text','',d)+fmF('fn_chrs','Working hours (ساعات العمل)',v.chrs,'text','',d)
@@ -3186,7 +3213,7 @@ function fmEdit(){
   if(t!='adv'&&t!='trf'&&t!='nom'&&(fmWho()||t=='memo'))h+='<label class="rr" style="margin-top:8px"><span><input type="checkbox" '+(v.nidOn?'checked ':'')+(d?'disabled ':'')+'onchange="fmNid(this)"> Include national ID (الرقم القومي)</span></label>';
   if(v.col&&!FMAT.length)h+='<div class="lb" style="font-size:12px;margin-top:8px">Documents were collected on '+esc(v.col)+' (kept in your PDF).</div>';
   h+='<img id="fmimg" alt="" style="width:100%;margin-top:10px;border:1px solid var(--bd);border-radius:6px;background:#fff"><div id="fmatp"></div>';
-  if(t=='trf'||t=='nom')h+='<div class="bar"><button data-a="id_f">🪪 ID front '+(FMID.f?'✔':'')+'</button>'+(t=='nom'?'':'<button data-a="id_b">🪪 ID back '+(FMID.b?'✔':'')+'</button>')+'</div>'+(t=='nom'&&FMID.f&&!d?'<div class="bar"><button data-a="nom_ocr">🔍 Read the national ID number from the photo</button></div>':'')+((FMID.f||FMID.b)?'<div class="bar"><button data-a="id_x">Remove ID photos</button></div>':'')+'<div class="lb" style="font-size:12px">Take a photo or pick a scan. ID photos are not saved in the app - attach them before you save the PDF.</div><input id="idin" type="file" accept="image/*" hidden>';
+  if(t=='trf'||t=='nom')h+='<div class="bar"><button data-a="id_f">🪪 ID front '+(FMID.f?'✔':'')+'</button>'+(t=='nom'?'':'<button data-a="id_b">🪪 ID back '+(FMID.b?'✔':'')+'</button>')+'</div>'+(t=='nom'&&FMID.f&&!d?'<div class="bar"><button data-a="nom_ocr">🔍 Read the ID card with Google</button></div>':'')+((FMID.f||FMID.b)?'<div class="bar"><button data-a="id_x">Remove ID photos</button></div>':'')+'<div class="lb" style="font-size:12px">Take a photo or pick a scan. ID photos are not saved in the app - attach them before you save the PDF.</div><input id="idin" type="file" accept="image/*" hidden>';
   h+='<div class="bar">'+(t=='pen'||t=='trf'||t=='memo'||t=='adv'||t=='exc'||t=='wd'||t=='sk'||t=='nom'?'':'<button data-a="m_word">📄 Word file</button>')+(t=='adv'?'':'<button data-a="e_open">✍ '+(v.esig?'Redo employee signature':(t=='trf'?'Employee signature':'Employee signature (optional)'))+'</button>')+'</div>';
   if(v.esig)h+='<div class="bar"><button data-a="e_mv">'+(ESM?'✔ Done placing (drag on the preview)':'✥ Move signature')+'</button></div><div class="lb" style="font-size:12px;margin-top:8px">Size</div><input type="range" min="8" max="50" value="'+(v.es||(t=='pen'?14:t=='trf'?18:22))+'" oninput="fmEs(this.value)"><div class="bar"><button data-a="e_rm">Remove employee signature</button></div>';
   if(!d&&FM.h!=null)h+='<div class="bar"><button data-a="m_del" data-h="'+FM.h+'">🗑 Delete draft</button></div>';
@@ -3265,7 +3292,7 @@ function sgDone(){if(CSR){var c2=CSR;CSR=null;cardV(c2);err('Signature saved','#
 $('rc').onclick=function(){if(ready)rcOpen()};
 $('fu').onclick=function(){if(ready)fuOpen()};
 $("sh").oninput=function(e){if(e.target.id=="cq")fillL(e.target.value)};
-$("sh").onchange=function(e){if(e.target.id=="mmsf"){mmSgLoad(e.target.files[0]);e.target.value="";return}if(e.target.id=="cdg"){docsAdd(e.target.files);e.target.value="";return}if(e.target.id=="fxin"){fxAtLoad(e.target.files);e.target.value="";return}if(e.target.id=="atin"){atLoad(e.target.files);e.target.value="";return}if(e.target.id=="cf"||e.target.id=="cg"){scanC(e.target.files[0]);e.target.value=""}else if(e.target.id=="sgf"){sgPhoto(e.target.files[0]);e.target.value=""}if(e.target.id=="csgf"){CSR=SID;sgPhoto(e.target.files[0]);e.target.value=""}if(e.target.id=="bkoin"){bkOldPh(e.target.files);e.target.value=""}else if(e.target.id=="idin"){idLoad(e.target.files[0]);e.target.value=""}};
+$("sh").onchange=function(e){if(e.target.id=="cdgf"){cdPhoto(e.target.files[0]);e.target.value="";return}if(e.target.id=="mmsf"){mmSgLoad(e.target.files[0]);e.target.value="";return}if(e.target.id=="cdg"){docsAdd(e.target.files);e.target.value="";return}if(e.target.id=="fxin"){fxAtLoad(e.target.files);e.target.value="";return}if(e.target.id=="atin"){atLoad(e.target.files);e.target.value="";return}if(e.target.id=="cf"||e.target.id=="cg"){scanC(e.target.files[0]);e.target.value=""}else if(e.target.id=="sgf"){sgPhoto(e.target.files[0]);e.target.value=""}if(e.target.id=="csgf"){CSR=SID;sgPhoto(e.target.files[0]);e.target.value=""}if(e.target.id=="bkoin"){bkOldPh(e.target.files);e.target.value=""}else if(e.target.id=="idin"){idLoad(e.target.files[0]);e.target.value=""}};
 $("cb").onclick=function(){if(ready)listC("")};
 $("al").onclick=function(){if(ready)alOpen()};$("ar").onclick=function(){if(ready)arOpen()};$("xl").onclick=function(){if(ready)xlsRun()};$("tr").onclick=function(){if(ready)trOpen()};;$("py").onclick=function(){if(ready)pyOpen()};
 
