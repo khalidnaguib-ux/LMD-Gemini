@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v254</title>
+<title>Gangahoria v255</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -387,14 +387,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v254</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v255</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><button id="alb" type="button" aria-label="Alerts">🔔<b id="alc" style="display:none"></b></button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v254</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v255</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -730,6 +730,7 @@ if(a=="mtsave"){fmIn();var nn=($('mtn').value||'').trim();if(!nn){err('Type a te
   if(a=="tb_mv"){tbMv();return}
   if(a=="id_f"||a=="id_b"){IDS=a=="id_f"?"f":"b";$("idin").click();return}
   if(a=="id_x"){FMID={f:null,b:null};fmEdit();return}
+  if(a=="nom_ocr"){if(FMID.f)nomOcr(FMID.f);return}
   if(a=="e_open"){ESR=true;sgOpen(false);return}
   if(a=="e_mv"){ESM=!ESM;if(ESM){IDM=false;ATM=false}fmEdit();return}
   if(a=="id_mv"){IDM=!IDM;if(IDM){ESM=false;ATM=false}fmEdit();return}
@@ -3185,7 +3186,7 @@ function fmEdit(){
   if(t!='adv'&&t!='trf'&&t!='nom'&&(fmWho()||t=='memo'))h+='<label class="rr" style="margin-top:8px"><span><input type="checkbox" '+(v.nidOn?'checked ':'')+(d?'disabled ':'')+'onchange="fmNid(this)"> Include national ID (الرقم القومي)</span></label>';
   if(v.col&&!FMAT.length)h+='<div class="lb" style="font-size:12px;margin-top:8px">Documents were collected on '+esc(v.col)+' (kept in your PDF).</div>';
   h+='<img id="fmimg" alt="" style="width:100%;margin-top:10px;border:1px solid var(--bd);border-radius:6px;background:#fff"><div id="fmatp"></div>';
-  if(t=='trf'||t=='nom')h+='<div class="bar"><button data-a="id_f">🪪 ID front '+(FMID.f?'✔':'')+'</button>'+(t=='nom'?'':'<button data-a="id_b">🪪 ID back '+(FMID.b?'✔':'')+'</button>')+'</div>'+((FMID.f||FMID.b)?'<div class="bar"><button data-a="id_x">Remove ID photos</button></div>':'')+'<div class="lb" style="font-size:12px">Take a photo or pick a scan. ID photos are not saved in the app - attach them before you save the PDF.</div><input id="idin" type="file" accept="image/*" hidden>';
+  if(t=='trf'||t=='nom')h+='<div class="bar"><button data-a="id_f">🪪 ID front '+(FMID.f?'✔':'')+'</button>'+(t=='nom'?'':'<button data-a="id_b">🪪 ID back '+(FMID.b?'✔':'')+'</button>')+'</div>'+(t=='nom'&&FMID.f&&!d?'<div class="bar"><button data-a="nom_ocr">🔍 Read the national ID number from the photo</button></div>':'')+((FMID.f||FMID.b)?'<div class="bar"><button data-a="id_x">Remove ID photos</button></div>':'')+'<div class="lb" style="font-size:12px">Take a photo or pick a scan. ID photos are not saved in the app - attach them before you save the PDF.</div><input id="idin" type="file" accept="image/*" hidden>';
   h+='<div class="bar">'+(t=='pen'||t=='trf'||t=='memo'||t=='adv'||t=='exc'||t=='wd'||t=='sk'||t=='nom'?'':'<button data-a="m_word">📄 Word file</button>')+(t=='adv'?'':'<button data-a="e_open">✍ '+(v.esig?'Redo employee signature':(t=='trf'?'Employee signature':'Employee signature (optional)'))+'</button>')+'</div>';
   if(v.esig)h+='<div class="bar"><button data-a="e_mv">'+(ESM?'✔ Done placing (drag on the preview)':'✥ Move signature')+'</button></div><div class="lb" style="font-size:12px;margin-top:8px">Size</div><input type="range" min="8" max="50" value="'+(v.es||(t=='pen'?14:t=='trf'?18:22))+'" oninput="fmEs(this.value)"><div class="bar"><button data-a="e_rm">Remove employee signature</button></div>';
   if(!d&&FM.h!=null)h+='<div class="bar"><button data-a="m_del" data-h="'+FM.h+'">🗑 Delete draft</button></div>';
