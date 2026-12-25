@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v257</title>
+<title>Gangahoria v258</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -387,14 +387,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v257</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v258</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><button id="alb" type="button" aria-label="Alerts">🔔<b id="alc" style="display:none"></b></button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v257</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v258</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -2276,7 +2276,8 @@ function pfBuild(id){
     if(cand.length>=2){cand.forEach(function(o){if(!best||sc(o)<sc(best)||(sc(o)==sc(best)&&o.s.w>best.s.w))best=o;if(!worst||sc(o)>sc(worst))worst=o});if(worst&&sc(worst)==0)worst=null;if(best===worst)worst=null}
     var rs=ci.rs||'',rz=ci.rz||'',stt=rs?'مستقيل - آخر يوم '+fmDMR(rs,'/'):(ex&&ex<=tk)?'مستبعد منذ '+fmDMR(ex,'/'):(rz&&rz<=tk)?'منقطع منذ '+fmDMR(rz,'/'):'على رأس العمل';
     var sn=(seq.length&&(!jn||seq[0].k<jn))?seq[0].k:jn,dur=sn?pfDur(sn,rs&&rs<tk?rs:tk):'';
-    return{id:id,n:String(pi[0][0]||''),rank:String(pi[0][1]||''),g:pi[1],k:ci.k||'',jn:jn,sn:sn,dur:dur,stt:stt,M:M,T:T,nm:nm,aD:aD,fms:fms,other:other,P:P,best:best,worst:worst,tk:tk,more:L.length>=60}})}
+    var rmk=(ci.rmk||[]).slice().sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
+    return{rmk:rmk,id:id,n:String(pi[0][0]||''),rank:String(pi[0][1]||''),g:pi[1],k:ci.k||'',jn:jn,sn:sn,dur:dur,stt:stt,M:M,T:T,nm:nm,aD:aD,fms:fms,other:other,P:P,best:best,worst:worst,tk:tk,more:L.length>=60}})}
 function pfSum(R){var T=R.T,s='';if(!R.nm)return'لا توجد بيانات حضور مسجلة بعد لهذا الاسم.';
   s='منذ '+(R.sn?fmDMR(R.sn,'/')+(R.dur?' ('+R.dur+')':''):'بداية السجل')+':  أيام العمل '+T.w+(T.ds?' (منها '+T.ds+' تطبيق)':'')+'  ·  الإجازات '+T.v+(T.c?'  ·  العارضة '+T.c:'')+(T.z?'  ·  المرضي '+T.z:'')+'  ·  الغياب '+T.a+'  ·  الجزاءات '+T.pn+(T.pd?' (خصم '+T.pd+' يوم)':'')+'.';
   if(!T.a&&!T.pn&&T.w)s+=' السجل منتظم بلا غياب أو جزاءات.';else if(T.a||T.pn)s+=' يوجد '+(T.a?'غياب':'')+(T.a&&T.pn?' و':'')+(T.pn?'جزاءات':'')+' في السجل.';return s}
@@ -2295,6 +2296,7 @@ function pfDraw(R){var W=1240,MG=60,CW=W-2*MG,FN='Tahoma, Arial, sans-serif';
     /* boxes */
     var t=R.T,B=[['أيام العمل',t.w,'#111'],['تطبيق DS',t.ds,'#7030a0'],['إجازات',t.v,'#2563eb'],['عارضة',t.c,'#00a050'],['مرضي',t.z+t.s,'#0891b2'],['غياب',t.a,t.a?'#dc2626':'#111'],['جزاءات',t.pn+(t.pd?' ('+t.pd+' يوم)':''),t.pn?'#d2691e':'#111'],['مذكرات ونماذج',R.other,'#111']],bw=(CW-3*14)/4;
     B.forEach(function(b,i){var r=W-MG-(i%4)*(bw+14),yy=y+Math.floor(i/4)*124;bx(r,yy,bw,110,'#fff');T(b[1],r-bw/2,yy+10,50,b[2],1,'center');T(b[0],r-bw/2,yy+72,24,'#6b7280',0,'center')});y+=2*124+6;
+    if(R.rmk&&R.rmk.length){var gn=R.rmk.filter(function(q){return q.t=='g'}).length,bd=R.rmk.length-gn;T('ملاحظات الأداء:  '+gn+' جيدة  ·  '+bd+' سيئة',W-MG-5,y,28,bd>gn?'#dc2626':'#1f9d55',1);y+=48}
     /* months */
     sec('الأداء شهرا بشهر');
     var cw=[250,124,124,124,124,124,124,126],hd=['الفترة','عمل','تطبيق','إجازة','عارضة','مرضي','غياب','جزاء'],MR=R.M.slice(),RH=MR.length>10?74:84;
@@ -2320,15 +2322,37 @@ function pfDraw(R){var W=1240,MG=60,CW=W-2*MG,FN='Tahoma, Arial, sans-serif';
     else{var fw=[190,250,560,120];r=W-MG;['التاريخ','النوع','المخالفة / السبب','الخصم'].forEach(function(h,i){bx(r,y,fw[i],50,'#e5e7eb');T(h,r-fw[i]/2,y+9,25,'#111',1,'center');r-=fw[i]});y+=50;
       R.fms.slice(-14).reverse().forEach(function(f){r=W-MG;fw.forEach(function(w,i){bx(r,y,w,46,'#fff');r-=w});r=W-MG;
         T(fmDMR(f.d,'/'),r-fw[0]/2,y+9,24,'#111',0,'center');r-=fw[0];T(f.n,r-fw[1]/2,y+9,24,'#111',1,'center');r-=fw[1];T(fit(f.why||'—',23,fw[2]-20),r-fw[2]/2,y+9,23,'#374151',0,'center');r-=fw[2];T(f.pd?f.pd+' يوم':'—',r-fw[3]/2,y+9,24,f.pd?'#d2691e':'#9ca3af',1,'center');y+=46});y+=8}
+    /* v258: dated remarks (good / bad) */
+    if(R.rmk&&R.rmk.length){sec('سجل الملاحظات');var rw=[190,150,780];r=W-MG;['التاريخ','النوع','الملاحظة'].forEach(function(h,i){bx(r,y,rw[i],50,'#e5e7eb');T(h,r-rw[i]/2,y+9,25,'#111',1,'center');r-=rw[i]});y+=50;
+      R.rmk.slice().reverse().slice(0,20).forEach(function(q){var g=q.t=='g',ls=wr(q.w||'—',23,rw[2]-24).slice(0,3),h=Math.max(46,ls.length*34+12);r=W-MG;rw.forEach(function(w,i){bx(r,y,w,h,'#fff');r-=w});r=W-MG;
+        T(fmDMR(q.d,'/'),r-rw[0]/2,y+9,24,'#111',0,'center');r-=rw[0];T(g?'جيد':'سيئ',r-rw[1]/2,y+9,24,g?'#1f9d55':'#dc2626',1,'center');r-=rw[1];
+        ls.forEach(function(l,j){T(l,r-8,y+9+j*34,23,'#374151')});y+=h});y+=8}
     /* patterns */
     sec('ملاحظات على النمط');
     if(!R.P.length){T(R.nm>=2?'لا نمط ملحوظ.':'البيانات المسجلة قليلة بعد لاستنتاج نمط.',W-MG-5,y,28,'#6b7280');y+=48}
     else R.P.forEach(function(p){wr('•  '+p,28,CW-10).forEach(function(l){T(l,W-MG-5,y,28,'#111');y+=42})});
     y+=20;T('بيانات الحضور من '+R.nm+' فترة مسجلة  ·  تاريخ الإصدار '+fmDMR(R.tk,'/'),W-MG,y,21,'#9ca3af');T('Designed by Khalid Naguib',MG,y,21,'#9ca3af',0,'left',1);y+=40;return y}
   var t0=document.createElement('canvas');t0.width=W;t0.height=10;var H=Math.max(1754,run(t0.getContext('2d'))+30),cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);run(x);return cv}
-function pfOpen(id){PF.id=id;PF.R=null;PF.cv=null;var i=pinfo(id);if(!i)return;
-  sheet('<b>📊 ملف الأداء · '+esc(i[0][0])+'</b><div class="lb" style="font-size:12px;margin:6px 0">Built from the attendance and forms Gemini holds. It updates by itself when more months are added. Nothing is changed.</div><div id="pfb" style="margin-top:8px;overflow:auto;max-height:56vh;border:1px solid #8884;border-radius:8px;padding:10px">Loading…</div><div class="bar"><button onclick="pfPdf()">⬇ PDF</button><button onclick="pfPng()">🖼 Picture</button></div><div class="bar"><button data-a="co" data-id="'+id+'">← Card</button><button data-a="x">Close</button></div>');
-  pfBuild(id).then(function(R){if(PF.id!=id)return;PF.R=R;PF.cv=pfDraw(R);var e=$('pfb');if(e)e.innerHTML='<img style="width:230%;display:block" src="'+PF.cv.toDataURL('image/jpeg',0.85)+'">'},function(){var e=$('pfb');if(e)e.textContent='Could not build the report'})}
+function pfOpen(id){PF.id=id;PF.R=null;PF.cv=null;PF.ed=null;var i=pinfo(id);if(!i)return;
+  sheet('<b>📊 ملف الأداء · '+esc(i[0][0])+'</b><div class="lb" style="font-size:12px;margin:6px 0">Built from the attendance and forms Gemini holds. It updates by itself when more months are added. Only the records you add below are saved.</div><div id="pfr" style="margin:8px 0"></div><div id="pfb" style="margin-top:8px;overflow:auto;max-height:56vh;border:1px solid #8884;border-radius:8px;padding:10px">Loading…</div><div class="bar"><button onclick="pfPdf()">⬇ PDF</button><button onclick="pfPng()">🖼 Picture</button></div><div class="bar"><button data-a="co" data-id="'+id+'">← Card</button><button data-a="x">Close</button></div>');
+  pfRkUi();pfRefresh()}
+function pfRefresh(){var id=PF.id;pfBuild(id).then(function(R){if(PF.id!=id)return;PF.R=R;PF.cv=pfDraw(R);var e=$('pfb');if(e)e.innerHTML='<img style="width:230%;display:block" src="'+PF.cv.toDataURL('image/jpeg',0.85)+'">'},function(){var e=$('pfb');if(e)e.textContent='Could not build the report'})}
+/* v258: dated remarks on a person (good / bad + short note), saved on his contact card as RO.c[id].rmk = [{i,d,t:'g'|'b',w}] */
+function pfRkL(id){return((RO.c[id]||{}).rmk||[]).slice().sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0})}
+function pfRkPut(id,L){var c=Object.assign({},RO.c[id]||{});if(L.length)c.rmk=L;else delete c.rmk;RO.c=Object.assign({},RO.c);RO.c[id]=c;saveRO()}
+function pfRkUi(){var e=$('pfr');if(!e)return;var id=PF.id,L=pfRkL(id),g=L.filter(function(q){return q.t=='g'}).length,h='<div style="display:flex;justify-content:space-between;align-items:center"><b dir="rtl">سجل الملاحظات</b><span style="font-size:13px">👍 '+g+' · 👎 '+(L.length-g)+'</span></div>';
+  if(PF.ed){var q=PF.ed;h+='<div style="border:1px solid var(--bd);border-radius:10px;padding:8px;margin:6px 0"><div class="bar"><button id="rkg" onclick="pfRkT(\'g\')" style="'+(q.t=='g'?'background:#1f9d55;color:#fff':'')+'">👍 جيد · Good</button><button id="rkb" onclick="pfRkT(\'b\')" style="'+(q.t=='b'?'background:#dc2626;color:#fff':'')+'">👎 سيئ · Bad</button></div><div class="rr"><span style="width:52px">Date</span><input type="date" id="rkd" value="'+esc(q.d)+'" style="flex:1"></div><input id="rkw" dir="auto" placeholder="ملاحظة قصيرة · Short note" value="'+esc(q.w||'')+'" maxlength="200"><div class="bar"><button onclick="pfRkS()">Save</button><button onclick="pfRkX()">Cancel</button></div></div>'}
+  else h+='<div class="bar"><button onclick="pfRkA()">➕ إضافة ملاحظة · Add record</button></div>';
+  L.forEach(function(q){var gd=q.t=='g';h+='<div class="rr" style="gap:6px;align-items:flex-start"><div style="flex:1" dir="auto"><span style="color:'+(gd?'#1f9d55':'#dc2626')+';font-weight:700">'+(gd?'👍 جيد':'👎 سيئ')+'</span> <span style="font-size:12px;opacity:.7">'+esc(fmDMR(q.d,'/'))+'</span><div>'+esc(q.w||'')+'</div></div><button onclick="pfRkE(\''+q.i+'\')" style="flex:none;padding:4px 10px">✏</button><button onclick="pfRkD(\''+q.i+'\')" style="flex:none;padding:4px 10px">🗑</button></div>'});
+  e.innerHTML=h}
+function pfRkA(){PF.ed={i:'',d:key(bizNow()),t:'g',w:''};pfRkUi()}
+function pfRkE(i){var q=pfRkL(PF.id).filter(function(z){return z.i==i})[0];if(!q)return;PF.ed={i:q.i,d:q.d,t:q.t,w:q.w||''};pfRkUi()}
+function pfRkT(t){var d=$('rkd'),w=$('rkw');if(PF.ed){if(d)PF.ed.d=d.value;if(w)PF.ed.w=w.value;PF.ed.t=t}pfRkUi()}
+function pfRkX(){PF.ed=null;pfRkUi()}
+function pfRkS(){var q=PF.ed;if(!q)return;var d=$('rkd').value,w=String($('rkw').value||'').trim();if(!d){err('Pick the date');return}
+  var L=pfRkL(PF.id);if(q.i){L=L.map(function(z){return z.i==q.i?{i:z.i,d:d,t:q.t,w:w}:z})}else L.push({i:'r'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36),d:d,t:q.t,w:w});
+  pfRkPut(PF.id,L);PF.ed=null;pfRkUi();pfRefresh();err('Saved','#2f9e5b',1800)}
+function pfRkD(i){if(!confirm('Delete this record?'))return;pfRkPut(PF.id,pfRkL(PF.id).filter(function(z){return z.i!=i}));pfRkUi();pfRefresh()}
 function pfNm(){var R=PF.R||{};return 'performance-'+(R.k||PF.id)+'-'+(R.tk||'')}
 function pfPdf(){if(!PF.cv||!window.jspdf||!DL){err('PDF is not available yet');return}var cv=PF.cv,pg=Math.ceil(cv.height/1754),doc=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
   for(var p=0;p<pg;p++){var c=document.createElement('canvas');c.width=1240;c.height=1754;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1240,1754);x.drawImage(cv,0,p*1754,1240,1754,0,0,1240,1754);if(p)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297)}
