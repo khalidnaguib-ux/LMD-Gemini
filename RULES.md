@@ -181,3 +181,4 @@ v225: V exceptions (RO.f.vxc): listed people skip the new-joiner leave rule (jVo
 - v259: performance file (ملف الأداء) starts from the date he joined this site (card field d, 'Joined this site'); the older company date (dc) is only the fallback when no site date is saved.
 
 v260: Month grid on iPhone: the page no longer scrolls in the Month grid; only the grid box scrolls, sized from under the header to the tab bar (fitW), so the date row stays frozen at its top (v214's header-height measurement came out short on iPhone and hid the date row behind the header).
+- v261: overtime (الاضافي sheet and PDF) adds the unused leave as soon as the night roll-call of the period's last day is signed by both (locked snap '<last day>_n'), not only after 8:00 am the next day (pClosed in extra()). Payroll still uses pEnded().
