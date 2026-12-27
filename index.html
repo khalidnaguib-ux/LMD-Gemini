@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v262</title>
+<title>Gangahoria v263</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -391,14 +391,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v262</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v263</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><button id="alb" type="button" aria-label="Alerts">🔔<b id="alc" style="display:none"></b></button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v262</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v263</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -567,7 +567,9 @@ function render(){
   });
   $("tb").innerHTML=h;
 }
-function aMap(id,D){var m={},i=0,n=D.length;while(i<n){if(get(id,key(D[i]))=="A"){var j=i;while(j+1<n&&get(id,key(D[j+1]))=="A")j++;if(j>i)for(var q=i;q<=j;q++)m[key(D[q])]=(q-i+1)+"/5";i=j+1}else i++}return m}
+/* v263: a run of A continues over the 25th/26th boundary: aPre = A days straight before the first day of the period */
+function aPre(id,k0){var q=k0.split('-'),n=0;for(var j=1;j<=6;j++){var k=key(new Date(+q[0],+q[1]-1,+q[2]-j));if(cells[id+'_'+k]=='A'&&!jBef(id,k))n++;else break}return n}
+function aMap(id,D){var m={},i=0,n=D.length,pre=aPre(id,key(D[0]));while(i<n){if(get(id,key(D[i]))=="A"){var j=i;while(j+1<n&&get(id,key(D[j+1]))=="A")j++;var b=i==0?pre:0;if(j>i||b)for(var q=i;q<=j;q++)m[key(D[q])]=(q-i+1+b)+"/5";i=j+1}else i++}return m}
 function who(id){var a=id.split("_");return LY[+a[0]][1][+a[1]]}
 $("tb").onclick=function(e){
   if(noClick)return;
@@ -595,10 +597,10 @@ $("tb").onclick=function(e){
   if(nv0=="A"&&k<=TK0){
     var a0=i0,b0=i0,isA=function(j){return j==i0||rA(j)};
     while(a0>0&&isA(a0-1))a0--;while(b0<DD.length-1&&isA(b0+1))b0++;
-    if(b0-a0+1>=5){for(var j=b0+1;j<DD.length;j++)if(!get(id0,DD[j]))o[id0+"_"+DD[j]]="R";full=true;msg="5 A in a row - OUT (removed from the roster)"}
+    if(b0-a0+1+(a0==0?aPre(id0,DD[0]):0)>=5){for(var j=b0+1;j<DD.length;j++)if(!get(id0,DD[j]))o[id0+"_"+DD[j]]="R";full=true;msg="5 A in a row - OUT (removed from the roster)"}
   }
   if(cells[id0+"_"+k]=="A"&&nv0!="A"&&i0>=0){/* v185: an A was removed - if no 5 A in a row is left, the OUT squares that followed it go too */
-    var s5=false,rn=0;DD.forEach(function(q,j){if(j==i0||jBef(id0,q)){rn=0;return}if(rA(j)){rn++;if(rn>=5)s5=true}else rn=0});
+    var s5=false,rn=aPre(id0,DD[0]);DD.forEach(function(q,j){if(j==i0||jBef(id0,q)){rn=0;return}if(rA(j)){rn++;if(rn>=5)s5=true}else rn=0});
     if(!s5){DD.forEach(function(q,j){if(j>=i0&&!jBef(id0,q)&&get(id0,q)=="R")o[id0+"_"+q]=""});full=true}}
   var ax=(RO.a||[]).filter(function(x){return x.id==id0})[0];
   if(nv0&&ax&&ax.c&&DD.indexOf(ax.c)>=0&&DD.every(function(d){return !get(id0,d)})){for(var j2=0;j2<i0;j2++)o[id0+"_"+DD[j2]]="R";full=true}
@@ -1473,8 +1475,8 @@ function xlsxOut(rows,widths,file){if(!DL){err('Excel export is not available he
   z.file('xl/_rels/workbook.xml.rels',X+'<Relationships xmlns="'+N+'package/2006/relationships"><Relationship Id="rId1" Type="'+N+'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>');
   z.file('xl/worksheets/sheet1.xml',X+'<worksheet xmlns="'+N+'spreadsheetml/2006/main"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane xSplit="2" ySplit="1" topLeftCell="C2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>'+widths.map(function(w,i){return'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>'}).join('')+'</cols><sheetData>'+sd+'</sheetData></worksheet>');
   z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}).then(function(b){return DL.save({filename:file,data:b})}).then(function(){err('Excel saved','#2f9e5b',2500)},function(e){if(!e||e.code!='declined')err('Could not save the Excel file')})}
-function pyAbs(id){var D=days(),runs=[],n=0,out=false;D.forEach(function(d){var k0=key(d);if(jBef(id,k0))return;var c=get(id,k0);if(c=='R')out=true;if(c=='A')n++;else{if(n)runs.push(n);n=0}});if(n)runs.push(n);
-  var u=0;runs.forEach(function(r){if(r>5)out=true;var m=Math.min(r,5);u+=m==1?2:2*m+1});return{u:u,runs:runs,out:out}}
+function pyAbs(id){var D=days(),runs=[],n=0,out=false,pre=aPre(id,key(D[0])),cr=-1,f1=1;D.forEach(function(d){var k0=key(d);if(jBef(id,k0))return;var c=get(id,k0);if(c=='R')out=true;if(c=='A'){if(!n&&f1&&pre){n=pre;cr=runs.length}n++}else{if(n)runs.push(n);n=0}f1=0});if(n)runs.push(n);
+  var fu=function(m){m=Math.min(m,5);return m==1?2:2*m+1},u=0;runs.forEach(function(r,ix){if(r>5)out=true;u+=fu(r)-(ix==cr?fu(pre):0)});return{u:u,runs:runs,out:out}}
 function pyXls(){var R=pyRows(),n=R.length,rows=[['م','الاسم','الكود','الوظيفة','الصافي','أيام العمل','الصافي المستحق','الوحدة (÷30)','الإجازة المستحقة','إجازات مأخوذة','إجازات متبقية','Double Shifts','أيام الإضافي','مبلغ الإضافي (×1.5)','أيام الغياب','وحدات خصم الغياب','خصم الغياب','الجزاءات','قيمة التعويض','التعويض المستحق','الإجمالي','ملاحظات','أيام خصم الجزاءات','خصم الجزاءات','راحه بدل تطبيق (V/DS)']];
   R.forEach(function(r,i){var q=i+2;rows.push([i+1,r.n,r.k,r.cat,r.net,r.pd,(r.pend?0:{f:'ROUND(E'+q+'*F'+q+'/30,2)',v:r.er}),{f:'ROUND(E'+q+'/30,2)',v:r.unit},r.ent,r.tk,(r.ended?{f:'MAX(0,I'+q+'-J'+q+')',v:r.rem}:0),r.ds,{f:'K'+q+'+L'+q,v:r.ex},(r.pend?0:{f:'ROUND(M'+q+'*H'+q+'*1.5,2)',v:r.ot}),r.ab,r.du,(r.pend?0:{f:'ROUND(P'+q+'*H'+q+',2)',v:r.dd}),r.pen,r.comp,(r.pend||!r.ended?0:{f:'IF(AND(O'+q+'=0,R'+q+'=0),S'+q+',0)',v:r.cp}),(r.pend?0:{f:'G'+q+'+N'+q+'+T'+q+'-Q'+q+'-X'+q,v:r.tot}),(r.pend?'قيد الحساب - يحسب نهاية الفترة':'')+(r.out?(r.pend?' / ':'')+'OUT':'')+(r.rs?(r.out?' / ':'')+'مستقيل':''),r.pdy,(r.pend?0:{f:'ROUND(W'+q+'*H'+q+',2)',v:r.pdd}),r.vds])});
   var sum=function(c,k){return{f:'SUM('+c+'2:'+c+(n+1)+')',v:r2(R.reduce(function(a,r){return a+r[k]},0))}};
