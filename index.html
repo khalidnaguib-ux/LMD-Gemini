@@ -11,7 +11,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<title>Gangahoria v270</title>
+<title>Gangahoria v271</title>
 <script>try{var _t=localStorage.getItem("lmd_theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t)}catch(e){}try{var _g=localStorage.getItem("lmd_glass");if(_g!=="0")document.documentElement.classList.add("glass");if(_g==="2")document.documentElement.classList.add("drift")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -391,14 +391,14 @@ td.out{cursor:pointer}td.out1{background:url("data:image/svg+xml,%3Csvg xmlns='h
 </head>
 <body>
 <header>
-<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v270</div></div><button id="nx">›</button></div>
+<div class="top"><button id="pv">‹</button><div><b id="ttl"></b><div class="vb">Gangahoria v271</div></div><button id="nx">›</button></div>
 <div class="pal" id="pal"></div>
 <div class="hint" id="hst"><span id="st">…</span></div><button id="thm" type="button" aria-label="Dark / light"></button><button id="gls" type="button" aria-label="Glass on / off">◇</button><button id="alb" type="button" aria-label="Alerts">🔔<b id="alc" style="display:none"></b></button><div id="bkn" class="hint" style="display:none;color:#d2691e"></div>
 </header>
 <div class="w"><table id="tb"></table></div><div id="dash"></div><div id="rv" style="display:none"></div><div id="pgr" class="pgx" style="display:none"></div><div id="pgm" class="pgx" style="display:none"></div>
 <div class="bar" id="tbar"><button id="un" disabled style="opacity:.4">↶ Undo</button><button id="bk">⬇ Backup</button><button id="pd">Month PDF</button><button id="p2">Overtime PDF</button><button id="mm">📊 LMD Monthly</button><button id="fx">🗂 Create form</button><button id="nm">Names</button><button id="cb">Contacts</button><button id="rc">📒 Roll-call</button><button id="rp">📥 Shift report</button><button id="fu">📊 Follow-up</button><button id="al">🗓 Landmark archive</button><button id="ar">🔒 Archive</button><button id="xl">📗 Excel</button><button id="tr">📋 Track forms</button><button id="py">💰 Payroll</button><button id="hs">📲 Home Screen</button><button id="tbs">✎ Arrange icons</button><button id="tbr">↺ Original order</button><div id="tbh" style="display:none">Tap one icon, then tap another to swap them. Tap “Done” when finished.</div></div>
 <div id="er"></div><div id="sh"></div><nav id="tab"><button data-t="today"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></i>Today</button><button data-t="roster"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></i>Roster</button><button data-t="reports"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10a2 2 0 002-2V9l-6-6H7a2 2 0 00-2 2v14a2 2 0 002 2z"/><path d="M13 3v6h6M9 14h6M9 17h4"/></svg></i>Reports</button><button data-q="rc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11l1.5 1.5L14 9M9 17h6"/></svg></i>Roll-call</button><button data-t="more"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></i>More</button></nav>
-<div id="lg"><div><b>Gangahoria v270</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
+<div id="lg"><div><b>Gangahoria v271</b><div class="dsg">Designed by Khalid Naguib</div><p>Sign in with Google to open your shift sheets.<br>تسجيل الدخول للوصول إلى البيانات</p><button id="lgb" disabled>Loading…</button><div id="lgm"></div></div></div>
 <script>
 var $=function(i){return document.getElementById(i)};
 var K=[["D","نهاري"],["N","ليلي"],["DS","تطبيق"],["V","إجازة"],["Z","مرضي"],["C","عارضة"],["A","غياب"],["S","طبي"],["SM","راحه تبديل ورديه"],["VDS","راحه بدل تطبيق"],["CG","منحه عميل"]];
@@ -763,10 +763,13 @@ if(a=="mtsave"){fmIn();var nn=($('mtn').value||'').trim();if(!nn){err('Type a te
   if(a=="cd_rd"){cdRead();return}
   if(a=="cd_sv"){cdSave();return}
   if(a=="cd_dl"){if(!b.dataset.cf){b.dataset.cf="1";b.textContent="Tap again to delete";return}cdDel();return}
-  if(a=="cd_ho"){cdHireOpen();return}
+  if(a=="cd_ho"){if(b.parentNode&&b.parentNode.querySelector('[data-a="cd_hire"]')&&CDS.id){var s0=CDS.id;CDS.hc=null;CDS.hs=null;cdHireOpen();return}cdHiredAsk(CDS.id);return}
+  if(a=="cd_li"){cdListOpen();return}
+  if(a=="cd_op"){cdOpen(b.dataset.id);return}
+  if(a=="cd_hi"){cdHiredAsk(b.dataset.id);return}
   if(a=="cd_hc"||a=="cd_hs"){if(a=="cd_hc")CDS.hc=+b.dataset.v;else CDS.hs=b.dataset.v;[].forEach.call(document.querySelectorAll('#'+(a=="cd_hc"?'hfc':'hfs')+' button'),function(q){q.classList.toggle('on',q.dataset.v==(a=="cd_hc"?String(CDS.hc):CDS.hs))});return}
   if(a=="cd_hire"){cdHire();return}
-  if(a=="cd_bk"){if(FM&&FM.t=="nom")fmEdit();else $("sh").style.display="none";return}
+  if(a=="cd_bk"){if(FM&&FM.t=="nom")fmEdit();else cdListOpen();return}
   if(a=="e_open"){ESR=true;sgOpen(false);return}
   if(a=="e_mv"){ESM=!ESM;if(ESM){IDM=false;ATM=false}fmEdit();return}
   if(a=="id_mv"){IDM=!IDM;if(IDM){ESM=false;ATM=false}fmEdit();return}
@@ -3167,6 +3170,16 @@ function nomInit(v,g,c){v.role=g?(g[0]==0?'المدير':g[0]==1?'المشرف':
 /* v256: candidates list (people nominated but not hired yet). Each has name, phone, national ID, qualification, military status and an ID photo (docs 'cd_<id>'); the ID is read with the same free Google Gemini reader as the contact cards. They are NOT in the roster, so no counts or payroll. */
 var CDS={id:'',photo:null,ph:false};
 function cdList(){return((RO.f||{}).cand||[])}
+/* v271: Candidates list (More) with a one-tap Hired button; job and shift come from his nomination form when there is one */
+function cdInfo(id){var r={hc:null,hs:null};(RO.fm||[]).forEach(function(e){if(e&&e.t=='nom'&&e.v&&e.v.candId==id){var j=e.v.cjob;r.hc=j=='مشرف'?1:(j=='فرد'||j=='حارسة')?2:null;r.hs=e.v.cshift=='ليلية'?'N':e.v.cshift=='نهارية'?'D':null}});return r}
+function cdListOpen(){var L=cdList().slice().sort(function(a,b){return(b.t||0)-(a.t||0)}),h='<b>Candidates (مرشحين) · '+L.length+'</b><div class="lb dhelp" style="font-size:12px;margin-top:6px">Nominated people who are not hired yet. They are not in the roster. Tap Hired when he starts.</div>';
+  if(!L.length)h+='<div class="lb" style="padding:12px 0">No candidates yet.</div>';
+  L.forEach(function(c){var f=cdInfo(c.id),t=f.hc?((f.hc==1?'Supervisor':'Guard')+(f.hs?' · '+(f.hs=='D'?'Day':'Night'):'')):'';
+    h+='<div class="rr"><span>'+esc(c.n)+(t?'<span class="lb" style="display:block;font-size:12px">'+t+'</span>':'')+'</span><span style="display:flex;gap:6px"><button data-a="cd_op" data-id="'+c.id+'">Open</button><button data-a="cd_hi" data-id="'+c.id+'" style="background:#1f9d55;color:#fff;border-color:#1f9d55">✔ Hired</button></span></div>'});
+  sheet(h+'<div class="bar"><button data-a="cd_new">➕ New candidate</button><button data-a="x">Close</button></div>')}
+function cdHiredAsk(id){var c=cdGet(id);if(!c)return;CDS={id:id,photo:null,ph:false};var f=cdInfo(id);
+  if(f.hc&&f.hs){CDS.hc=f.hc;CDS.hs=f.hs;sheet('<b>Hire '+esc(c.n)+'?</b><div class="lb" style="margin:8px 0">As <b>'+(f.hc==1?'Supervisor':'Guard')+'</b>, <b>'+(f.hs=='D'?'Day':'Night')+'</b> shift (from his nomination form). Joining date: today.</div><div class="bar"><button data-a="cd_hire" style="background:#1f9d55;color:#fff">✔ Yes, hire</button><button data-a="cd_ho">Change</button><button data-a="cd_bk">Back</button></div>');return}
+  cdHireOpen()}
 function cdGet(id){var r=null;cdList().forEach(function(q){if(q.id==id)r=q});return r}
 function cdImg(id){if(!id)return;docsGet('cd_'+id).then(function(a){if(!a||!a[0]||!FM||FM.v.candId!=id)return;var im=new Image();im.onload=function(){FMID.f=im;if(FM&&FM.t=='nom'){var e=$('fmimg');fmRender()}};im.src=a[0]})}
 function cdGem(d64){return gkGet().then(function(key){if(!key)throw{nokey:1};
@@ -3196,7 +3209,7 @@ function cdHireOpen(){var c=cdGet(CDS.id);if(!c){err('Save the candidate first')
   sheet('<b>Hire '+esc(c.n)+'</b><div class="lb" style="font-size:12px;margin-top:6px">He is added to the roster with his details and ID photo. He leaves the candidates list.</div><div class="lb" style="margin-top:10px;font-size:12px">Category</div><div class="seg" id="hfc">'+[['1','Supervisor'],['2','Guard']].map(function(x){return'<button data-a="cd_hc" data-v="'+x[0]+'"'+(CDS.hc==x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div><div class="lb" style="margin-top:8px;font-size:12px">Shift</div><div class="seg" id="hfs"><button data-a="cd_hs" data-v="D">☀️ Day</button><button data-a="cd_hs" data-v="N">🌙 Night</button></div><div class="bar"><button data-a="cd_hire">✔ Hire</button><button data-a="cd_bk">Back</button></div>')}
 function cdHire(){var c=cdGet(CDS.id);if(!c)return;if(CDS.hc==null||!CDS.hs){err('Choose Supervisor or Guard, and the shift');return}
   var id='x'+Date.now().toString(36);RO.a=RO.a||[];RO.a.push({n:c.n,r:'',id:id,g:CDS.hc==2?(CDS.hs=='D'?2:3):CDS.hc,s:CDS.hs,c:key(new Date())});
-  var cc={};if(c.nid)cc.i=c.nid;if(c.m)cc.m=c.m;var x=[];if(c.edu)x.push('المؤهل: '+c.edu);if(c.mil)x.push('التجنيد: '+c.mil);if(x.length)cc.x=x.join(' · ');RO.c=Object.assign({},RO.c);RO.c[id]=cc;
+  var cc={d:key(new Date())};if(c.nid)cc.i=c.nid;if(c.m)cc.m=c.m;var x=[];if(c.edu)x.push('المؤهل: '+c.edu);if(c.mil)x.push('التجنيد: '+c.mil);if(x.length)cc.x=x.join(' · ');RO.c=Object.assign({},RO.c);RO.c[id]=cc;
   RO.f=Object.assign({},RO.f,{cand:cdList().filter(function(q){return q.id!=c.id})});saveRO();
   docsGet('cd_'+c.id).then(function(a){if(a&&a[0]){DOCS[id]=[a[0]];return docWrite(id,[a[0]])}}).then(function(){try{docWrite('cd_'+c.id,[]);delete DOCS['cd_'+c.id]}catch(e){}}).catch(function(){});
   if(FM&&FM.t=='nom'&&FM.v.candId==c.id)FM.v.candId='';
@@ -4183,7 +4196,7 @@ function supRemind(sh){var e=emps().filter(function(x){return x.g==1&&x.s==sh})[
 function fzCan(p){return key(bizNow())>=p+'-25'}
 function fzOpen(p){p=p||pid();var on=((RO.f||{}).fz||{})[p],e=fzCan(p);sheet('<b>Freeze month · '+p+'</b><div class="lb" style="font-size:12px;margin-top:6px">'+(on?'This month is frozen: no code can be added, changed or cleared in it. Unfreeze only if you really need to correct something.':e?'You can freeze it now (from the 25th). Review Payroll and make the archive first. If a mark needs correcting later, unfreeze, fix it and freeze again.':'You can freeze a month from its 25th.')+'</div><div class="bar">'+(on?'<button data-a="fz0" data-p="'+p+'">🔓 Unfreeze</button>':'<button data-a="fz1" data-p="'+p+'"'+(e?'':' disabled style="opacity:.4"')+'>🔒 Freeze this month</button>')+'<button data-a="x">Close</button></div>')}
 function fzDue(){var b=bizNow(),d=b.getDate(),y=b.getFullYear(),m=b.getMonth()+1;if(d>=25){}else if(d<=3){m--;if(m<1){m=12;y--}}else return null;var p=y+'-'+pad(m);return((RO.f||{}).fz||{})[p]?null:p}
-function runQ(q){if(q=='hi'){hiOpen();return}if(q=='stl'){stlFix();return}if(q=='ac'){acOpen();return}if(q=='as'){asOpen();return}if(q=='sl'){slOpen();return}if(q=='ap'){apOpen();return}if(q=='w2copy'){w2Open();return}if(q=='fz'){fzOpen();return}if(q=='lk'){lkOpen();return}if(q=='vx'){vxOpen();return}if(q=='cl'){clOpen();return}if(q=='cust'){custOpen();return}if(q=='restore'){if(ready)impA();return}if(q=='bk2'){bkWebOpen();return}var b=$(q);if(b)b.click()}
+function runQ(q){if(q=='cn'){cdListOpen();return}if(q=='hi'){hiOpen();return}if(q=='stl'){stlFix();return}if(q=='ac'){acOpen();return}if(q=='as'){asOpen();return}if(q=='sl'){slOpen();return}if(q=='ap'){apOpen();return}if(q=='w2copy'){w2Open();return}if(q=='fz'){fzOpen();return}if(q=='lk'){lkOpen();return}if(q=='vx'){vxOpen();return}if(q=='cl'){clOpen();return}if(q=='cust'){custOpen();return}if(q=='restore'){if(ready)impA();return}if(q=='bk2'){bkWebOpen();return}var b=$(q);if(b)b.click()}
 $('dash').addEventListener('click',function(e){
   var inf=e.target.closest('[data-info]');if(inf){inf.closest('.dcard').classList.toggle('hon');return}
   var nl=e.target.closest('[data-nl]');if(nl){nlOpen(nl.dataset.nl,nl.dataset.dk);return}
@@ -4344,7 +4357,7 @@ function vxDel(id){var c=Object.assign({},(RO.f||{}).vxc);delete c[id];RO.f=Obje
 window.vxAdd=vxAdd;window.vxDel=vxDel;window.vxSeed=vxSeed;
 /* ---------- Reports / More pages ---------- */
 var PR=[['pd','📄','Month PDF','#e11d48'],['p2','⏱','Overtime PDF','#f59e0b'],['mm','📊','LMD Monthly','#2563eb'],['ac','📒','ASSC month check','#0d9488'],['as','📋','ASSC sheet','#d97706'],['sl','📦','Month seal','#9333ea'],['ap','🗄','Archive profile','#0ea5e9'],['xl','📗','Excel','#16a34a'],['fu','📈','Follow-up','#7c3aed'],['tr','📋','Track forms','#0891b2'],['al','🗓','Landmark archive','#4f46e5'],['ar','🔒','Archive','#64748b']];
-var PM=[['rp','📥','Shift report','#2563eb'],['py','💰','Payroll','#059669'],['fx','🗂','Create form','#7c3aed'],['nm','👥','Names','#0891b2'],['cb','🪪','Contacts','#16a34a'],['bk','⬇️','Backup','#2563eb'],['bk2','📦','Backup for LMD web / web2','#0ea5e9'],['restore','♻️','Restore','#e11d48'],['hi','📥','Import history','#0d9488'],['w2copy','🪪','Copy ID scans from LMD web2','#4f46e5'],['fz','🔒','Freeze month','#b45309'],['lk','🔐','App lock (PIN)','#475569'],['vx','🏖','V exceptions','#0d9488'],['cl','🕘','Change log','#0891b2'],['hs','📲','Home Screen','#64748b']];
+var PM=[['rp','📥','Shift report','#2563eb'],['py','💰','Payroll','#059669'],['fx','🗂','Create form','#7c3aed'],['nm','👥','Names','#0891b2'],['cn','🧑‍💼','Candidates','#d97706'],['cb','🪪','Contacts','#16a34a'],['bk','⬇️','Backup','#2563eb'],['bk2','📦','Backup for LMD web / web2','#0ea5e9'],['restore','♻️','Restore','#e11d48'],['hi','📥','Import history','#0d9488'],['w2copy','🪪','Copy ID scans from LMD web2','#4f46e5'],['fz','🔒','Freeze month','#b45309'],['lk','🔐','App lock (PIN)','#475569'],['vx','🏖','V exceptions','#0d9488'],['cl','🕘','Change log','#0891b2'],['hs','📲','Home Screen','#64748b']];
 function tiles(a){return '<div class="tiles">'+a.map(function(x){return '<button data-q="'+x[0]+'" style="--tc:'+x[3]+'"><i>'+x[1]+'</i>'+x[2]+'</button>'}).join('')+'</div>'}
 $('pgr').innerHTML='<h2>Reports</h2><p class="lb">PDFs, Excel and archives for the period shown above.</p>'+tiles(PR);
 $('pgm').innerHTML='<h2>More</h2><p class="lb">Shift tools, names, contacts and your backups.</p>'+tiles(PM);
